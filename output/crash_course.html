@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-Day IBPS PO High-Yield Cramming Course (Target: 70+ Marks)</title>
+    <meta name="description" content="5-Day hard cramming blueprint designed to crack IBPS PO Prelims General Quota cutoff with 70+ marks.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+    /* ── Global Top Navbar ── */
+    .global-navbar {
+        background: #0f172a;
+        color: #ffffff;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border-bottom: 2px solid #3b82f6;
+    }
+    .navbar-container {
+        max-width: 1540px;
+        margin: 0 auto;
+        padding: 0.75rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.15rem;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+    .nav-brand strong { color: #60a5fa; }
+    .brand-icon { font-size: 1.4rem; }
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+    .nav-link {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 0.45rem 0.9rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        border: 1px solid transparent;
+    }
+    .nav-link:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    .nav-link.active, .nav-link.highlight-link {
+        background: #2563eb;
+        color: #ffffff;
+    }
+    .nav-link.mock-badge-link {
+        background: #d97706;
+        color: #ffffff;
+    }
+    .nav-link.mock-badge-link:hover {
+        background: #b45309;
+    }
+
+    /* ── Crash Blueprint & Cram Cards ── */
+    .cram-hero {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+        color: white;
+        padding: 3rem 2rem;
+        border-radius: 16px;
+        margin: 2rem 0 3rem;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+    }
+    .cram-hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .cram-hero p { font-size: 1.15rem; color: #e0f2fe; max-width: 800px; margin: 0 auto 1.5rem; line-height: 1.6; }
+    
+    .target-score-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.25rem;
+        max-width: 1000px;
+        margin: 2rem auto 0;
+    }
+    .target-card {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        padding: 1.25rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .target-score { font-size: 1.8rem; font-weight: 800; color: #fef08a; }
+    .target-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #e0f2fe; margin-top: 0.25rem; }
+
+    /* Day Accordion & Modules */
+    .day-module {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 2px solid #e2e8f0;
+        margin-bottom: 2.5rem;
+        overflow: hidden;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .day-header {
+        padding: 1.5rem 2rem;
+        background: #f8fafc;
+        border-bottom: 2px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .day-title-wrap { display: flex; align-items: center; gap: 1rem; }
+    .day-badge {
+        background: #2563eb;
+        color: white;
+        font-weight: 800;
+        font-size: 1.1rem;
+        padding: 0.4rem 1rem;
+        border-radius: 999px;
+    }
+    .day-title { font-size: 1.3rem; font-weight: 700; color: #0f172a; margin: 0; }
+    .day-target-pill {
+        background: #dcfce7;
+        color: #15803d;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        border: 1px solid #86efac;
+    }
+    .day-content { padding: 2rem; }
+    
+    .cheat-sheet-box {
+        background: #f0fdf4;
+        border: 2px dashed #4ade80;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .cheat-sheet-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #166534;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .cheat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+    }
+    .cheat-item {
+        background: #ffffff;
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid #bbf7d0;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: #1e293b;
+    }
+    .cheat-item strong { color: #15803d; }
+
+    /* Mock Tabs & Countdown */
+    .mock-tabs {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+    }
+    .mock-tab-btn {
+        flex: 1;
+        min-width: 200px;
+        padding: 1rem 1.5rem;
+        background: #ffffff;
+        border: 2px solid #cbd5e1;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #334155;
+        cursor: pointer;
+        text-align: center;
+        transition: all 0.2s ease;
+    }
+    .mock-tab-btn:hover { border-color: #2563eb; color: #2563eb; }
+    .mock-tab-btn.active {
+        background: #2563eb;
+        color: #ffffff;
+        border-color: #2563eb;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    
+    </style>
+</head>
+<body>
+
+
+    <header class="global-navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="nav-brand">
+                <span class="brand-icon">⚡</span>
+                <span class="brand-text">IBPS PO <strong>70+ Crack Hub</strong></span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">📚 Master Archive</a>
+                <a href="crash_course.html" class="nav-link highlight-link">🔥 5-Day Cram Course</a>
+                <a href="top_300_high_yield.html" class="nav-link">⭐ Top 300 Must-Do Qs</a>
+                <a href="mock_tests.html" class="nav-link mock-badge-link">🎯 3 Predictor Mocks</a>
+            </nav>
+        </div>
+    </header>
+    
+
+<div class="content-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="cram-hero">
+        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔥</div>
+        <h1>5-Day Hard Cramming Blueprint</h1>
+        <p>Your emergency battle plan to surpass the ~50-mark general cutoff and lock in a <strong>safe 70+ score</strong> with zero guesswork.</p>
+        
+        <div class="target-score-grid">
+            <div class="target-card">
+                <div class="target-score">22+</div>
+                <div class="target-label">English Language (20 min)</div>
+            </div>
+            <div class="target-card">
+                <div class="target-score">24+</div>
+                <div class="target-label">Quantitative Aptitude (20 min)</div>
+            </div>
+            <div class="target-card">
+                <div class="target-score">26+</div>
+                <div class="target-label">Reasoning Ability (20 min)</div>
+            </div>
+            <div class="target-card" style="background: rgba(254, 240, 138, 0.25); border-color: #fef08a;">
+                <div class="target-score" style="color: #ffffff;">72+ / 100</div>
+                <div class="target-label" style="color: #ffffff; font-weight: 800;">Target Safe Score</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 1 -->
+    <div class="day-module">
+        <div class="day-header">
+            <div class="day-title-wrap">
+                <span class="day-badge">DAY 1</span>
+                <h2 class="day-title">Speed Math & Instant Free Marks</h2>
+            </div>
+            <span class="day-target-pill">Target: 15–18 Marks in 12 Min</span>
+        </div>
+        <div class="day-content">
+            <div class="cheat-sheet-box">
+                <div class="cheat-sheet-title">🧠 Day 1 Unforgettable Cheat Sheet & Mental Tricks</div>
+                <div class="cheat-grid">
+                    <div class="cheat-item">
+                        <strong>⚡ Quadratic Equations 5-Sec Sign Trick:</strong><br>
+                        If constants in both equations are negative (-c), answer is ALWAYS <strong>Relationship cannot be established (CND)</strong>.
+                        Standard sign flips: `+ +` becomes `- -`, `- +` becomes `+ +`, `+ -` becomes `- +`, `- -` becomes `+ -`.
+                    </div>
+                    <div class="cheat-item">
+                        <strong>⚡ Number Series 2-Tier Rule:</strong><br>
+                        Never look at the numbers directly! Calculate the differences (gap). If gap increases slowly = arithmetic gap (+d). If gap doubles/triples = multiplication (×n + m) or squares/cubes.
+                    </div>
+                    <div class="cheat-item">
+                        <strong>⚡ Decimal Rounding & BODMAS:</strong><br>
+                        Turn `19.98 → 20`, `49.9% of 400 → 200`. Do division and brackets first, never multiply before dividing!
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem; color: #1e3a5f;">🎯 Day 1 Practice Drill: High-Probability Questions</h3>
+            <div class="caselet-questions">
+                
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q66</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Quadratic Equation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            In each question two equations number (I) and (II) are given. You should
+solve both the equations and mark appropriate answer.
+(a) If x=y or no relation can be established
+(b) If x>y
+(c) If x<y
+(d) If x>=y
+(e) If x<=y
+        </div>
+        
+            <div class="question-text">I. x2 - 10x+24 = 0 II. 5y2 - 16y + 12 = 0</div>
+            
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (b)</span>
+            </div>
+            <div class="solution-text">I. x2 -6x - 4x + 24 = 0 x(x-6) - 4(x-6) = 0 (x-4) (x-6) =0 x = 4 & 6 II. 5y2 -10y - 6y + 12 = 0 5y(y-2) - 6(y-2)=0 (5y -6) (y-2) = 0 y = 6/5 & 2 y = 1.2 & 2 x y Relation 4 1.2 x > y 4 2 x > y 6 1.2 x > y 6 2 x > y So, x>y</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is **(b)**.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Free Mark: If the constant signs of BOTH equations are negative (-c), answer is ALWAYS 'Cannot be determined' (CND) without solving!</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q67</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Quadratic Equation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            In each question two equations number (I) and (II) are given. You should
+solve both the equations and mark appropriate answer.
+(a) If x=y or no relation can be established
+(b) If x>y
+(c) If x<y
+(d) If x>=y
+(e) If x<=y
+        </div>
+        
+            <div class="question-text">I. 2x2 - 9x +10 = 0 II. y2 - 12y+ 35 = 0</div>
+            
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">I. 2x2 - 4x - 5x + 10 = 0 2x(x-2) - 5(x-2) = 0 (2x-5) (x-2) =0 x = 5/2 & 2 x = 2.5 & 2 II. y2 - 7y - 5y + 35 = 0 y(y-7) - 5(y-7) = 0 (y-7) (y-5) = 0 y = 7 & 5 x y Relation 2.5 7 y > x 2.5 5 y > x 2 7 y > x 2 5 y > x So, x<y</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is **(c)**.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Free Mark: If the constant signs of BOTH equations are negative (-c), answer is ALWAYS 'Cannot be determined' (CND) without solving!</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q68</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Quadratic Equation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            In each question two equations number (I) and (II) are given. You should
+solve both the equations and mark appropriate answer.
+(a) If x=y or no relation can be established
+(b) If x>y
+(c) If x<y
+(d) If x>=y
+(e) If x<=y
+        </div>
+        
+            <div class="question-text">I. 6x2 - 7x + 2 = 0 II. 10y2 - 11y + 3 =0</div>
+            
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (a)</span>
+            </div>
+            <div class="solution-text">I. 6x2 - 4x - 3x + 2 = 0 2x(3x-2) - 1(3x -2) = 0 (2x -1) (3x -2) = 0 x = 1 2 & 2 3 x = 0.5 & 0.66 II. 10y2 - 6y - 5y + 3 = 0 2y(5y -3) - 1(5y -3) = 0 (2y - 1) (5y-3) = 0 y = 1 2 & 3 5 y = 0.5 & 0.60 x y Relation 0.5 0.5 y = x 0.5 0.60 y > x 0.66 0.5 x > y 0.66 0.6 x > y So, no relation can be established</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is **(a)**.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Free Mark: If the constant signs of BOTH equations are negative (-c), answer is ALWAYS 'Cannot be determined' (CND) without solving!</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q69</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Quadratic Equation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            In each question two equations number (I) and (II) are given. You should
+solve both the equations and mark appropriate answer.
+(a) If x=y or no relation can be established
+(b) If x>y
+(c) If x<y
+(d) If x>=y
+(e) If x<=y
+        </div>
+        
+            <div class="question-text">I. 2x2 + 19x + 42 = 0 II. 2y2 + 7y + 5 = 0 Directions (70-73): What approximate value come in the place of 'x' in the following questions.</div>
+            
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">I. 2x2 + 12y + 7y + 42 = 0 2x(x+6) + 7(y+6) = 0 (2x+7) (y+6) = 0 x = - 7 2 & - 6 x = - 3.5 & - 6 II. 2y2 + 2y + 5y + 5 = 0 2y(y+1) +5(y+1) = 0 (2y+5) + (y+1) =0 y =- 5 2 & -1 y = - 2.5 & - 1 x y Relation -3.5 -2.5 y > x -3.5 - 1 y > x -6 -2.5 y > x -6 -1 y > x So, x<y</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is **(c)**.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Free Mark: If the constant signs of BOTH equations are negative (-c), answer is ALWAYS 'Cannot be determined' (CND) without solving!</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q70</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Simplification & Approximation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            What approximate value come in the place of 'x' in the following questions.
+        </div>
+        
+            <div class="question-text">779.23 13 + 4.98 + 23 = x% of 60.03</div>
+            <ul class="options-list"><li class="option-item">(a) 187</li><li class="option-item">(b) 121</li><li class="option-item">(c) 169</li><li class="option-item correct">(d) 147</li><li class="option-item">(e) 177</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (d)</span>
+            </div>
+            <div class="solution-text">780 13 + 5 + 23 = 𝑥 100 x 60 60 + 5 + 23 = 𝑥x 3 5 x = 88x5 3 x = 146.66 ≈ 147</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Round messy decimals to friendly whole numbers (e.g. 19.98 → 20, 4.02 → 4). Do brackets first, then divide/multiply, and finish with plus/minus. The answer is **(d)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: Round to integers and calculate the last digit (Unit Digit). Often only one option ends with that digit!</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q71</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Quadratic Equation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            What approximate value come in the place of 'x' in the following questions.
+        </div>
+        
+            <div class="question-text">39.98% of 249.99 + sqrt196.04 = x2 + 55.93</div>
+            <ul class="options-list"><li class="option-item">(a) 6</li><li class="option-item">(b) 9</li><li class="option-item">(c) 5</li><li class="option-item correct">(d) 8</li><li class="option-item">(e) 4</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (d)</span>
+            </div>
+            <div class="solution-text">40 100 x 250 + 14 = x2 + 56 100 + 14 = x2 + 56 x2 = 58 x ≈ 8</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is **(d)**.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Free Mark: If the constant signs of BOTH equations are negative (-c), answer is ALWAYS 'Cannot be determined' (CND) without solving!</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q72</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Simplification & Approximation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            What approximate value come in the place of 'x' in the following questions.
+        </div>
+        
+            <div class="question-text">20.992 -24.97% 𝑜𝑓 220.02-?= 131.13</div>
+            <ul class="options-list"><li class="option-item">(a) 225</li><li class="option-item">(b) 125</li><li class="option-item correct">(c) 255</li><li class="option-item">(d) 145</li><li class="option-item">(e) 290</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">212 - 25 100 x 220 - ? = 131 441 - 55 - ? = 131 ? = 386 - 131 ? = 255</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Round messy decimals to friendly whole numbers (e.g. 19.98 → 20, 4.02 → 4). Do brackets first, then divide/multiply, and finish with plus/minus. The answer is **(c)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: Round to integers and calculate the last digit (Unit Digit). Often only one option ends with that digit!</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q73</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            What approximate value come in the place of 'x' in the following questions.
+        </div>
+        
+            <div class="question-text">24.212 + 12.16 =?x (49.99% 𝑜𝑓 55.98)</div>
+            <ul class="options-list"><li class="option-item">(a) 25</li><li class="option-item">(b) 29</li><li class="option-item correct">(c) 21</li><li class="option-item">(d) 17</li><li class="option-item">(e) 33 Directions (74-79): The table given below shows the total number of red and blue balls in five different bags (A, B, C, D & E). it also shows the difference between red and blue balls and percentage of red balls with respect to total balls. Total bags Difference between red and blue balls Percentage of red ball with respect to total balls A 60 62.5% B 198 66.5% C 188 70% D 76 60% E 330 72%</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">242 + 12 =?x (50% 𝑜𝑓 56) 576 + 12 =?x 28 21 =? Sol (74-79) In bag A, Percentage of blue balls = 100 - 62.5 = 37.5% (62.5 - 37.5)% = 60 25% = 60 240 = 100% Red balls = 62.5% of 240 = 150 Blue balls = 240 - 150 = 90 Similarly, Total bags Total balls Red balls Blue balls A 240 150 90 B 600 399 201 C 470 392 141 D 380 228 152 E 750 540 210</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(c)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q74</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The table given below shows the total number of red and blue balls in five
+different bags (A, B, C, D & E). it also shows the difference between red and blue balls and
+percentage of red balls with respect to total balls.
+Total
+bags
+Difference between red and blue
+balls
+Percentage of red ball with respect to total
+balls
+A
+60
+62.5%
+B
+198
+66.5%
+C
+188
+70%
+D
+76
+60%
+E
+330
+72%
+        </div>
+        
+            <div class="question-text">The number of Red ball in A and E together is what percentage of number of blue balls in A and E together.</div>
+            <ul class="options-list"><li class="option-item correct">(a) 230</li><li class="option-item">(b) 220</li><li class="option-item">(c) 240</li><li class="option-item">(d) 280</li><li class="option-item">(e) 260</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (a)</span>
+            </div>
+            <div class="solution-text">Required answer = 150 + 540 90 + 210 x 100 = 230%</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(a)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q75</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The table given below shows the total number of red and blue balls in five
+different bags (A, B, C, D & E). it also shows the difference between red and blue balls and
+percentage of red balls with respect to total balls.
+Total
+bags
+Difference between red and blue
+balls
+Percentage of red ball with respect to total
+balls
+A
+60
+62.5%
+B
+198
+66.5%
+C
+188
+70%
+D
+76
+60%
+E
+330
+72%
+        </div>
+        
+            <div class="question-text">The sum of number of blue balls in B and number of red balls in C are how many less than number of red balls in E.</div>
+            <ul class="options-list"><li class="option-item">(a) 55</li><li class="option-item correct">(b) 53</li><li class="option-item">(c) 50</li><li class="option-item">(d) 58</li><li class="option-item">(e) 56</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (b)</span>
+            </div>
+            <div class="solution-text">Required answer = (201 + 392) - 540 = 53</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(b)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-module">
+        <div class="day-header">
+            <div class="day-title-wrap">
+                <span class="day-badge" style="background: #7c3aed;">DAY 2</span>
+                <h2 class="day-title">Reasoning Speed Scoring (Non-Puzzle Core)</h2>
+            </div>
+            <span class="day-target-pill" style="background: #f5f3ff; color: #6d28d9; border-color: #c4b5fd;">Target: 15 Marks in 10 Min</span>
+        </div>
+        <div class="day-content">
+            <div class="cheat-sheet-box" style="background: #faf5ff; border-color: #c084fc;">
+                <div class="cheat-sheet-title" style="color: #6b21a8;">🧠 Day 2 Unforgettable Cheat Sheet & Mental Tricks</div>
+                <div class="cheat-grid">
+                    <div class="cheat-item">
+                        <strong>⚡ Syllogism 'Only a Few' Decoded:</strong><br>
+                        'Only a few A are B' means two things: (1) Some A are B (True) AND (2) Some A are NOT B (True). Remember: 'All A can never be B'.
+                    </div>
+                    <div class="cheat-item">
+                        <strong>⚡ Inequality Open Door Rule:</strong><br>
+                        `>` is an open door left-to-right. You can walk from A to D as long as all doors face `>` or `>=`. If you hit an opposite `<` door, the path is blocked → False!
+                    </div>
+                    <div class="cheat-item">
+                        <strong>⚡ Blood Relations Tree Method:</strong><br>
+                        Map generations on separate floors! `[+] = Male`, `[-] = Female`, `[=] = Married Couple`. Read sentences backwards from 'my father's son'.
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem; color: #1e3a5f;">🎯 Day 2 Practice Drill: High-Probability Questions</h3>
+            <div class="caselet-questions">
+                
+    <div class="question-card standalone reasoning">
+        <div class="question-header">
+            <span class="question-number reasoning">Q1</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Linear Seating Arrangement</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the given instructions carefully and answer the related questions: A certain number of persons are sitting in a row facing north. Three persons sit between A and B. C sits second to the right of B. D sits fifth to the left of C. Two persons sit between D and E. The number of persons sit between D and C is one more than the number of persons sit between D and F. No one sits to the left of F. The position of A with respect to F is same as the position of C with respect to G. As many persons sit to the left of F as to the right of C.
+        </div>
+        
+            <div class="question-text">How many persons sit between E and G?</div>
+            <ul class="options-list"><li class="option-item">(a) One</li><li class="option-item">(b) Two</li><li class="option-item">(c) Three</li><li class="option-item correct">(d) Four</li><li class="option-item">(e) More than four</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (d)</span>
+            </div>
+            <div class="solution-text">The correct answer is (D) (Four).
+• Arrangement Logic: Fix the definite position cues (e.g., person facing center / extreme left end).
+• Case Elimination: Evaluate the two possible arrangement cases and eliminate the contradictory case to yield the unique final layout: Four.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Like arranging chairs for a birthday party! Start with the most fixed fact (e.g. 'R sits at the corner'). Draw 2 quick diagrams. If a clue breaks the rules in diagram 1, cross it out. Diagram 2 gives the final answer: **(d)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 30-Sec Rule: Always draw maximum 2 parallel cases. The wrong case always eliminates itself within 3 clues.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone reasoning">
+        <div class="question-header">
+            <span class="question-number reasoning">Q2</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Linear Seating Arrangement</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the given instructions carefully and answer the related questions: A certain number of persons are sitting in a row facing north. Three persons sit between A and B. C sits second to the right of B. D sits fifth to the left of C. Two persons sit between D and E. The number of persons sit between D and C is one more than the number of persons sit between D and F. No one sits to the left of F. The position of A with respect to F is same as the position of C with respect to G. As many persons sit to the left of F as to the right of C.
+        </div>
+        
+            <div class="question-text">Who among the following sits third to the left of G?</div>
+            <ul class="options-list"><li class="option-item">(a) B</li><li class="option-item">(b) E</li><li class="option-item correct">(c) A</li><li class="option-item">(d) C</li><li class="option-item">(e) D</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">The correct answer is (C) (A).
+• Arrangement Logic: Fix the definite position cues (e.g., person facing center / extreme left end).
+• Case Elimination: Evaluate the two possible arrangement cases and eliminate the contradictory case to yield the unique final layout: A.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Like arranging chairs for a birthday party! Start with the most fixed fact (e.g. 'R sits at the corner'). Draw 2 quick diagrams. If a clue breaks the rules in diagram 1, cross it out. Diagram 2 gives the final answer: **(c)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 30-Sec Rule: Always draw maximum 2 parallel cases. The wrong case always eliminates itself within 3 clues.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone reasoning">
+        <div class="question-header">
+            <span class="question-number reasoning">Q3</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Linear Seating Arrangement</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the given instructions carefully and answer the related questions: A certain number of persons are sitting in a row facing north. Three persons sit between A and B. C sits second to the right of B. D sits fifth to the left of C. Two persons sit between D and E. The number of persons sit between D and C is one more than the number of persons sit between D and F. No one sits to the left of F. The position of A with respect to F is same as the position of C with respect to G. As many persons sit to the left of F as to the right of C.
+        </div>
+        
+            <div class="question-text">How many persons sit in the row?</div>
+            <ul class="options-list"><li class="option-item">(a) 9</li><li class="option-item">(b) 13</li><li class="option-item">(c) 12</li><li class="option-item">(d) None of the given options</li><li class="option-item correct">(e) 10</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (e)</span>
+            </div>
+            <div class="solution-text">The correct answer is (E) (10).
+• Arrangement Logic: Fix the definite position cues (e.g., person facing center / extreme left end).
+• Case Elimination: Evaluate the two possible arrangement cases and eliminate the contradictory case to yield the unique final layout: 10.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Like arranging chairs for a birthday party! Start with the most fixed fact (e.g. 'R sits at the corner'). Draw 2 quick diagrams. If a clue breaks the rules in diagram 1, cross it out. Diagram 2 gives the final answer: **(e)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 30-Sec Rule: Always draw maximum 2 parallel cases. The wrong case always eliminates itself within 3 clues.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone reasoning">
+        <div class="question-header">
+            <span class="question-number reasoning">Q4</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Syllogism</span>
+        </div>
+        <div class="question-body">
+            
+            <div class="question-text">How many meaningful words can be formed from the 3rd, 5th, 8th and 12th letter from the left end of the word FERMENTATION. If no word is formed, then mark the answer as @ and if more than three words are formed, then mark the answer as #, else choose the correct answer from given options?</div>
+            <ul class="options-list"><li class="option-item">(a) 1</li><li class="option-item correct">(b) 2</li><li class="option-item">(c) 3</li><li class="option-item">(d) #</li><li class="option-item">(e) @</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (b)</span>
+            </div>
+            <div class="solution-text">The correct option is (B) (2).
+• Logical Deduction: Draw the basic Venn diagram representation for the premises.
+• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.
+• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).
+• Result: 2.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(b)** is true.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Trick: 'Only a few A are B' = (Some A are B) + (Some A are NOT B). 'All A can never be B'.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone reasoning">
+        <div class="question-header">
+            <span class="question-number reasoning">Q5</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Syllogism</span>
+        </div>
+        <div class="question-body">
+            
+            <div class="question-text">How many pair of digits can be formed in the number 73915243, which have same number of digits between then as in the number series (both forward and backward direction)?</div>
+            <ul class="options-list"><li class="option-item">(a) None</li><li class="option-item">(b) Two</li><li class="option-item">(c) Three</li><li class="option-item correct">(d) More than three</li><li class="option-item">(e) One Directions (6-8): Study the information carefully and answer the questions given below. Eight persons A, B, C, D, E, F, G and H are members of a three-generation family, with no single parent. G is the daughter-in-law of D. B has no daughter. H is the aunt of A. G is the sister-in-law of C. C is married member of the family. B is the grandfather of A. C and A are of opposite gender. E is the brother of F and has no child.</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (d)</span>
+            </div>
+            <div class="solution-text">The correct option is (D) (More than three).
+• Logical Deduction: Draw the basic Venn diagram representation for the premises.
+• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.
+• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).
+• Result: More than three.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(d)** is true.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Trick: 'Only a few A are B' = (Some A are B) + (Some A are NOT B). 'All A can never be B'.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone reasoning">
+        <div class="question-header">
+            <span class="question-number reasoning">Q6</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Syllogism</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Study the information carefully and answer the questions given below. Eight persons A, B, C, D, E, F, G and H are members of a three-generation family, with no single parent. G is the daughter-in-law of D. B has no daughter. H is the aunt of A. G is the sister-in-law of C. C is married member of the family. B is the grandfather of A. C and A are of opposite gender. E is the brother of F and has no child.
+        </div>
+        
+            <div class="question-text">How is G related to E?</div>
+            <ul class="options-list"><li class="option-item">(a) Wife</li><li class="option-item">(b) Sister</li><li class="option-item correct">(c) Sister-in-law</li><li class="option-item">(d) Mother</li><li class="option-item">(e) Can't be determined</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">The correct option is (C) (Sister-in-law).
+• Logical Deduction: Draw the basic Venn diagram representation for the premises.
+• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.
+• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).
+• Result: Sister-in-law.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(c)** is true.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Trick: 'Only a few A are B' = (Some A are B) + (Some A are NOT B). 'All A can never be B'.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone reasoning">
+        <div class="question-header">
+            <span class="question-number reasoning">Q7</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Syllogism</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Study the information carefully and answer the questions given below. Eight persons A, B, C, D, E, F, G and H are members of a three-generation family, with no single parent. G is the daughter-in-law of D. B has no daughter. H is the aunt of A. G is the sister-in-law of C. C is married member of the family. B is the grandfather of A. C and A are of opposite gender. E is the brother of F and has no child.
+        </div>
+        
+            <div class="question-text">How many male members are there in the family?</div>
+            <ul class="options-list"><li class="option-item">(a) Two</li><li class="option-item">(b) Three</li><li class="option-item">(c) Five</li><li class="option-item correct">(d) Four</li><li class="option-item">(e) None of these</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (d)</span>
+            </div>
+            <div class="solution-text">The correct option is (D) (Four).
+• Logical Deduction: Draw the basic Venn diagram representation for the premises.
+• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.
+• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).
+• Result: Four.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(d)** is true.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Trick: 'Only a few A are B' = (Some A are B) + (Some A are NOT B). 'All A can never be B'.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone reasoning">
+        <div class="question-header">
+            <span class="question-number reasoning">Q8</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Syllogism</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Study the information carefully and answer the questions given below. Eight persons A, B, C, D, E, F, G and H are members of a three-generation family, with no single parent. G is the daughter-in-law of D. B has no daughter. H is the aunt of A. G is the sister-in-law of C. C is married member of the family. B is the grandfather of A. C and A are of opposite gender. E is the brother of F and has no child.
+        </div>
+        
+            <div class="question-text">Who among the following is the mother of E?</div>
+            <ul class="options-list"><li class="option-item">(a) H</li><li class="option-item">(b) A</li><li class="option-item correct">(c) D</li><li class="option-item">(d) C</li><li class="option-item">(e) Can't be determined Directions (9-11): In these questions, the relationship between different elements is shown in the statements. The statements are followed by two conclusions. Study the conclusions based on the given statements and select the appropriate answer:</li><li class="option-item">(a) If only conclusion I is true</li><li class="option-item">(b) If only conclusion II is true</li><li class="option-item correct">(c) If either conclusion I or II is true</li><li class="option-item">(d) If both conclusions I and II are true</li><li class="option-item">(e) If neither conclusion I nor II is true</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">The correct option is (C) (D).
+• Logical Deduction: Draw the basic Venn diagram representation for the premises.
+• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.
+• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).
+• Result: D.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(c)** is true.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Trick: 'Only a few A are B' = (Some A are B) + (Some A are NOT B). 'All A can never be B'.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone reasoning">
+        <div class="question-header">
+            <span class="question-number reasoning">Q9</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Syllogism</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            In these questions, the relationship between different elements is shown in
+the statements. The statements are followed by two conclusions. Study the conclusions based on
+the given statements and select the appropriate answer:
+(a) If only conclusion I is true
+(b) If only conclusion II is true
+(c) If either conclusion I or II is true
+(d) If both conclusions I and II are true
+(e) If neither conclusion I nor II is true
+        </div>
+        
+            <div class="question-text">Statements: O > S = G <= R >= K; L <= R =P; T < J = P Conclusions: I. S < L II. J >= G</div>
+            
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (b)</span>
+            </div>
+            <div class="solution-text">I. S < L (False) II. J >= G (True)</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(b)** is true.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Trick: 'Only a few A are B' = (Some A are B) + (Some A are NOT B). 'All A can never be B'.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone reasoning">
+        <div class="question-header">
+            <span class="question-number reasoning">Q10</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Syllogism</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            In these questions, the relationship between different elements is shown in
+the statements. The statements are followed by two conclusions. Study the conclusions based on
+the given statements and select the appropriate answer:
+(a) If only conclusion I is true
+(b) If only conclusion II is true
+(c) If either conclusion I or II is true
+(d) If both conclusions I and II are true
+(e) If neither conclusion I nor II is true
+        </div>
+        
+            <div class="question-text">Statements: Q <= M > D > E = T; F = G >= H < C < T >= A Conclusions: I. A <= M II. F > Q</div>
+            
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (e)</span>
+            </div>
+            <div class="solution-text">I. A <= M (False) II. F > Q (False)</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(e)** is true.</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 5-Sec Trick: 'Only a few A are B' = (Some A are B) + (Some A are NOT B). 'All A can never be B'.</div>
+        </div>
+        
+    </div>
+    
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-module">
+        <div class="day-header">
+            <div class="day-title-wrap">
+                <span class="day-badge" style="background: #d97706;">DAY 3</span>
+                <h2 class="day-title">English Grammar & High-ROI Scoring</h2>
+            </div>
+            <span class="day-target-pill" style="background: #fffbeb; color: #b45309; border-color: #fde68a;">Target: 20+ Marks in 15 Min</span>
+        </div>
+        <div class="day-content">
+            <div class="cheat-sheet-box" style="background: #fffdf5; border-color: #facc15;">
+                <div class="cheat-sheet-title" style="color: #854d0e;">🧠 Day 3 Unforgettable Cheat Sheet & Mental Tricks</div>
+                <div class="cheat-grid">
+                    <div class="cheat-item">
+                        <strong>⚡ Subject-Verb Concord (70% of Errors):</strong><br>
+                        Singular subject gets singular verb ('The quality of apples **is** good'). When separated by 'along with', 'as well as', verb follows the FIRST subject!
+                    </div>
+                    <div class="cheat-item">
+                        <strong>⚡ Word Swap Part-of-Speech Check:</strong><br>
+                        An adjective must touch a noun ('economic growth'). If a verb sits before a noun, swap it with the bold word that fits the grammar role.
+                    </div>
+                    <div class="cheat-item">
+                        <strong>⚡ Cloze Test Context & Collocation:</strong><br>
+                        Decide positive vs. negative tone. Eliminate options that have the wrong polarity or violate standard phrases (e.g. 'foster relationships').
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem; color: #1e3a5f;">🎯 Day 3 Practice Drill: High-Probability Questions</h3>
+            <div class="caselet-questions">
+                
+    <div class="question-card standalone english">
+        <div class="question-header">
+            <span class="question-number english">Q36</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Reading Comprehension</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the following passage and answer the given questions. The concept of cloud kitchens, also known as virtual or ghost kitchens, has become one of the fastest- growing trends in the food industry. Unlike traditional restaurants, cloud kitchens operate without a dine-in facility, focusing entirely on online orders and delivery services. This model has gained momentum due to changing consumer habits, technological integration, and the growing demand for convenience. One of the most significant economic advantages of cloud kitchens is cost efficiency. By eliminating the expenses of prime-location rentals, heavy de cor, and customer service staff, businesses can focus resources on food quality, marketing, and delivery logistics. For many entrepreneurs, launching a restaurant earlier seemed like an elusive dream, but cloud kitchens have made it possible with lower investment and quicker setup. The global growth of cloud kitchens is impressive. In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold compared to previous years. Much of this growth has been driven by the popularity of food delivery apps where customers need to tap once on their screens to get a meal delivered. Similarly, the United States has set an ambitious target, aiming to generate around $27 billion from cloud kitchen operations between 2027 and 2032. Such projections underline the crucial role cloud kitchens will play in the food economy of the future. Beyond profits, cloud kitchens contribute positively to the overall economy by creating jobs in cooking, packaging, logistics, and technology support. They also encourage collaborations with delivery platforms and boost allied sectors like packaging manufacturing and food supply chains. Much of this work is quietly done __________________, yet it strengthens multiple layers of the economy. However, this rapid growth has raised concerns. While governments have issued regulations concerning hygiene, licensing, and safety standards, many restaurants operating as cloud kitchens fail to comply strictly with these rules. The lack of regular inspections and the rush to meet demand often lead to corners being cut, raising questions about consumer safety and long-term sustainability. In conclusion, cloud kitchens represent a transformative shift in the food and service industry. They are cost-effective, scalable, and job-generating, making them vital for economic growth. Yet, their true potential will only be realized when strict adherence to regulations ensures that quality and safety are never compromised.
+        </div>
+        
+            <div class="question-text">What is the underlying reason cloud kitchens have enabled more entrepreneurs to enter the food business?</div>
+            <ul class="options-list"><li class="option-item">(a) The emergence of global food trends requiring innovative business models.</li><li class="option-item">(b) The increase in food delivery app usage that encourages mass entry.</li><li class="option-item correct">(c) The substantial decrease in start-up and operational costs associated with running a food business.</li><li class="option-item">(d) The ability to access a wider consumer base without geographical limitations.</li><li class="option-item">(e) The availability of shared kitchen infrastructure and government subsidies in urban areas.</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">The passage notes: "cloud kitchens have made it possible with lower investment and quicker setup." and "By eliminating the expenses of prime-location rentals, heavy décor, and customer service staff…" Thus, the underlying reason is the decrease in start-up and operational costs, not just app usage or subsidies. Correct answer: (c) Detailed Analysis of Options: * (a) The emergence of global food trends requiring innovative business models. * While global food trends are influencing business models, the passage clearly highlights cost efficiency as the main reason entrepreneurs are able to start restaurants more easily. Hence, this is not the underlying reason. * (b) The increase in food delivery app usage that encourages mass entry. * Food delivery apps boost consumer demand, but they are not the primary enabler for entrepreneurs to start food businesses. They support the growth of cloud kitchens but do not reduce the barrier to entry. * (c) The substantial decrease in start-up and operational costs associated with running a food business. * This is directly supported by the passage: "By eliminating the expenses of prime-location rentals, heavy décor, and customer service staff, businesses can focus resources on food quality, marketing, and delivery logistics." * Thus, lower costs make it possible for more entrepreneurs to launch their ventures. * (d) The ability to access a wider consumer base without geographical limitations. * While true in some contexts, the passage emphasizes cost reduction as the main enabler for entrepreneurs rather than just customer reach. * (e) The availability of shared kitchen infrastructure and government subsidies in urban areas. * The passage does not mention government subsidies or shared infrastructure as the key factor, so this is not correct.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(c)** is the only correct fact!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: If an option uses extreme words like 'ALWAYS', 'EVERYONE', or 'NEVER', it is almost always a trap. Pick the moderate, factual choice.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone english">
+        <div class="question-header">
+            <span class="question-number english">Q37</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Reading Comprehension</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the following passage and answer the given questions. The concept of cloud kitchens, also known as virtual or ghost kitchens, has become one of the fastest- growing trends in the food industry. Unlike traditional restaurants, cloud kitchens operate without a dine-in facility, focusing entirely on online orders and delivery services. This model has gained momentum due to changing consumer habits, technological integration, and the growing demand for convenience. One of the most significant economic advantages of cloud kitchens is cost efficiency. By eliminating the expenses of prime-location rentals, heavy de cor, and customer service staff, businesses can focus resources on food quality, marketing, and delivery logistics. For many entrepreneurs, launching a restaurant earlier seemed like an elusive dream, but cloud kitchens have made it possible with lower investment and quicker setup. The global growth of cloud kitchens is impressive. In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold compared to previous years. Much of this growth has been driven by the popularity of food delivery apps where customers need to tap once on their screens to get a meal delivered. Similarly, the United States has set an ambitious target, aiming to generate around $27 billion from cloud kitchen operations between 2027 and 2032. Such projections underline the crucial role cloud kitchens will play in the food economy of the future. Beyond profits, cloud kitchens contribute positively to the overall economy by creating jobs in cooking, packaging, logistics, and technology support. They also encourage collaborations with delivery platforms and boost allied sectors like packaging manufacturing and food supply chains. Much of this work is quietly done __________________, yet it strengthens multiple layers of the economy. However, this rapid growth has raised concerns. While governments have issued regulations concerning hygiene, licensing, and safety standards, many restaurants operating as cloud kitchens fail to comply strictly with these rules. The lack of regular inspections and the rush to meet demand often lead to corners being cut, raising questions about consumer safety and long-term sustainability. In conclusion, cloud kitchens represent a transformative shift in the food and service industry. They are cost-effective, scalable, and job-generating, making them vital for economic growth. Yet, their true potential will only be realized when strict adherence to regulations ensures that quality and safety are never compromised.
+        </div>
+        
+            <div class="question-text">Which of the following statements is/are CORRECT according to the passage? (I) Technological tools and mobile apps have played a significant role in the adoption of cloud kitchens. (II) Britain experienced a stagnant cloud kitchen market until 2023. (III) Many cloud kitchens fail to comply with food safety rules due to operational urgency.</div>
+            <ul class="options-list"><li class="option-item">(a) Only (I)</li><li class="option-item correct">(b) Both (I) and (III)</li><li class="option-item">(c) Only (II)</li><li class="option-item">(d) Both (II) and (III)</li><li class="option-item">(e) All (I), (II), and (III)</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (b)</span>
+            </div>
+            <div class="solution-text">Both (I) and (III) Statement-wise Analysis: * (I) Technological tools and mobile apps have played a significant role in the adoption of cloud kitchens. * Correct. The passage mentions: "Much of this growth has been driven by the popularity of food delivery apps where customers need to tap once on their screens to get a meal delivered." * This clearly highlights the role of technology and apps. * (II) Britain experienced a stagnant cloud kitchen market until 2023. * Incorrect. The passage states: "In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold compared to previous years." * The word "stagnant" is not mentioned. The market grew rapidly in 2023 but not necessarily from stagnation. * (III) Many cloud kitchens fail to comply with food safety rules due to operational urgency. * Correct. The passage states: "The lack of regular inspections and the rush to meet demand often lead to corners being cut, raising questions about consumer safety." * This supports the statement.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(b)** is the only correct fact!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: If an option uses extreme words like 'ALWAYS', 'EVERYONE', or 'NEVER', it is almost always a trap. Pick the moderate, factual choice.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone english">
+        <div class="question-header">
+            <span class="question-number english">Q38</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Reading Comprehension</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the following passage and answer the given questions. The concept of cloud kitchens, also known as virtual or ghost kitchens, has become one of the fastest- growing trends in the food industry. Unlike traditional restaurants, cloud kitchens operate without a dine-in facility, focusing entirely on online orders and delivery services. This model has gained momentum due to changing consumer habits, technological integration, and the growing demand for convenience. One of the most significant economic advantages of cloud kitchens is cost efficiency. By eliminating the expenses of prime-location rentals, heavy de cor, and customer service staff, businesses can focus resources on food quality, marketing, and delivery logistics. For many entrepreneurs, launching a restaurant earlier seemed like an elusive dream, but cloud kitchens have made it possible with lower investment and quicker setup. The global growth of cloud kitchens is impressive. In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold compared to previous years. Much of this growth has been driven by the popularity of food delivery apps where customers need to tap once on their screens to get a meal delivered. Similarly, the United States has set an ambitious target, aiming to generate around $27 billion from cloud kitchen operations between 2027 and 2032. Such projections underline the crucial role cloud kitchens will play in the food economy of the future. Beyond profits, cloud kitchens contribute positively to the overall economy by creating jobs in cooking, packaging, logistics, and technology support. They also encourage collaborations with delivery platforms and boost allied sectors like packaging manufacturing and food supply chains. Much of this work is quietly done __________________, yet it strengthens multiple layers of the economy. However, this rapid growth has raised concerns. While governments have issued regulations concerning hygiene, licensing, and safety standards, many restaurants operating as cloud kitchens fail to comply strictly with these rules. The lack of regular inspections and the rush to meet demand often lead to corners being cut, raising questions about consumer safety and long-term sustainability. In conclusion, cloud kitchens represent a transformative shift in the food and service industry. They are cost-effective, scalable, and job-generating, making them vital for economic growth. Yet, their true potential will only be realized when strict adherence to regulations ensures that quality and safety are never compromised.
+        </div>
+        
+            <div class="question-text">Which of the following situations best explains the concern highlighted in the passage?</div>
+            <ul class="options-list"><li class="option-item correct">(a) A cloud kitchen receives a five-star rating for speedy delivery despite complaints about poor food quality.</li><li class="option-item">(b) A traditional restaurant installs a robot chef to improve efficiency and reduce labor costs.</li><li class="option-item">(c) A local food vendor switches to cloud kitchen services and increases profits.</li><li class="option-item">(d) A delivery app offers discounts to promote lesser-known cloud kitchens.</li><li class="option-item">(e) A food safety authority mandates regular inspections for dine-in restaurants only.</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (a)</span>
+            </div>
+            <div class="solution-text">The final paragraph emphasizes the tension between rapid growth and compromised food safety or quality: "Yet, their true potential will only be realized when strict adherence to regulations ensures that quality and safety are never compromised." Option (a) exemplifies that-business success despite compromised food standards. Correct answer: (a) Option-wise Analysis: * (a) A cloud kitchen receives a five-star rating for speedy delivery despite complaints about poor food quality. * Correct. The passage points out that in the rush to meet demand, cloud kitchens often compromise on hygiene and quality standards. This situation directly reflects the concern raised. * (b) A traditional restaurant installs a robot chef to improve efficiency and reduce labor costs. * Incorrect. This shows innovation in operations but does not connect with the issue of safety or regulation. * (c) A local food vendor switches to cloud kitchen services and increases profits. * Incorrect. This represents economic benefit, not the highlighted concern about compromised quality and safety. * (d) A delivery app offers discounts to promote lesser-known cloud kitchens. * Incorrect. This emphasizes promotional strategies and growth, not consumer safety or rule compliance. * (e) A food safety authority mandates regular inspections for dine-in restaurants only. * Incorrect. While it hints at regulatory imbalance, the passage specifically stresses that cloud kitchens themselves often fail to comply because of operational urgency.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(a)** is the only correct fact!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: If an option uses extreme words like 'ALWAYS', 'EVERYONE', or 'NEVER', it is almost always a trap. Pick the moderate, factual choice.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone english">
+        <div class="question-header">
+            <span class="question-number english">Q39</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Reading Comprehension</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the following passage and answer the given questions. The concept of cloud kitchens, also known as virtual or ghost kitchens, has become one of the fastest- growing trends in the food industry. Unlike traditional restaurants, cloud kitchens operate without a dine-in facility, focusing entirely on online orders and delivery services. This model has gained momentum due to changing consumer habits, technological integration, and the growing demand for convenience. One of the most significant economic advantages of cloud kitchens is cost efficiency. By eliminating the expenses of prime-location rentals, heavy de cor, and customer service staff, businesses can focus resources on food quality, marketing, and delivery logistics. For many entrepreneurs, launching a restaurant earlier seemed like an elusive dream, but cloud kitchens have made it possible with lower investment and quicker setup. The global growth of cloud kitchens is impressive. In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold compared to previous years. Much of this growth has been driven by the popularity of food delivery apps where customers need to tap once on their screens to get a meal delivered. Similarly, the United States has set an ambitious target, aiming to generate around $27 billion from cloud kitchen operations between 2027 and 2032. Such projections underline the crucial role cloud kitchens will play in the food economy of the future. Beyond profits, cloud kitchens contribute positively to the overall economy by creating jobs in cooking, packaging, logistics, and technology support. They also encourage collaborations with delivery platforms and boost allied sectors like packaging manufacturing and food supply chains. Much of this work is quietly done __________________, yet it strengthens multiple layers of the economy. However, this rapid growth has raised concerns. While governments have issued regulations concerning hygiene, licensing, and safety standards, many restaurants operating as cloud kitchens fail to comply strictly with these rules. The lack of regular inspections and the rush to meet demand often lead to corners being cut, raising questions about consumer safety and long-term sustainability. In conclusion, cloud kitchens represent a transformative shift in the food and service industry. They are cost-effective, scalable, and job-generating, making them vital for economic growth. Yet, their true potential will only be realized when strict adherence to regulations ensures that quality and safety are never compromised.
+        </div>
+        
+            <div class="question-text">What does the passage say about cloud kitchens in Britain?</div>
+            <ul class="options-list"><li class="option-item">(a) They were banned in 2023 due to safety issues.</li><li class="option-item correct">(b) They grew three times larger in 2023 compared to earlier years.</li><li class="option-item">(c) They replaced all traditional restaurants by 2023.</li><li class="option-item">(d) They focused only on packaging and delivery.</li><li class="option-item">(e) They were introduced for the first time in 2023.</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (b)</span>
+            </div>
+            <div class="solution-text">From the passage: "In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold…" Correct answer: (b) Option-wise Analysis: * (a) They were banned in 2023 due to safety issues. * Incorrect. The passage does mention safety concerns, but nowhere does it say cloud kitchens were banned in Britain. * (b) They grew three times larger in 2023 compared to earlier years. * Correct. The passage clearly states: "In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold compared to previous years." This matches the option exactly. * (c) They replaced all traditional restaurants by 2023. * Incorrect. The passage does not claim that cloud kitchens completely replaced traditional restaurants. * (d) They focused only on packaging and delivery. * Incorrect. Cloud kitchens focus on online orders and delivery, but the passage does not state that Britain's cloud kitchens focused only on packaging and delivery. * (e) They were introduced for the first time in 2023. * Incorrect. The passage never suggests 2023 was the starting year; instead, it highlights major growth in that year.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(b)** is the only correct fact!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: If an option uses extreme words like 'ALWAYS', 'EVERYONE', or 'NEVER', it is almost always a trap. Pick the moderate, factual choice.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone english">
+        <div class="question-header">
+            <span class="question-number english">Q40</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Reading Comprehension</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the following passage and answer the given questions. The concept of cloud kitchens, also known as virtual or ghost kitchens, has become one of the fastest- growing trends in the food industry. Unlike traditional restaurants, cloud kitchens operate without a dine-in facility, focusing entirely on online orders and delivery services. This model has gained momentum due to changing consumer habits, technological integration, and the growing demand for convenience. One of the most significant economic advantages of cloud kitchens is cost efficiency. By eliminating the expenses of prime-location rentals, heavy de cor, and customer service staff, businesses can focus resources on food quality, marketing, and delivery logistics. For many entrepreneurs, launching a restaurant earlier seemed like an elusive dream, but cloud kitchens have made it possible with lower investment and quicker setup. The global growth of cloud kitchens is impressive. In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold compared to previous years. Much of this growth has been driven by the popularity of food delivery apps where customers need to tap once on their screens to get a meal delivered. Similarly, the United States has set an ambitious target, aiming to generate around $27 billion from cloud kitchen operations between 2027 and 2032. Such projections underline the crucial role cloud kitchens will play in the food economy of the future. Beyond profits, cloud kitchens contribute positively to the overall economy by creating jobs in cooking, packaging, logistics, and technology support. They also encourage collaborations with delivery platforms and boost allied sectors like packaging manufacturing and food supply chains. Much of this work is quietly done __________________, yet it strengthens multiple layers of the economy. However, this rapid growth has raised concerns. While governments have issued regulations concerning hygiene, licensing, and safety standards, many restaurants operating as cloud kitchens fail to comply strictly with these rules. The lack of regular inspections and the rush to meet demand often lead to corners being cut, raising questions about consumer safety and long-term sustainability. In conclusion, cloud kitchens represent a transformative shift in the food and service industry. They are cost-effective, scalable, and job-generating, making them vital for economic growth. Yet, their true potential will only be realized when strict adherence to regulations ensures that quality and safety are never compromised.
+        </div>
+        
+            <div class="question-text">Which of the following statements is/are factually INCORRECT based on the passage? (I) The global rise of cloud kitchens has had little to no impact on auxiliary sectors such as food supply chains and packaging. (II) In the United States, cloud kitchens are projected to contribute nearly $27 billion to the economy by the year 2027 alone. (III) One of the key reasons behind the proliferation of cloud kitchens is the substantial reduction in fixed operational costs.</div>
+            <ul class="options-list"><li class="option-item">(a) Only (I)</li><li class="option-item correct">(b) Both (I) and (II)</li><li class="option-item">(c) Only (III)</li><li class="option-item">(d) Both (I) and (III)</li><li class="option-item">(e) All (I), (II), and (III)</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (b)</span>
+            </div>
+            <div class="solution-text">Analysis: Statement (I): "The global rise of cloud kitchens has had little to no impact on auxiliary sectors such as food supply chains and packaging." → Incorrect. The passage clearly states: "They also encourage collaborations with delivery platforms and boost allied sectors like packaging manufacturing and food supply chains." Hence, Statement I contradicts the passage. Statement (II): "In the United States, cloud kitchens are projected to contribute nearly $27 billion to the economy by the year 2027 alone." → Incorrect. The passage says: "The United States has set an ambitious target, aiming to generate around $27 billion from cloud kitchen operations between 2027 and 2032." This means the amount is projected over a span of 5 years, not just by 2027. So the statement is factually wrong. Statement (III): "One of the key reasons behind the proliferation of cloud kitchens is the substantial reduction in fixed operational costs." → Correct. The passage says: "One of the most significant economic advantages of cloud kitchens is cost efficiency. By eliminating the expenses of prime-location rentals, heavy décor, and customer service staff…" This validates Statement III. Thus, only Statements I and II are incorrect. Correct answer: (b) Both (I) and (II)</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(b)** is the only correct fact!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: If an option uses extreme words like 'ALWAYS', 'EVERYONE', or 'NEVER', it is almost always a trap. Pick the moderate, factual choice.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone english">
+        <div class="question-header">
+            <span class="question-number english">Q41</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Reading Comprehension</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the following passage and answer the given questions. The concept of cloud kitchens, also known as virtual or ghost kitchens, has become one of the fastest- growing trends in the food industry. Unlike traditional restaurants, cloud kitchens operate without a dine-in facility, focusing entirely on online orders and delivery services. This model has gained momentum due to changing consumer habits, technological integration, and the growing demand for convenience. One of the most significant economic advantages of cloud kitchens is cost efficiency. By eliminating the expenses of prime-location rentals, heavy de cor, and customer service staff, businesses can focus resources on food quality, marketing, and delivery logistics. For many entrepreneurs, launching a restaurant earlier seemed like an elusive dream, but cloud kitchens have made it possible with lower investment and quicker setup. The global growth of cloud kitchens is impressive. In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold compared to previous years. Much of this growth has been driven by the popularity of food delivery apps where customers need to tap once on their screens to get a meal delivered. Similarly, the United States has set an ambitious target, aiming to generate around $27 billion from cloud kitchen operations between 2027 and 2032. Such projections underline the crucial role cloud kitchens will play in the food economy of the future. Beyond profits, cloud kitchens contribute positively to the overall economy by creating jobs in cooking, packaging, logistics, and technology support. They also encourage collaborations with delivery platforms and boost allied sectors like packaging manufacturing and food supply chains. Much of this work is quietly done __________________, yet it strengthens multiple layers of the economy. However, this rapid growth has raised concerns. While governments have issued regulations concerning hygiene, licensing, and safety standards, many restaurants operating as cloud kitchens fail to comply strictly with these rules. The lack of regular inspections and the rush to meet demand often lead to corners being cut, raising questions about consumer safety and long-term sustainability. In conclusion, cloud kitchens represent a transformative shift in the food and service industry. They are cost-effective, scalable, and job-generating, making them vital for economic growth. Yet, their true potential will only be realized when strict adherence to regulations ensures that quality and safety are never compromised.
+        </div>
+        
+            <div class="question-text">Choose the most suitable phrase for the given blank.</div>
+            <ul class="options-list"><li class="option-item">(a) in broad daylight</li><li class="option-item">(b) without permission</li><li class="option-item">(c) on live television</li><li class="option-item correct">(d) behind the scenes</li><li class="option-item">(e) under pressure</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (d)</span>
+            </div>
+            <div class="solution-text">The context of the sentence implies that the work is important but not visible to the public, yet still contributes significantly to the economy. The phrase "behind the scenes" perfectly captures this idea - referring to actions that occur out of public view but are essential. Now, let's check each option: * (a) in broad daylight * Incorrect. This phrase means something done openly and visibly, which contradicts the idea of work being quietly done. * (b) without permission * Incorrect. The passage does not suggest that the work is unauthorized; rather, it stresses quiet contributions. * (c) on live television * Incorrect. This would mean publicly broadcasted, which again contradicts the "quietly done" context. * (d) behind the scenes * Correct. This phrase means work being done quietly, without much public attention, yet still crucial. It perfectly fits the context. * (e) under pressure * Incorrect. Though urgency is mentioned elsewhere, here the emphasis is on quiet, unnoticed contributions, not stress.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(d)** is the only correct fact!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: If an option uses extreme words like 'ALWAYS', 'EVERYONE', or 'NEVER', it is almost always a trap. Pick the moderate, factual choice.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone english">
+        <div class="question-header">
+            <span class="question-number english">Q42</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Reading Comprehension</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the following passage and answer the given questions. The concept of cloud kitchens, also known as virtual or ghost kitchens, has become one of the fastest- growing trends in the food industry. Unlike traditional restaurants, cloud kitchens operate without a dine-in facility, focusing entirely on online orders and delivery services. This model has gained momentum due to changing consumer habits, technological integration, and the growing demand for convenience. One of the most significant economic advantages of cloud kitchens is cost efficiency. By eliminating the expenses of prime-location rentals, heavy de cor, and customer service staff, businesses can focus resources on food quality, marketing, and delivery logistics. For many entrepreneurs, launching a restaurant earlier seemed like an elusive dream, but cloud kitchens have made it possible with lower investment and quicker setup. The global growth of cloud kitchens is impressive. In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold compared to previous years. Much of this growth has been driven by the popularity of food delivery apps where customers need to tap once on their screens to get a meal delivered. Similarly, the United States has set an ambitious target, aiming to generate around $27 billion from cloud kitchen operations between 2027 and 2032. Such projections underline the crucial role cloud kitchens will play in the food economy of the future. Beyond profits, cloud kitchens contribute positively to the overall economy by creating jobs in cooking, packaging, logistics, and technology support. They also encourage collaborations with delivery platforms and boost allied sectors like packaging manufacturing and food supply chains. Much of this work is quietly done __________________, yet it strengthens multiple layers of the economy. However, this rapid growth has raised concerns. While governments have issued regulations concerning hygiene, licensing, and safety standards, many restaurants operating as cloud kitchens fail to comply strictly with these rules. The lack of regular inspections and the rush to meet demand often lead to corners being cut, raising questions about consumer safety and long-term sustainability. In conclusion, cloud kitchens represent a transformative shift in the food and service industry. They are cost-effective, scalable, and job-generating, making them vital for economic growth. Yet, their true potential will only be realized when strict adherence to regulations ensures that quality and safety are never compromised.
+        </div>
+        
+            <div class="question-text">Choose the word that is grammatically and contextually most suitable to replace "elusive" as used in the passage:</div>
+            <ul class="options-list"><li class="option-item">(a) Obvious</li><li class="option-item">(b) Achievable</li><li class="option-item correct">(c) Unattainable</li><li class="option-item">(d) Defining</li><li class="option-item">(e) Difficult</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">"Elusive" = difficult to catch, achieve, or define. Meanings: Option-wise Analysis: * (a) Obvious o English meaning: Easily seen, clear, or self-evident. o Hindi meaning: स्पष्ट, साफ़ o Incorrect, because the dream of launching a restaurant was not "clear" or "evident"; it was difficult. * (b) Achievable o English meaning: Possible to do or attain. o Hindi meaning: प्राप्त करने योग्य, हाससल सकया जा सकने वाला o Incorrect, because the passage conveys the opposite idea-that the dream was not achievable earlier. * (c) Unattainable o English meaning: Impossible to achieve or reach. o Hindi meaning: अप्राप्य, न हाससल होने वाला o Correct, as it directly matches the sense of "elusive dream" being out of reach. * (d) Defining o English meaning: Critically important, decisive, or setting a clear meaning. o Hindi meaning: सनर्ाायक, पररभासित करने वाला o Incorrect, because the passage talks about possibility, not definition. * (e) Difficult o English meaning: Hard to do or deal with. o Hindi meaning: कसिन, मुश्किल o Partially correct, but not as strong as "unattainable." "Elusive" goes beyond just "difficult" - it implies nearly impossible. Correct answer: (c)</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(c)** is the only correct fact!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: If an option uses extreme words like 'ALWAYS', 'EVERYONE', or 'NEVER', it is almost always a trap. Pick the moderate, factual choice.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone english">
+        <div class="question-header">
+            <span class="question-number english">Q43</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Reading Comprehension</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            Read the following passage and answer the given questions. The concept of cloud kitchens, also known as virtual or ghost kitchens, has become one of the fastest- growing trends in the food industry. Unlike traditional restaurants, cloud kitchens operate without a dine-in facility, focusing entirely on online orders and delivery services. This model has gained momentum due to changing consumer habits, technological integration, and the growing demand for convenience. One of the most significant economic advantages of cloud kitchens is cost efficiency. By eliminating the expenses of prime-location rentals, heavy de cor, and customer service staff, businesses can focus resources on food quality, marketing, and delivery logistics. For many entrepreneurs, launching a restaurant earlier seemed like an elusive dream, but cloud kitchens have made it possible with lower investment and quicker setup. The global growth of cloud kitchens is impressive. In Britain, the industry witnessed a dramatic transformation in 2023, expanding nearly threefold compared to previous years. Much of this growth has been driven by the popularity of food delivery apps where customers need to tap once on their screens to get a meal delivered. Similarly, the United States has set an ambitious target, aiming to generate around $27 billion from cloud kitchen operations between 2027 and 2032. Such projections underline the crucial role cloud kitchens will play in the food economy of the future. Beyond profits, cloud kitchens contribute positively to the overall economy by creating jobs in cooking, packaging, logistics, and technology support. They also encourage collaborations with delivery platforms and boost allied sectors like packaging manufacturing and food supply chains. Much of this work is quietly done __________________, yet it strengthens multiple layers of the economy. However, this rapid growth has raised concerns. While governments have issued regulations concerning hygiene, licensing, and safety standards, many restaurants operating as cloud kitchens fail to comply strictly with these rules. The lack of regular inspections and the rush to meet demand often lead to corners being cut, raising questions about consumer safety and long-term sustainability. In conclusion, cloud kitchens represent a transformative shift in the food and service industry. They are cost-effective, scalable, and job-generating, making them vital for economic growth. Yet, their true potential will only be realized when strict adherence to regulations ensures that quality and safety are never compromised.
+        </div>
+        
+            <div class="question-text">What is the closest meaning of the word "done" as used in the passage?</div>
+            <ul class="options-list"><li class="option-item correct">(a) Completed</li><li class="option-item">(b) Final</li><li class="option-item">(c) Avoided</li><li class="option-item">(d) Attained</li><li class="option-item">(e) Repeated</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (a)</span>
+            </div>
+            <div class="solution-text">In this context, "done behind the scenes" refers to work that is carried out or completed quietly, without public attention. Option-wise Meanings and Analysis: * (a) Completed o English meaning: Finished, carried out successfully. o Hindi meaning: पूरा सकया हुआ, संपन्न o Correct, as "done" here refers to work being completed in the background. * (b) Final o English meaning: Last stage, ultimate, not to be changed. o Hindi meaning: अंसतम, अंसतम रूप से तय o Incorrect, since the passage is not about something being the last stage but about work being carried out. * (c) Avoided o English meaning: Kept away from, prevented. o Hindi meaning: टाला गया, बचा सलया गया o Incorrect, because "done" means work performed, not avoided. * (d) Attained o English meaning: Reached or achieved a goal. o Hindi meaning: प्राप्त सकया हुआ, हाससल सकया o Incorrect, as "done" here refers to action completed, not something achieved. * (e) Repeated o English meaning: Done again, performed more than once. o Hindi meaning: दोहराया हुआ, बार-बार सकया गया o Incorrect, because "done" means carried out once, not repeated.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(a)** is the only correct fact!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: If an option uses extreme words like 'ALWAYS', 'EVERYONE', or 'NEVER', it is almost always a trap. Pick the moderate, factual choice.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone english">
+        <div class="question-header">
+            <span class="question-number english">Q44</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Grammar & Vocabulary</span>
+        </div>
+        <div class="question-body">
+            
+            <div class="question-text">What is the most appropriate meaning of the word "tap" as used in this context?</div>
+            <ul class="options-list"><li class="option-item">(a) Strike</li><li class="option-item correct">(b) Click</li><li class="option-item">(c) Extract</li><li class="option-item">(d) Control</li><li class="option-item">(e) Attach Directions (45-49): The following question contains a sentence with a blank. Choose the most appropriate word or phrase from the given options that can most suitably replace the blank in the sentence.</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (b)</span>
+            </div>
+            <div class="solution-text">The correct answer is "Click". Option-wise Meanings and Analysis: * (a) Strike o English meaning: Hit forcefully. o Hindi meaning: प्रहार करना, मारना o Incorrect. "Tap" here does not mean hitting hard, but lightly touching a screen. * (b) Click o English meaning: Press or select something on a screen with a finger or mouse. o Hindi meaning: दबाना, श्किक करना o Correct. Fits perfectly with "tap once on their screens" in the context of using apps. * (c) Extract o English meaning: Remove or take out something. o Hindi meaning: सनकालना, उतारना o Incorrect, as the passage does not talk about removing but about screen interaction. * (d) Control o English meaning: To direct, manage, or regulate something. o Hindi meaning: सनयंसित करना, काबू रखना o Incorrect, since "tap" does not imply controlling. * (e) Attach o English meaning: To join or fix something. o Hindi meaning: जोड़ना, संलग्न करना o Incorrect, as this has no relevance to the digital screen action described.</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Sentences work like a seesaw. If the subject is singular (like 'The boy'), the verb must have an 's' ('runs'). If the subject is plural ('The boys'), the verb has no 's' ('run'). In this question, the grammar is broken at **(b)** because the words don't match in number or tense!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: Circle the main Subject, point an arrow to the Verb. If one is singular and other plural, that's your error!</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone english">
+        <div class="question-header">
+            <span class="question-number english">Q45</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Grammar & Vocabulary</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The following question contains a sentence with a blank. Choose the most appropriate word or phrase from the given options that can most suitably replace the blank in the sentence.
+        </div>
+        
+            <div class="question-text">The dentist had to _____________ the decayed tooth to prevent further infection.</div>
+            <ul class="options-list"><li class="option-item">(a) modify</li><li class="option-item">(b) excuse</li><li class="option-item">(c) recruit</li><li class="option-item">(d) amplify</li><li class="option-item correct">(e) remove</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (e)</span>
+            </div>
+            <div class="solution-text">The correct answer is: (e) remove Sentence: The dentist had to _____________ the decayed tooth to prevent further infection. Context: A decayed tooth can cause infection, so the dentist would take it out (remove). Option Analysis: (a) modify * English: to change slightly. * Hindi: संशोसित करना * Example: The teacher modified the lesson plan. * Incorrect - you cannot "modify" a decayed tooth to stop infection. (b) excuse * English: to forgive or justify. * Hindi: माफ़ करना * Example: Please excuse my mistake. * Incorrect - meaningless in this context. (c) recruit * English: to hire or enlist. * Hindi: भती करना * Example: The company will recruit new employees. * Incorrect - irrelevant to teeth. (d) amplify * English: to increase or make stronger. * Hindi: बढाना * Example: The microphone amplified his voice. * Incorrect - opposite meaning; dentist reduces infection, not amplifies it. (e) remove * English: to take away, eliminate. * Hindi: सनकालना / हटाना * Example: The surgeon removed the tumor successfully. * Correct - dentist removes the tooth to prevent infection. Final Answer: (e) remove</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Sentences work like a seesaw. If the subject is singular (like 'The boy'), the verb must have an 's' ('runs'). If the subject is plural ('The boys'), the verb has no 's' ('run'). In this question, the grammar is broken at **(e)** because the words don't match in number or tense!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 10-Sec Trick: Circle the main Subject, point an arrow to the Verb. If one is singular and other plural, that's your error!</div>
+        </div>
+        
+    </div>
+    
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day-module">
+        <div class="day-header">
+            <div class="day-title-wrap">
+                <span class="day-badge" style="background: #059669;">DAY 4</span>
+                <h2 class="day-title">Puzzles & Data Interpretation Mastery</h2>
+            </div>
+            <span class="day-target-pill" style="background: #ecfdf5; color: #047857; border-color: #6ee7b7;">Target: 20+ Marks in 20 Min</span>
+        </div>
+        <div class="day-content">
+            <div class="cheat-sheet-box">
+                <div class="cheat-sheet-title">🧠 Day 4 Unforgettable Cheat Sheet & Mental Tricks</div>
+                <div class="cheat-grid">
+                    <div class="cheat-item">
+                        <strong>⚡ Puzzle 2-Case Rule:</strong><br>
+                        Always draw exactly 2 parallel diagrams simultaneously. Fill definite clues first. The wrong case will hit a contradiction and eliminate itself in 3 steps!
+                    </div>
+                    <div class="cheat-item">
+                        <strong>⚡ DI Table Calculation Hack:</strong><br>
+                        Never calculate absolute numbers unless requested. For ratios and percentages, simplify the row multipliers directly.
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1.5rem; color: #1e3a5f;">🎯 Day 4 Practice Drill: High-Probability Questions</h3>
+            <div class="caselet-questions">
+                
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q76</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The table given below shows the total number of red and blue balls in five
+different bags (A, B, C, D & E). it also shows the difference between red and blue balls and
+percentage of red balls with respect to total balls.
+Total
+bags
+Difference between red and blue
+balls
+Percentage of red ball with respect to total
+balls
+A
+60
+62.5%
+B
+198
+66.5%
+C
+188
+70%
+D
+76
+60%
+E
+330
+72%
+        </div>
+        
+            <div class="question-text">Find the ratio of number of red balls in A and E together to number of blue balls in A.</div>
+            <ul class="options-list"><li class="option-item">(a) 23:10</li><li class="option-item">(b) 23:11</li><li class="option-item correct">(c) 23:3</li><li class="option-item">(d) 18:19</li><li class="option-item">(e) 21:22</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">Required answer = 150 + 540 : 90 = 690 : 90 = 23:3</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(c)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q77</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The table given below shows the total number of red and blue balls in five
+different bags (A, B, C, D & E). it also shows the difference between red and blue balls and
+percentage of red balls with respect to total balls.
+Total
+bags
+Difference between red and blue
+balls
+Percentage of red ball with respect to total
+balls
+A
+60
+62.5%
+B
+198
+66.5%
+C
+188
+70%
+D
+76
+60%
+E
+330
+72%
+        </div>
+        
+            <div class="question-text">Find the average number of red balls in B, D and E.</div>
+            <ul class="options-list"><li class="option-item">(a) 355</li><li class="option-item">(b) 353</li><li class="option-item">(c) 350</li><li class="option-item correct">(d) 389</li><li class="option-item">(e) 386</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (d)</span>
+            </div>
+            <div class="solution-text">Required answer = 399+228+540 3 = 389</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(d)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q78</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The table given below shows the total number of red and blue balls in five
+different bags (A, B, C, D & E). it also shows the difference between red and blue balls and
+percentage of red balls with respect to total balls.
+Total
+bags
+Difference between red and blue
+balls
+Percentage of red ball with respect to total
+balls
+A
+60
+62.5%
+B
+198
+66.5%
+C
+188
+70%
+D
+76
+60%
+E
+330
+72%
+        </div>
+        
+            <div class="question-text">The number of balls in bag F is 25% more than red balls in E and the ratio of red balls in A and blue balls in F is 2:1. Find the red balls in F.</div>
+            <ul class="options-list"><li class="option-item">(a) 685</li><li class="option-item">(b) 680</li><li class="option-item">(c) 630</li><li class="option-item">(d) 620</li><li class="option-item correct">(e) 600</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (e)</span>
+            </div>
+            <div class="solution-text">Total balls in F = 125% of 540 = 675 Blue balls in F = 1 2 x 150 = 75 Red balls in F = 600</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(e)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q79</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The table given below shows the total number of red and blue balls in five
+different bags (A, B, C, D & E). it also shows the difference between red and blue balls and
+percentage of red balls with respect to total balls.
+Total
+bags
+Difference between red and blue
+balls
+Percentage of red ball with respect to total
+balls
+A
+60
+62.5%
+B
+198
+66.5%
+C
+188
+70%
+D
+76
+60%
+E
+330
+72%
+        </div>
+        
+            <div class="question-text">If 20% of total balls in A taken out and put into bag C and number of red balls in C become 400. Find the blue balls taken out from bag A.</div>
+            <ul class="options-list"><li class="option-item correct">(a) 40</li><li class="option-item">(b) 50</li><li class="option-item">(c) 20</li><li class="option-item">(d) 30</li><li class="option-item">(e) 55 Directions (80-85): The line graph given below shows the total number of TV sold and difference between cell phone and TV sold by five different shops (A, B, C, D and E). Note - Total cell phones sold by all the shops are more than the total TV sold. Items = cell phone + TV</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (a)</span>
+            </div>
+            <div class="solution-text">Taken out balls = 20% of 240 = 48 Taken out Red balls from A = 400 - 392 = 8 Taken out blue balls from A = 48 - 8 = 40 Sol (80 - 85) In shop A, Total TV sold = 320 Cell phone - TV = 200 Cell phone = 200 + 320 = 520 Total items sold = 520 + 200 = 720 Similarly, Shops Total items Total TV sold Cell phone sold A 840 320 520 B 1480 600 880 C 1760 680 1080 D 2040 760 1280 E 520 80 440</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(a)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q80</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The line graph given below shows the total number of TV sold and difference between cell phone and TV sold by five different shops (A, B, C, D and E).
+
+Note - Total cell phones sold by all the shops are more than the total TV sold.
+Items = cell phone + TV
+        </div>
+        
+            <div class="question-text">Total item sold by E is what percentage more/less than total TV sold by D.</div>
+            <ul class="options-list"><li class="option-item correct">(a) 31.57%</li><li class="option-item">(b) 30%</li><li class="option-item">(c) 36%</li><li class="option-item">(d) 31%</li><li class="option-item">(e) 31.25% 0 200 400 600 800 A B C D E Total TV sold Difference between Cellphone and TV sold</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (a)</span>
+            </div>
+            <div class="solution-text">Required percentage = 760- 520 760 x 100 = 31.57%</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(a)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q81</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The line graph given below shows the total number of TV sold and difference between cell phone and TV sold by five different shops (A, B, C, D and E).
+
+Note - Total cell phones sold by all the shops are more than the total TV sold.
+Items = cell phone + TV
+        </div>
+        
+            <div class="question-text">Total items sold by Shop F is 20% more than that by shop C and the ratio of total TV sold and cell phone sold by shop F is 7:15. Find the number of TV sold by F.</div>
+            <ul class="options-list"><li class="option-item">(a) 685</li><li class="option-item">(b) 620</li><li class="option-item correct">(c) 672</li><li class="option-item">(d) 670</li><li class="option-item">(e) 666</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (c)</span>
+            </div>
+            <div class="solution-text">Total items sold by F = 120% of 1760 = 2112 Let TV and Cellphone sold by F be 7x and 15x 22x = 2112 96 = x Tv old by F = 7x = 672</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(c)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q82</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The line graph given below shows the total number of TV sold and difference between cell phone and TV sold by five different shops (A, B, C, D and E).
+
+Note - Total cell phones sold by all the shops are more than the total TV sold.
+Items = cell phone + TV
+        </div>
+        
+            <div class="question-text">Find the difference between sum of cell phone sold by C and E together and total items sold by A.</div>
+            <ul class="options-list"><li class="option-item">(a) 685</li><li class="option-item">(b) 620</li><li class="option-item">(c) 600</li><li class="option-item correct">(d) 680</li><li class="option-item">(e) 660</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (d)</span>
+            </div>
+            <div class="solution-text">Required answer = (1080+440) - 840 = 680</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(d)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+    <div class="question-card standalone quant">
+        <div class="question-header">
+            <span class="question-number quant">Q83</span>
+            <span class="question-year-badge">2025 Prelims (23 Aug Shift 1)</span>
+            <span class="question-topic-badge">Data Interpretation</span>
+        </div>
+        <div class="question-body">
+            
+        <div class="caselet-passage" style="margin-bottom: 1.25rem;">
+            The line graph given below shows the total number of TV sold and difference between cell phone and TV sold by five different shops (A, B, C, D and E).
+
+Note - Total cell phones sold by all the shops are more than the total TV sold.
+Items = cell phone + TV
+        </div>
+        
+            <div class="question-text">Find the ratio of TV sold by D to cell phones sold by B.</div>
+            <ul class="options-list"><li class="option-item">(a) 19:10</li><li class="option-item">(b) 19:11</li><li class="option-item">(c) 10:19</li><li class="option-item">(d) 18:19</li><li class="option-item correct">(e) 19:22</li></ul>
+        </div>
+        
+        <div class="solution-card">
+            <div class="solution-header">
+                <span class="solution-icon">✅</span>
+                <span class="solution-label">Step-by-Step Solution</span>
+                <span class="correct-answer">Answer: (e)</span>
+            </div>
+            <div class="solution-text">Required ratio = 760 : 880= 19:22</div>
+        </div>
+        
+        
+        <div class="layman-callout">
+            <div class="layman-header">
+                <span class="shortcut-icon">🧠</span>
+                <span class="layman-label">Child-Friendly Explanation</span>
+            </div>
+            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(e)**!</div>
+        </div>
+        
+        
+        <div class="shortcut-callout">
+            <div class="shortcut-header">
+                <span class="shortcut-icon">💡</span>
+                <span class="shortcut-label">20-Second Exam Shortcut</span>
+            </div>
+            <div class="shortcut-text">⚡ 15-Sec Trick: Memorize standard fractions: 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11% to skip manual division.</div>
+        </div>
+        
+    </div>
+    
+            </div>
+        </div>
+    </div>
+
+    <!-- DAY 5 -->
+    <div class="day-module">
+        <div class="day-header">
+            <div class="day-title-wrap">
+                <span class="day-badge" style="background: #dc2626;">DAY 5</span>
+                <h2 class="day-title">Full Mock Drills & Exam Day Time Management</h2>
+            </div>
+            <span class="day-target-pill" style="background: #fef2f2; color: #991b1b; border-color: #fca5a5;">Target: 70+ Grand Simulation</span>
+        </div>
+        <div class="day-content">
+            <div class="cheat-sheet-box" style="background: #fef2f2; border-color: #f87171;">
+                <div class="cheat-sheet-title" style="color: #991b1b;">⏱️ Sectional 20-Minute Time Boxing Strategy</div>
+                <div class="cheat-grid">
+                    <div class="cheat-item">
+                        <strong>📝 English (20 Min):</strong><br>
+                        • Min 0–5: Error Spotting & Word Swap (Target: 10 Qs)<br>
+                        • Min 5–10: Cloze Test & Fillers (Target: 7 Qs)<br>
+                        • Min 10–20: Reading Comprehension (Target: 8 Qs)
+                    </div>
+                    <div class="cheat-item">
+                        <strong>📐 Quant (20 Min):</strong><br>
+                        • Min 0–6: Approximations + Quadratics (Target: 10 Qs)<br>
+                        • Min 6–10: Number Series (Target: 5 Qs)<br>
+                        • Min 10–20: 1 DI Set + 4 Easy Arithmetic (Target: 9 Qs)
+                    </div>
+                    <div class="cheat-item">
+                        <strong>🧩 Reasoning (20 Min):</strong><br>
+                        • Min 0–6: Syllogisms + Inequalities (Target: 10 Qs)<br>
+                        • Min 6–10: Direction + Blood Relations (Target: 5 Qs)<br>
+                        • Min 10–20: 2 Easy/Moderate Puzzles (Target: 10 Qs)
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; padding: 2rem;">
+                <a href="mock_tests.html" class="nav-link mock-badge-link" style="font-size: 1.2rem; padding: 1rem 2.5rem; display: inline-block;">
+                    🚀 Take Predictor Full Mocks Now →
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
