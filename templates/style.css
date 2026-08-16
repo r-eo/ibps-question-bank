@@ -1122,9 +1122,78 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.2rem;
 }
 
-@media print {
-    .global-navbar, .floating-action-btn {
-        display: none !important;
-    }
+/* ══════════════════════════════════════════════
+   MATH EQUATION CARDS & READABLE FORMATTING
+   ══════════════════════════════════════════════ */
+
+.math-equation-card {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
 }
+
+.eq-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0f172a;
+    font-family: var(--font-mono);
+}
+
+.eq-tag {
+    background: #1e3a8a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+    min-width: 32px;
+    text-align: center;
+}
+
+.eq-math {
+    color: #1e293b;
+    letter-spacing: 0.02em;
+}
+
+.solution-text {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: #1e293b;
+}
+
+.sol-step-block {
+    margin-bottom: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    background: #ffffff;
+    border-left: 3px solid #10b981;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    border-left-width: 4px;
+}
+
+.sol-step-title {
+    font-weight: 700;
+    color: #047857;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.layman-text, .shortcut-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.layman-text strong, .shortcut-text strong {
+    color: #0f172a;
+}
+
 

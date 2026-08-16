@@ -1131,11 +1131,80 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.2rem;
 }
 
-@media print {
-    .global-navbar, .floating-action-btn {
-        display: none !important;
-    }
+/* ══════════════════════════════════════════════
+   MATH EQUATION CARDS & READABLE FORMATTING
+   ══════════════════════════════════════════════ */
+
+.math-equation-card {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
 }
+
+.eq-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0f172a;
+    font-family: var(--font-mono);
+}
+
+.eq-tag {
+    background: #1e3a8a;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+    min-width: 32px;
+    text-align: center;
+}
+
+.eq-math {
+    color: #1e293b;
+    letter-spacing: 0.02em;
+}
+
+.solution-text {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: #1e293b;
+}
+
+.sol-step-block {
+    margin-bottom: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    background: #ffffff;
+    border-left: 3px solid #10b981;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+    border-left-width: 4px;
+}
+
+.sol-step-title {
+    font-weight: 700;
+    color: #047857;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.layman-text, .shortcut-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.layman-text strong, .shortcut-text strong {
+    color: #0f172a;
+}
+
 
 
     /* ── Additional Cram & Mock Styles ── */
@@ -1429,7 +1498,13 @@ solve both the equations and mark appropriate answer.
 (e) If x<=y
         </div>
         
-            <div class="question-text">I. x2 - 10x+24 = 0 II. 5y2 - 16y + 12 = 0</div>
+            <div class="question-text">
+        
+        <div class="math-equation-card">
+            <div class="eq-item"><span class="eq-tag">I</span> <span class="eq-math">x² - 10x+24 = 0</span></div>
+            <div class="eq-item"><span class="eq-tag">II</span> <span class="eq-math">5y2 - 16y + 12 = 0</span></div>
+        </div>
+        </div>
             
         </div>
         
@@ -1439,7 +1514,7 @@ solve both the equations and mark appropriate answer.
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (b)</span>
             </div>
-            <div class="solution-text">I. x2 -6x - 4x + 24 = 0 x(x-6) - 4(x-6) = 0 (x-4) (x-6) =0 x = 4 & 6 II. 5y2 -10y - 6y + 12 = 0 5y(y-2) - 6(y-2)=0 (5y -6) (y-2) = 0 y = 6/5 & 2 y = 1.2 & 2 x y Relation 4 1.2 x > y 4 2 x > y 6 1.2 x > y 6 2 x > y So, x>y</div>
+            <div class="solution-text"><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation I:</div>x² -6x - 4x + 24 = 0 x(x-6) - 4(x-6) = 0 (x-4) (x-6) =0<br>• x = 4 & 6</div><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation II:</div>5y2 -10y - 6y + 12 = 0 5y(y-2) - 6(y-2)=0 (5y -6) (y-2) = 0<br>• y = 6/5 & 2<br>• y = 1.2 & 2 x y Relation 4 1.2 x > y 4 2 x > y 6 1.2 x > y 6 2 x > y So, x>y</div></div>
         </div>
         
         
@@ -1448,7 +1523,7 @@ solve both the equations and mark appropriate answer.
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is **(b)**.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is <strong>(b)</strong>.</div>
         </div>
         
         
@@ -1480,7 +1555,13 @@ solve both the equations and mark appropriate answer.
 (e) If x<=y
         </div>
         
-            <div class="question-text">I. 2x2 - 9x +10 = 0 II. y2 - 12y+ 35 = 0</div>
+            <div class="question-text">
+        
+        <div class="math-equation-card">
+            <div class="eq-item"><span class="eq-tag">I</span> <span class="eq-math">2x2 - 9x +10 = 0</span></div>
+            <div class="eq-item"><span class="eq-tag">II</span> <span class="eq-math">y² - 12y+ 35 = 0</span></div>
+        </div>
+        </div>
             
         </div>
         
@@ -1490,7 +1571,7 @@ solve both the equations and mark appropriate answer.
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (c)</span>
             </div>
-            <div class="solution-text">I. 2x2 - 4x - 5x + 10 = 0 2x(x-2) - 5(x-2) = 0 (2x-5) (x-2) =0 x = 5/2 & 2 x = 2.5 & 2 II. y2 - 7y - 5y + 35 = 0 y(y-7) - 5(y-7) = 0 (y-7) (y-5) = 0 y = 7 & 5 x y Relation 2.5 7 y > x 2.5 5 y > x 2 7 y > x 2 5 y > x So, x<y</div>
+            <div class="solution-text"><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation I:</div>2x2 - 4x - 5x + 10 = 0 2x(x-2) - 5(x-2) = 0 (2x-5) (x-2) =0<br>• x = 5/2 & 2<br>• x = 2.5 & 2</div><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation II:</div>y² - 7y - 5y + 35 = 0 y(y-7) - 5(y-7) = 0 (y-7) (y-5) = 0<br>• y = 7 & 5 x y Relation 2.5 7 y > x 2.5 5 y > x 2 7 y > x 2 5 y > x So, x<y</div></div>
         </div>
         
         
@@ -1499,7 +1580,7 @@ solve both the equations and mark appropriate answer.
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is **(c)**.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is <strong>(c)</strong>.</div>
         </div>
         
         
@@ -1531,7 +1612,13 @@ solve both the equations and mark appropriate answer.
 (e) If x<=y
         </div>
         
-            <div class="question-text">I. 6x2 - 7x + 2 = 0 II. 10y2 - 11y + 3 =0</div>
+            <div class="question-text">
+        
+        <div class="math-equation-card">
+            <div class="eq-item"><span class="eq-tag">I</span> <span class="eq-math">6x2 - 7x + 2 = 0</span></div>
+            <div class="eq-item"><span class="eq-tag">II</span> <span class="eq-math">10y2 - 11y + 3 =0</span></div>
+        </div>
+        </div>
             
         </div>
         
@@ -1541,7 +1628,7 @@ solve both the equations and mark appropriate answer.
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (a)</span>
             </div>
-            <div class="solution-text">I. 6x2 - 4x - 3x + 2 = 0 2x(3x-2) - 1(3x -2) = 0 (2x -1) (3x -2) = 0 x = 1 2 & 2 3 x = 0.5 & 0.66 II. 10y2 - 6y - 5y + 3 = 0 2y(5y -3) - 1(5y -3) = 0 (2y - 1) (5y-3) = 0 y = 1 2 & 3 5 y = 0.5 & 0.60 x y Relation 0.5 0.5 y = x 0.5 0.60 y > x 0.66 0.5 x > y 0.66 0.6 x > y So, no relation can be established</div>
+            <div class="solution-text"><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation I:</div>6x2 - 4x - 3x + 2 = 0 2x(3x-2) - 1(3x -2) = 0 (2x -1) (3x -2) = 0<br>• x = 1 2 & 2 3<br>• x = 0.5 & 0.66</div><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation II:</div>10y2 - 6y - 5y + 3 = 0 2y(5y -3) - 1(5y -3) = 0 (2y - 1) (5y-3) = 0<br>• y = 1 2 & 3 5<br>• y = 0.5 & 0.60 x y Relation 0.5 0.5<br>• y = x 0.5 0.60 y > x 0.66 0.5 x > y 0.66 0.6 x > y So, no relation can be established</div></div>
         </div>
         
         
@@ -1550,7 +1637,7 @@ solve both the equations and mark appropriate answer.
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is **(a)**.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is <strong>(a)</strong>.</div>
         </div>
         
         
@@ -1582,7 +1669,13 @@ solve both the equations and mark appropriate answer.
 (e) If x<=y
         </div>
         
-            <div class="question-text">I. 2x2 + 19x + 42 = 0 II. 2y2 + 7y + 5 = 0 Directions (70-73): What approximate value come in the place of 'x' in the following questions.</div>
+            <div class="question-text">
+        
+        <div class="math-equation-card">
+            <div class="eq-item"><span class="eq-tag">I</span> <span class="eq-math">2x2 + 19x + 42 = 0</span></div>
+            <div class="eq-item"><span class="eq-tag">II</span> <span class="eq-math">2y2 + 7y + 5 = 0 Directions (70-73): What approximate value come in the place of 'x' in the following questions.</span></div>
+        </div>
+        </div>
             
         </div>
         
@@ -1592,7 +1685,7 @@ solve both the equations and mark appropriate answer.
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (c)</span>
             </div>
-            <div class="solution-text">I. 2x2 + 12y + 7y + 42 = 0 2x(x+6) + 7(y+6) = 0 (2x+7) (y+6) = 0 x = - 7 2 & - 6 x = - 3.5 & - 6 II. 2y2 + 2y + 5y + 5 = 0 2y(y+1) +5(y+1) = 0 (2y+5) + (y+1) =0 y =- 5 2 & -1 y = - 2.5 & - 1 x y Relation -3.5 -2.5 y > x -3.5 - 1 y > x -6 -2.5 y > x -6 -1 y > x So, x<y</div>
+            <div class="solution-text"><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation I:</div>2x2 + 12y + 7y + 42 = 0 2x(x+6) + 7(y+6) = 0 (2x+7) (y+6) = 0<br>• x = - 7 2 & - 6<br>• x = - 3.5 & - 6</div><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation II:</div>2y2 + 2y + 5y + 5 = 0 2y(y+1) +5(y+1) = 0 (2y+5) + (y+1) =0<br>• y =- 5 2 & -1<br>• y = - 2.5 & - 1 x y Relation -3.5 -2.5 y > x -3.5 - 1 y > x -6 -2.5 y > x -6 -1 y > x So, x<y</div></div>
         </div>
         
         
@@ -1601,7 +1694,7 @@ solve both the equations and mark appropriate answer.
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is **(c)**.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is <strong>(c)</strong>.</div>
         </div>
         
         
@@ -1637,7 +1730,7 @@ solve both the equations and mark appropriate answer.
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (d)</span>
             </div>
-            <div class="solution-text">780 13 + 5 + 23 = 𝑥 100 x 60 60 + 5 + 23 = 𝑥x 3 5 x = 88x5 3 x = 146.66 ≈ 147</div>
+            <div class="solution-text">780 13 + 5 + 23 = 𝑥 100 x 60 60 + 5 + 23 = 𝑥x 3 5<br>• x = 88x5 3<br>• x = 146.66 ≈ 147</div>
         </div>
         
         
@@ -1646,7 +1739,7 @@ solve both the equations and mark appropriate answer.
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Round messy decimals to friendly whole numbers (e.g. 19.98 → 20, 4.02 → 4). Do brackets first, then divide/multiply, and finish with plus/minus. The answer is **(d)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Round messy decimals to friendly whole numbers (e.g. 19.98 → 20, 4.02 → 4). Do brackets first, then divide/multiply, and finish with plus/minus. The answer is <strong>(d)</strong>!</div>
         </div>
         
         
@@ -1672,7 +1765,7 @@ solve both the equations and mark appropriate answer.
             What approximate value come in the place of 'x' in the following questions.
         </div>
         
-            <div class="question-text">39.98% of 249.99 + sqrt196.04 = x2 + 55.93</div>
+            <div class="question-text">39.98% of 249.99 + sqrt196.04 = x² + 55.93</div>
             <ul class="options-list"><li class="option-item">(a) 6</li><li class="option-item">(b) 9</li><li class="option-item">(c) 5</li><li class="option-item correct">(d) 8</li><li class="option-item">(e) 4</li></ul>
         </div>
         
@@ -1682,7 +1775,7 @@ solve both the equations and mark appropriate answer.
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (d)</span>
             </div>
-            <div class="solution-text">40 100 x 250 + 14 = x2 + 56 100 + 14 = x2 + 56 x2 = 58 x ≈ 8</div>
+            <div class="solution-text">40 100 x 250 + 14 = x² + 56 100 + 14 = x² + 56 x² = 58 x ≈ 8</div>
         </div>
         
         
@@ -1691,7 +1784,7 @@ solve both the equations and mark appropriate answer.
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is **(d)**.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: We want two numbers that multiply to give the end number and add to give the middle number. Reverse their signs to find x and y! Comparing their sizes shows the relation is <strong>(d)</strong>.</div>
         </div>
         
         
@@ -1736,7 +1829,7 @@ solve both the equations and mark appropriate answer.
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Round messy decimals to friendly whole numbers (e.g. 19.98 → 20, 4.02 → 4). Do brackets first, then divide/multiply, and finish with plus/minus. The answer is **(c)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Round messy decimals to friendly whole numbers (e.g. 19.98 → 20, 4.02 → 4). Do brackets first, then divide/multiply, and finish with plus/minus. The answer is <strong>(c)</strong>!</div>
         </div>
         
         
@@ -1781,7 +1874,7 @@ solve both the equations and mark appropriate answer.
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(c)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(c)</strong>!</div>
         </div>
         
         
@@ -1849,7 +1942,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(a)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(a)</strong>!</div>
         </div>
         
         
@@ -1917,7 +2010,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(b)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(b)</strong>!</div>
         </div>
         
         
@@ -1988,9 +2081,7 @@ E
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (d)</span>
             </div>
-            <div class="solution-text">The correct answer is (D) (Four).
-• Arrangement Logic: Fix the definite position cues (e.g., person facing center / extreme left end).
-• Case Elimination: Evaluate the two possible arrangement cases and eliminate the contradictory case to yield the unique final layout: Four.</div>
+            <div class="solution-text">The correct answer is (D) (Four).<br>• Arrangement Logic: Fix the definite position cues (e.g., person facing center / extreme left end).<br>• Case Elimination: Evaluate the two possible arrangement cases and eliminate the contradictory case to yield the unique final layout: Four.</div>
         </div>
         
         
@@ -1999,7 +2090,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Like arranging chairs for a birthday party! Start with the most fixed fact (e.g. 'R sits at the corner'). Draw 2 quick diagrams. If a clue breaks the rules in diagram 1, cross it out. Diagram 2 gives the final answer: **(d)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Like arranging chairs for a birthday party! Start with the most fixed fact (e.g. 'R sits at the corner'). Draw 2 quick diagrams. If a clue breaks the rules in diagram 1, cross it out. Diagram 2 gives the final answer: <strong>(d)</strong>!</div>
         </div>
         
         
@@ -2035,9 +2126,7 @@ E
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (c)</span>
             </div>
-            <div class="solution-text">The correct answer is (C) (A).
-• Arrangement Logic: Fix the definite position cues (e.g., person facing center / extreme left end).
-• Case Elimination: Evaluate the two possible arrangement cases and eliminate the contradictory case to yield the unique final layout: A.</div>
+            <div class="solution-text">The correct answer is (C) (A).<br>• Arrangement Logic: Fix the definite position cues (e.g., person facing center / extreme left end).<br>• Case Elimination: Evaluate the two possible arrangement cases and eliminate the contradictory case to yield the unique final layout: A.</div>
         </div>
         
         
@@ -2046,7 +2135,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Like arranging chairs for a birthday party! Start with the most fixed fact (e.g. 'R sits at the corner'). Draw 2 quick diagrams. If a clue breaks the rules in diagram 1, cross it out. Diagram 2 gives the final answer: **(c)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Like arranging chairs for a birthday party! Start with the most fixed fact (e.g. 'R sits at the corner'). Draw 2 quick diagrams. If a clue breaks the rules in diagram 1, cross it out. Diagram 2 gives the final answer: <strong>(c)</strong>!</div>
         </div>
         
         
@@ -2082,9 +2171,7 @@ E
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (e)</span>
             </div>
-            <div class="solution-text">The correct answer is (E) (10).
-• Arrangement Logic: Fix the definite position cues (e.g., person facing center / extreme left end).
-• Case Elimination: Evaluate the two possible arrangement cases and eliminate the contradictory case to yield the unique final layout: 10.</div>
+            <div class="solution-text">The correct answer is (E) (10).<br>• Arrangement Logic: Fix the definite position cues (e.g., person facing center / extreme left end).<br>• Case Elimination: Evaluate the two possible arrangement cases and eliminate the contradictory case to yield the unique final layout: 10.</div>
         </div>
         
         
@@ -2093,7 +2180,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Like arranging chairs for a birthday party! Start with the most fixed fact (e.g. 'R sits at the corner'). Draw 2 quick diagrams. If a clue breaks the rules in diagram 1, cross it out. Diagram 2 gives the final answer: **(e)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Like arranging chairs for a birthday party! Start with the most fixed fact (e.g. 'R sits at the corner'). Draw 2 quick diagrams. If a clue breaks the rules in diagram 1, cross it out. Diagram 2 gives the final answer: <strong>(e)</strong>!</div>
         </div>
         
         
@@ -2125,11 +2212,7 @@ E
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (b)</span>
             </div>
-            <div class="solution-text">The correct option is (B) (2).
-• Logical Deduction: Draw the basic Venn diagram representation for the premises.
-• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.
-• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).
-• Result: 2.</div>
+            <div class="solution-text">The correct option is (B) (2).<br>• Logical Deduction: Draw the basic Venn diagram representation for the premises.<br>• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.<br>• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).<br>• Result: 2.</div>
         </div>
         
         
@@ -2138,7 +2221,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(b)** is true.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why <strong>(b)</strong> is true.</div>
         </div>
         
         
@@ -2170,11 +2253,7 @@ E
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (d)</span>
             </div>
-            <div class="solution-text">The correct option is (D) (More than three).
-• Logical Deduction: Draw the basic Venn diagram representation for the premises.
-• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.
-• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).
-• Result: More than three.</div>
+            <div class="solution-text">The correct option is (D) (More than three).<br>• Logical Deduction: Draw the basic Venn diagram representation for the premises.<br>• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.<br>• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).<br>• Result: More than three.</div>
         </div>
         
         
@@ -2183,7 +2262,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(d)** is true.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why <strong>(d)</strong> is true.</div>
         </div>
         
         
@@ -2219,11 +2298,7 @@ E
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (c)</span>
             </div>
-            <div class="solution-text">The correct option is (C) (Sister-in-law).
-• Logical Deduction: Draw the basic Venn diagram representation for the premises.
-• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.
-• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).
-• Result: Sister-in-law.</div>
+            <div class="solution-text">The correct option is (C) (Sister-in-law).<br>• Logical Deduction: Draw the basic Venn diagram representation for the premises.<br>• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.<br>• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).<br>• Result: Sister-in-law.</div>
         </div>
         
         
@@ -2232,7 +2307,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(c)** is true.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why <strong>(c)</strong> is true.</div>
         </div>
         
         
@@ -2268,11 +2343,7 @@ E
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (d)</span>
             </div>
-            <div class="solution-text">The correct option is (D) (Four).
-• Logical Deduction: Draw the basic Venn diagram representation for the premises.
-• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.
-• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).
-• Result: Four.</div>
+            <div class="solution-text">The correct option is (D) (Four).<br>• Logical Deduction: Draw the basic Venn diagram representation for the premises.<br>• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.<br>• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).<br>• Result: Four.</div>
         </div>
         
         
@@ -2281,7 +2352,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(d)** is true.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why <strong>(d)</strong> is true.</div>
         </div>
         
         
@@ -2317,11 +2388,7 @@ E
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (c)</span>
             </div>
-            <div class="solution-text">The correct option is (C) (D).
-• Logical Deduction: Draw the basic Venn diagram representation for the premises.
-• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.
-• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).
-• Result: D.</div>
+            <div class="solution-text">The correct option is (C) (D).<br>• Logical Deduction: Draw the basic Venn diagram representation for the premises.<br>• Rule: A definite conclusion must be true in ALL possible Venn diagram representations.<br>• 'Only a few A are B' implies: (1) Some A are B (True) AND (2) Some A are NOT B (True).<br>• Result: D.</div>
         </div>
         
         
@@ -2330,7 +2397,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(c)** is true.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why <strong>(c)</strong> is true.</div>
         </div>
         
         
@@ -2363,7 +2430,13 @@ the given statements and select the appropriate answer:
 (e) If neither conclusion I nor II is true
         </div>
         
-            <div class="question-text">Statements: O > S = G <= R >= K; L <= R =P; T < J = P Conclusions: I. S < L II. J >= G</div>
+            <div class="question-text">
+        <div class="prompt-intro" style="margin-bottom: 0.75rem;">Statements: O > S = G ≤ R ≥ K; L ≤ R =P; T < J = P Conclusions:</div>
+        <div class="math-equation-card">
+            <div class="eq-item"><span class="eq-tag">I</span> <span class="eq-math">S < L</span></div>
+            <div class="eq-item"><span class="eq-tag">II</span> <span class="eq-math">J ≥ G</span></div>
+        </div>
+        </div>
             
         </div>
         
@@ -2373,7 +2446,7 @@ the given statements and select the appropriate answer:
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (b)</span>
             </div>
-            <div class="solution-text">I. S < L (False) II. J >= G (True)</div>
+            <div class="solution-text"><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation I:</div>S < L (False)</div><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation II:</div>J ≥ G (True)</div></div>
         </div>
         
         
@@ -2382,7 +2455,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(b)** is true.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why <strong>(b)</strong> is true.</div>
         </div>
         
         
@@ -2415,7 +2488,13 @@ the given statements and select the appropriate answer:
 (e) If neither conclusion I nor II is true
         </div>
         
-            <div class="question-text">Statements: Q <= M > D > E = T; F = G >= H < C < T >= A Conclusions: I. A <= M II. F > Q</div>
+            <div class="question-text">
+        <div class="prompt-intro" style="margin-bottom: 0.75rem;">Statements: Q ≤ M > D > E = T; F = G ≥ H < C < T ≥ A Conclusions:</div>
+        <div class="math-equation-card">
+            <div class="eq-item"><span class="eq-tag">I</span> <span class="eq-math">A ≤ M</span></div>
+            <div class="eq-item"><span class="eq-tag">II</span> <span class="eq-math">F > Q</span></div>
+        </div>
+        </div>
             
         </div>
         
@@ -2425,7 +2504,7 @@ the given statements and select the appropriate answer:
                 <span class="solution-label">Step-by-Step Solution</span>
                 <span class="correct-answer">Answer: (e)</span>
             </div>
-            <div class="solution-text">I. A <= M (False) II. F > Q (False)</div>
+            <div class="solution-text"><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation I:</div>A ≤ M (False)</div><br><div class='sol-step-block'><div class='sol-step-title'>• Solving Equation II:</div>F > Q (False)</div></div>
         </div>
         
         
@@ -2434,7 +2513,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why **(e)** is true.</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Imagine drawings of overlapping circles. 'Some apples are fruits' = circles touch. 'Only a few A are B' means they touch, but some A can NEVER go into B. If a conclusion is true in EVERY possible drawing, it's correct! That's why <strong>(e)</strong> is true.</div>
         </div>
         
         
@@ -2514,7 +2593,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(c)** is the only correct fact!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why <strong>(c)</strong> is the only correct fact!</div>
         </div>
         
         
@@ -2559,7 +2638,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(b)** is the only correct fact!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why <strong>(b)</strong> is the only correct fact!</div>
         </div>
         
         
@@ -2604,7 +2683,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(a)** is the only correct fact!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why <strong>(a)</strong> is the only correct fact!</div>
         </div>
         
         
@@ -2649,7 +2728,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(b)** is the only correct fact!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why <strong>(b)</strong> is the only correct fact!</div>
         </div>
         
         
@@ -2694,7 +2773,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(b)** is the only correct fact!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why <strong>(b)</strong> is the only correct fact!</div>
         </div>
         
         
@@ -2739,7 +2818,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(d)** is the only correct fact!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why <strong>(d)</strong> is the only correct fact!</div>
         </div>
         
         
@@ -2784,7 +2863,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(c)** is the only correct fact!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why <strong>(c)</strong> is the only correct fact!</div>
         </div>
         
         
@@ -2829,7 +2908,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why **(a)** is the only correct fact!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't guess with your imagination—act like a detective! Search the passage for the exact keyword in the question. Read the sentence right next to it. The answer is directly stated there without adding extra assumptions. That's why <strong>(a)</strong> is the only correct fact!</div>
         </div>
         
         
@@ -2870,7 +2949,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Sentences work like a seesaw. If the subject is singular (like 'The boy'), the verb must have an 's' ('runs'). If the subject is plural ('The boys'), the verb has no 's' ('run'). In this question, the grammar is broken at **(b)** because the words don't match in number or tense!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Sentences work like a seesaw. If the subject is singular (like 'The boy'), the verb must have an 's' ('runs'). If the subject is plural ('The boys'), the verb has no 's' ('run'). In this question, the grammar is broken at <strong>(b)</strong> because the words don't match in number or tense!</div>
         </div>
         
         
@@ -2915,7 +2994,7 @@ the given statements and select the appropriate answer:
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Sentences work like a seesaw. If the subject is singular (like 'The boy'), the verb must have an 's' ('runs'). If the subject is plural ('The boys'), the verb has no 's' ('run'). In this question, the grammar is broken at **(e)** because the words don't match in number or tense!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Sentences work like a seesaw. If the subject is singular (like 'The boy'), the verb must have an 's' ('runs'). If the subject is plural ('The boys'), the verb has no 's' ('run'). In this question, the grammar is broken at <strong>(e)</strong> because the words don't match in number or tense!</div>
         </div>
         
         
@@ -3014,7 +3093,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(c)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(c)</strong>!</div>
         </div>
         
         
@@ -3082,7 +3161,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(d)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(d)</strong>!</div>
         </div>
         
         
@@ -3150,7 +3229,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(e)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(e)</strong>!</div>
         </div>
         
         
@@ -3218,7 +3297,7 @@ E
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(a)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(a)</strong>!</div>
         </div>
         
         
@@ -3266,7 +3345,7 @@ Items = cell phone + TV
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(a)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(a)</strong>!</div>
         </div>
         
         
@@ -3314,7 +3393,7 @@ Items = cell phone + TV
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(c)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(c)</strong>!</div>
         </div>
         
         
@@ -3362,7 +3441,7 @@ Items = cell phone + TV
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(d)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(d)</strong>!</div>
         </div>
         
         
@@ -3410,7 +3489,7 @@ Items = cell phone + TV
                 <span class="shortcut-icon">🧠</span>
                 <span class="layman-label">Child-Friendly Explanation</span>
             </div>
-            <div class="layman-text">🎈 **Child-Simple Rule**: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives **(e)**!</div>
+            <div class="layman-text">🎈 <strong>Child-Simple Rule</strong>: Don't calculate the whole chart! Just pinpoint the exact row and column asked for. '% More/Less' is just: (Difference / Starting Number) × 100. That gives <strong>(e)</strong>!</div>
         </div>
         
         

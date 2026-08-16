@@ -12,8 +12,10 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
+
 import sys
 from collections import OrderedDict
 from datetime import datetime
@@ -188,6 +190,62 @@ def find_browser_executable() -> Optional[str]:
     return None
 
 
+def clean_html_prompt(prompt: str) -> str:
+    """Format question prompts cleanly, converting x2->x² and splitting Equation I and II."""
+    if not prompt:
+        return ""
+    prompt = re.sub(r"\b([a-zA-Z])2\b", r"\1²", prompt)
+    prompt = re.sub(r"\b([a-zA-Z])\^2\b", r"\1²", prompt)
+    prompt = re.sub(r"\b([a-zA-Z])3\b", r"\1³", prompt)
+    prompt = prompt.replace("<=", "≤").replace(">=", "≥")
+    
+    if re.search(r"\bI\..*?\bII\.", prompt):
+        parts = re.split(r"(?=\bI\.)", prompt, maxsplit=1)
+        intro = parts[0].strip()
+        eqs = parts[1].strip() if len(parts) > 1 else ""
+        m_eq = re.split(r"(?=\bII\.)", eqs)
+        eq1 = m_eq[0].strip() if len(m_eq) > 0 else ""
+        eq2 = m_eq[1].strip() if len(m_eq) > 1 else ""
+        eq1_clean = re.sub(r"^I\.\s*", "", eq1).strip()
+        eq2_clean = re.sub(r"^II\.\s*", "", eq2).strip()
+        intro_html = f'<div class="prompt-intro" style="margin-bottom: 0.75rem;">{intro}</div>' if intro else ''
+        return f"""
+        {intro_html}
+        <div class="math-equation-card">
+            <div class="eq-item"><span class="eq-tag">I</span> <span class="eq-math">{eq1_clean}</span></div>
+            <div class="eq-item"><span class="eq-tag">II</span> <span class="eq-math">{eq2_clean}</span></div>
+        </div>
+        """
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", prompt)
+
+
+def clean_html_solution(sol: str) -> str:
+    """Format solutions with step highlights, line breaks, and clear typography."""
+    if not sol:
+        return ""
+    sol = re.sub(r"\b([a-zA-Z])2\b", r"\1²", sol)
+    sol = re.sub(r"\b([a-zA-Z])\^2\b", r"\1²", sol)
+    sol = sol.replace("<=", "≤").replace(">=", "≥")
+    sol = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", sol)
+    sol = re.sub(r"(?:^|\s)(I\.\s*|Equation\s*I\s*:?\s*)", r"\n<div class='sol-step-block'><div class='sol-step-title'>• Solving Equation I:</div>", sol, flags=re.IGNORECASE)
+    sol = re.sub(r"(?:^|\s)(II\.\s*|Equation\s*II\s*:?\s*)", r"</div>\n<div class='sol-step-block'><div class='sol-step-title'>• Solving Equation II:</div>", sol, flags=re.IGNORECASE)
+    if "<div class='sol-step-block'>" in sol and not sol.endswith("</div>"):
+        sol += "</div>"
+    sol = re.sub(r"(?<=\d|\))\s+(?=(?:x\s*=|y\s*=|So,\s*|Hence,\s*|Therefore,\s*|Relation|Roots?:))", r"<br>• ", sol, flags=re.IGNORECASE)
+    sol = re.sub(r"\n{2,}", "<br><br>", sol)
+    sol = sol.replace("\n", "<br>")
+    return sol
+
+
+def clean_html_text(text: str) -> str:
+    """Convert markdown formatting to clean HTML."""
+    if not text:
+        return ""
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = text.replace("\n", "<br>")
+    return text
+
+
 def compile_standalone_html(
     bank: QuestionBank,
     output_path: Path,
@@ -201,8 +259,8 @@ def compile_standalone_html(
     css_path = template_dir / "style.css"
     css_content = ""
     if css_path.exists():
-        with open(css_path, "r", encoding="utf-8") as f:
-            css_content = f.read()
+        with open(css_path, "r", encoding="utf-8") as cf:
+            css_content = cf.read()
     
     env = Environment(
         loader=FileSystemLoader(str(template_dir)),
@@ -210,8 +268,12 @@ def compile_standalone_html(
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    env.filters["clean_prompt"] = clean_html_prompt
+    env.filters["clean_solution"] = clean_html_solution
+    env.filters["clean_text"] = clean_html_text
     
     template = env.get_template("study_guide.html")
+
     data = _prepare_template_data(bank)
     html_content = template.render(**data)
     

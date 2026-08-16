@@ -230,7 +230,7 @@
             
             <!-- Question Body -->
             <div class="question-body">
-                <div class="question-text">{{ q.question_text }}</div>
+                <div class="question-text">{{ q.question_text | clean_prompt }}</div>
                 
                 {% if q.options %}
                 <ul class="options-list">
@@ -253,7 +253,7 @@
                     <span class="correct-answer">Answer: {{ q.correct_option }}</span>
                     {% endif %}
                 </div>
-                <div class="solution-text">{{ q.formal_solution }}</div>
+                <div class="solution-text">{{ q.formal_solution | clean_solution }}</div>
             </div>
             {% endif %}
             
@@ -264,7 +264,7 @@
                     <span class="shortcut-icon">🧠</span>
                     <span class="layman-label">Simple Intuition / Layman Explanation</span>
                 </div>
-                <div class="layman-text">{{ q.layman_explanation }}</div>
+                <div class="layman-text">{{ q.layman_explanation | clean_text }}</div>
             </div>
             {% endif %}
             
@@ -275,7 +275,7 @@
                     <span class="shortcut-icon">💡</span>
                     <span class="shortcut-label">30-Second Exam Shortcut</span>
                 </div>
-                <div class="shortcut-text">{{ q.exam_shortcut }}</div>
+                <div class="shortcut-text">{{ q.exam_shortcut | clean_text }}</div>
             </div>
             {% endif %}
         </div>
@@ -307,7 +307,7 @@
         </div>
         {% endif %}
         
-        <div class="question-text">{{ q.question_text }}</div>
+        <div class="question-text">{{ q.question_text | clean_prompt }}</div>
         
         {% if q.options %}
         <ul class="options-list">
@@ -330,7 +330,7 @@
             <span class="correct-answer">Answer: {{ q.correct_option }}</span>
             {% endif %}
         </div>
-        <div class="solution-text">{{ q.formal_solution }}</div>
+        <div class="solution-text">{{ q.formal_solution | clean_solution }}</div>
     </div>
     {% endif %}
     
@@ -341,7 +341,7 @@
             <span class="shortcut-icon">🧠</span>
             <span class="layman-label">Simple Intuition / Layman Explanation</span>
         </div>
-        <div class="layman-text">{{ q.layman_explanation }}</div>
+        <div class="layman-text">{{ q.layman_explanation | clean_text }}</div>
     </div>
     {% endif %}
     
@@ -352,11 +352,12 @@
             <span class="shortcut-icon">💡</span>
             <span class="shortcut-label">30-Second Exam Shortcut</span>
         </div>
-        <div class="shortcut-text">{{ q.exam_shortcut }}</div>
+        <div class="shortcut-text">{{ q.exam_shortcut | clean_text }}</div>
     </div>
     {% endif %}
 </div>
 {% endif %}
+
 
 {% endfor %}
 {% endfor %}
