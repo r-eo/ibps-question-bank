@@ -134,6 +134,13 @@ def build_cramming_suite():
     # Mock 3
     mock3_qs = english_qs[60:90] + quant_qs[70:105] + reasoning_qs[70:105]
     
+    # Load full stylesheet from templates
+    css_file = TEMPLATES_DIR / "style.css"
+    base_css = ""
+    if css_file.exists():
+        with open(css_file, "r", encoding="utf-8") as cf:
+            base_css = cf.read()
+
     # Navigation Bar HTML Component
     navbar_html = """
     <header class="global-navbar">
@@ -152,12 +159,32 @@ def build_cramming_suite():
     </header>
     """
     
-    common_css = """
-    /* ── Global Top Navbar ── */
-    .global-navbar {
-        background: #0f172a;
-        color: #ffffff;
-        position: sticky;
+    scroll_btn_html = """
+    <!-- Floating Scroll to Top Button -->
+    <button id="scrollToTopBtn" class="floating-action-btn" onclick="scrollToTop()" title="Scroll to Top" style="display: none;">
+        <span class="floating-btn-icon">▲</span>
+        <span>Top</span>
+    </button>
+    <script>
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.addEventListener('scroll', function() {
+        const btn = document.getElementById('scrollToTopBtn');
+        if (btn) {
+            if (window.scrollY > 300) {
+                btn.style.display = 'flex';
+            } else {
+                btn.style.display = 'none';
+            }
+        }
+    });
+    </script>
+    """
+    
+    common_css = base_css + """
+    /* ── Additional Cram & Mock Styles ── */
+
         top: 0;
         z-index: 1000;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -579,6 +606,8 @@ def build_cramming_suite():
 
 </div>
 
+{scroll_btn_html}
+
 </body>
 </html>
 """
@@ -654,8 +683,11 @@ def build_cramming_suite():
 
 </div>
 
+{scroll_btn_html}
+
 </body>
 </html>
+
 """
     with open(OUTPUT_DIR / "top_300_high_yield.html", "w", encoding="utf-8") as f:
         f.write(top_300_html)
@@ -734,6 +766,8 @@ def build_cramming_suite():
 
 </div>
 
+{scroll_btn_html}
+
 <script>
 function showMock(num) {{
     document.querySelectorAll('.mock-container').forEach(el => el.classList.remove('active'));
@@ -747,6 +781,7 @@ function showMock(num) {{
 
 </body>
 </html>
+
 """
     with open(OUTPUT_DIR / "mock_tests.html", "w", encoding="utf-8") as f:
         f.write(mock_tests_html)
