@@ -316,6 +316,41 @@ def clean_pdf_text(text: str) -> str:
     return text.strip()
 
 
+def format_clean_prose(text: str) -> str:
+    """
+    Convert 2-column PDF line wrapped text into clean, flowing paragraphs
+    while preserving actual paragraph breaks, tables, and numbered/bulleted lists.
+    """
+    if not text:
+        return ""
+    
+    # Split into raw paragraphs by double newlines
+    paragraphs = re.split(r"\n\s*\n", text)
+    cleaned_paras = []
+    
+    for p in paragraphs:
+        lines = [line.strip() for line in p.split("\n") if line.strip()]
+        if not lines:
+            continue
+            
+        # Check if this paragraph is a table, DI row, or bulleted list
+        is_table_or_list = any(
+            re.match(r"^(\([a-zA-Z0-9ivxLCDM]+\)|\[[a-zA-Z0-9]+\]|\d+[\.\)]|[A-Z]\s*[:\|]|\b(?:Shops?|Cities|Persons?|Months?|Years?|Items?|Days?|Point\s+[A-Z])\b|.*\|.*|.*:\s*\d+.*)", line)
+            for line in lines
+        )
+        
+        if is_table_or_list:
+            # Preserve line breaks for tables and bullet lists
+            cleaned_paras.append("\n".join(lines))
+        else:
+            # Join wrapped lines into smooth paragraph text
+            joined = " ".join(lines)
+            joined = re.sub(r"\s+", " ", joined)
+            cleaned_paras.append(joined)
+            
+    return "\n\n".join(cleaned_paras)
+
+
 def extract_pages_text(pdf_path: Path, start_page: int = 1, end_page: Optional[int] = None) -> str:
     """Extract and clean text from a page range of a PDF."""
     if not pdf_path.exists():
@@ -518,13 +553,14 @@ def parse_questions_text(text: str, spec: dict) -> list[RawQuestion]:
         else:
             raw_dir = text[dm.end(): dm.end() + 2500].strip()
         
-        # Clean direction text
-        raw_dir = re.sub(r"\n{3,}", "\n\n", raw_dir)
+        # Clean and un-wrap direction prose
+        raw_dir = format_clean_prose(raw_dir)
         raw_dir = raw_dir.strip()
         
         if raw_dir and len(raw_dir) > 5:
             for q_num in range(start_q, end_q + 1):
                 direction_map[q_num] = raw_dir
+
     
     # ── Step 2: Find all question boundaries ──
 
