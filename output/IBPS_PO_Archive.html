@@ -211,12 +211,148 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ══════════════════════════════════════════════
-   TABLE OF CONTENTS
+   STICKY NAVIGATION BAR
+   ══════════════════════════════════════════════ */
+
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 2rem;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.nav-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+}
+
+.nav-logo {
+    font-size: 1.3rem;
+}
+
+.nav-sections {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-text);
+    background: var(--color-bg-muted);
+    border: 1px solid var(--color-border);
+    transition: all 0.2s ease;
+}
+
+.nav-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-pill.toc-pill:hover {
+    background: var(--color-primary-light);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+.nav-pill.quant:hover {
+    background: var(--color-quant);
+    color: white;
+    border-color: var(--color-quant);
+}
+
+.nav-pill.reasoning:hover {
+    background: var(--color-reasoning);
+    color: white;
+    border-color: var(--color-reasoning);
+}
+
+.nav-pill.english:hover {
+    background: var(--color-english);
+    color: white;
+    border-color: var(--color-english);
+}
+
+.nav-pill.ga:hover {
+    background: var(--color-ga);
+    color: white;
+    border-color: var(--color-ga);
+}
+
+.nav-pill-badge {
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.08);
+    font-weight: 700;
+}
+
+.nav-pill:hover .nav-pill-badge {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid var(--color-border);
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+.nav-btn.print-btn:hover {
+    background: var(--color-success);
+    border-color: var(--color-success);
+}
+
+/* ══════════════════════════════════════════════
+   TABLE OF CONTENTS & QUICK JUMP GRID
    ══════════════════════════════════════════════ */
 
 .toc-page {
-    page-break-after: always;
-    padding: var(--space-2xl);
+    padding: var(--space-2xl) 2rem;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .toc-page h2 {
@@ -227,28 +363,127 @@ h1, h2, h3, h4, h5, h6 {
     border-bottom: 3px solid var(--color-primary);
 }
 
-.toc-section {
-    margin-bottom: var(--space-lg);
-    padding: var(--space-md) var(--space-lg);
+.toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.toc-section-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
     border-radius: var(--radius-md);
     background: var(--color-bg-subtle);
-    border-left: 4px solid var(--color-border);
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--color-border);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
 }
 
-.toc-section.quant { border-left-color: var(--color-quant); background: var(--color-quant-bg); }
-.toc-section.reasoning { border-left-color: var(--color-reasoning); background: var(--color-reasoning-bg); }
-.toc-section.english { border-left-color: var(--color-english); background: var(--color-english-bg); }
-.toc-section.ga { border-left-color: var(--color-ga); background: var(--color-ga-bg); }
+.toc-section-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
 
-.toc-section-title {
-    font-size: 1.1rem;
+.toc-section-card.quant { border-top-color: var(--color-quant); }
+.toc-section-card.quant:hover { border-color: var(--color-quant-border); background: var(--color-quant-bg); }
+
+.toc-section-card.reasoning { border-top-color: var(--color-reasoning); }
+.toc-section-card.reasoning:hover { border-color: var(--color-reasoning-border); background: var(--color-reasoning-bg); }
+
+.toc-section-card.english { border-top-color: var(--color-english); }
+.toc-section-card.english:hover { border-color: var(--color-english-border); background: var(--color-english-bg); }
+
+.toc-section-card.ga { border-top-color: var(--color-ga); }
+.toc-section-card.ga:hover { border-color: var(--color-ga-border); background: var(--color-ga-bg); }
+
+.toc-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+}
+
+.toc-card-icon {
+    font-size: 1.6rem;
+}
+
+.toc-card-title {
+    font-size: 1.2rem;
     font-weight: 700;
-    margin-bottom: var(--space-xs);
+    margin: 0;
+    color: var(--color-text);
 }
 
-.toc-section-count {
-    font-size: 0.85rem;
+.toc-card-count {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 0.25rem;
+}
+
+.toc-card-years {
+    font-size: 0.82rem;
     color: var(--color-text-secondary);
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+}
+
+.toc-card-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-primary-light);
+    border-top: 1px dashed var(--color-border);
+    padding-top: 0.75rem;
+}
+
+.toc-arrow {
+    transition: transform 0.2s ease;
+}
+
+.toc-section-card:hover .toc-arrow {
+    transform: translateX(4px);
+}
+
+/* ══════════════════════════════════════════════
+   FLOATING ACTION BUTTON
+   ══════════════════════════════════════════════ */
+
+.floating-controls {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+}
+
+.fab-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    border: none;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.fab-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: var(--color-primary-light);
+    box-shadow: var(--shadow-xl);
 }
 
 /* ══════════════════════════════════════════════
@@ -682,17 +917,85 @@ h1, h2, h3, h4, h5, h6 {
 
 </style>
     <style>
-        /* Inline overrides for standalone HTML rendering */
-        body { max-width: 900px; margin: 0 auto; }
-        .content-wrapper { padding: 0 1rem; }
-        
+        /* Full-screen fluid layout overrides */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .content-wrapper {
+            width: 100%;
+            max-width: 100%;
+            padding: 0 2rem;
+            box-sizing: border-box;
+        }
+        @media (max-width: 768px) {
+            .content-wrapper {
+                padding: 0 1rem;
+            }
+        }
         @media print {
             body { max-width: none; margin: 0; }
             .content-wrapper { padding: 0; }
+            .sticky-nav, .floating-controls { display: none !important; }
         }
     </style>
 </head>
-<body>
+<body id="top">
+
+<!-- ═══════════════════════════════════════
+     STICKY NAVIGATION BAR (Quick Scroll)
+     ═══════════════════════════════════════ -->
+<nav class="sticky-nav">
+    <div class="nav-brand">
+        <a href="#top" class="nav-brand-link">
+            <span class="nav-logo">📘</span>
+            <span class="nav-brand-text">IBPS PO Archive</span>
+        </a>
+    </div>
+    
+    <div class="nav-sections">
+        <a href="#toc" class="nav-pill toc-pill">
+            <span>📋</span>
+            <span>Table of Contents</span>
+        </a>
+        <a href="#section-english" class="nav-pill english">
+            <span>📝</span>
+            <span class="nav-pill-title">English Language</span>
+            <span class="nav-pill-badge">577</span>
+        </a>
+        <a href="#section-reasoning" class="nav-pill reasoning">
+            <span>🧩</span>
+            <span class="nav-pill-title">Reasoning Ability</span>
+            <span class="nav-pill-badge">501</span>
+        </a>
+        <a href="#section-quant" class="nav-pill quant">
+            <span>📐</span>
+            <span class="nav-pill-title">Quantitative Aptitude</span>
+            <span class="nav-pill-badge">438</span>
+        </a>
+        <a href="#section-ga" class="nav-pill ga">
+            <span>🏦</span>
+            <span class="nav-pill-title">General / Banking Awareness</span>
+            <span class="nav-pill-badge">1</span>
+        </a>
+        <a href="#section-quant" class="nav-pill quant">
+            <span>📋</span>
+            <span class="nav-pill-title">Miscellaneous</span>
+            <span class="nav-pill-badge">1</span>
+        </a>
+    </div>
+    
+    <div class="nav-actions">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="nav-btn top-btn" title="Back to Top">⬆ Top</button>
+        <button onclick="window.print()" class="nav-btn print-btn" title="Save as PDF">🖨️ PDF</button>
+    </div>
+</nav>
+
 
 <!-- ═══════════════════════════════════════
      COVER PAGE
@@ -722,36 +1025,78 @@ h1, h2, h3, h4, h5, h6 {
         </div>
     </div>
     
-    <p class="cover-meta">Generated on August 16, 2026 at 04:56 PM</p>
+    <p class="cover-meta">Generated on August 16, 2026 at 05:21 PM</p>
 </div>
 
 
 <!-- ═══════════════════════════════════════
-     TABLE OF CONTENTS
+     TABLE OF CONTENTS (Clickable Cards)
      ═══════════════════════════════════════ -->
 
-<div class="toc-page">
-    <h2>📋 Table of Contents</h2>
+<div class="toc-page" id="toc">
+    <h2>📋 Table of Contents & Quick Jump</h2>
     
-    <div class="toc-section english">
-        <div class="toc-section-title">📝 English Language</div>
-        <div class="toc-section-count">577 questions · Years: 2016 Prelims, 2017 Prelims, 2018 Prelims, 2019 Mains, 2019 Prelims, 2020 Mains, 2020 Prelims, 2021 Prelims, 2023 Prelims, 2024 Prelims, 2025 Prelims (23-Aug-2025), 2025 Prelims (24-Aug-2025), 2025 Prelims Shift 1</div>
-    </div>
-    <div class="toc-section reasoning">
-        <div class="toc-section-title">🧩 Reasoning Ability</div>
-        <div class="toc-section-count">501 questions · Years: 2017 Prelims, 2018 Prelims, 2019 Mains, 2019 Prelims, 2020 Mains, 2020 Prelims, 2021 Prelims, 2023 Prelims, 2024 Prelims, 2025 Prelims (23-Aug-2025), 2025 Prelims (24-Aug-2025), 2025 Prelims Shift 1, Prelims</div>
-    </div>
-    <div class="toc-section quant">
-        <div class="toc-section-title">📐 Quantitative Aptitude</div>
-        <div class="toc-section-count">438 questions · Years: 2017 Prelims, 2018 Prelims, 2019 Mains, 2019 Prelims, 2020 Mains, 2020 Prelims, 2021 Prelims, 2023 Prelims, 2024 Prelims, 2025 Prelims (23-Aug-2025), 2025 Prelims (24-Aug-2025), 2025 Prelims Shift 1, Prelims</div>
-    </div>
-    <div class="toc-section ga">
-        <div class="toc-section-title">🏦 General / Banking Awareness</div>
-        <div class="toc-section-count">1 questions · Years: 2021 Prelims</div>
-    </div>
-    <div class="toc-section quant">
-        <div class="toc-section-title">📋 Miscellaneous</div>
-        <div class="toc-section-count">1 questions · Years: 2019 Mains</div>
+    <div class="toc-grid">
+        <a href="#section-english" class="toc-section-card english">
+            <div class="toc-card-header">
+                <span class="toc-card-icon">📝</span>
+                <h3 class="toc-card-title">English Language</h3>
+            </div>
+            <div class="toc-card-count">577 Questions</div>
+            <div class="toc-card-years">📅 Years: 2016 Prelims, 2017 Prelims, 2018 Prelims, 2019 Mains, 2019 Prelims, 2020 Mains, 2020 Prelims, 2021 Prelims, 2023 Prelims, 2024 Prelims, 2025 Prelims (23-Aug-2025), 2025 Prelims (24-Aug-2025), 2025 Prelims Shift 1</div>
+            <div class="toc-card-footer">
+                <span>Jump to Section</span>
+                <span class="toc-arrow">→</span>
+            </div>
+        </a>
+        <a href="#section-reasoning" class="toc-section-card reasoning">
+            <div class="toc-card-header">
+                <span class="toc-card-icon">🧩</span>
+                <h3 class="toc-card-title">Reasoning Ability</h3>
+            </div>
+            <div class="toc-card-count">501 Questions</div>
+            <div class="toc-card-years">📅 Years: 2017 Prelims, 2018 Prelims, 2019 Mains, 2019 Prelims, 2020 Mains, 2020 Prelims, 2021 Prelims, 2023 Prelims, 2024 Prelims, 2025 Prelims (23-Aug-2025), 2025 Prelims (24-Aug-2025), 2025 Prelims Shift 1, Prelims</div>
+            <div class="toc-card-footer">
+                <span>Jump to Section</span>
+                <span class="toc-arrow">→</span>
+            </div>
+        </a>
+        <a href="#section-quant" class="toc-section-card quant">
+            <div class="toc-card-header">
+                <span class="toc-card-icon">📐</span>
+                <h3 class="toc-card-title">Quantitative Aptitude</h3>
+            </div>
+            <div class="toc-card-count">438 Questions</div>
+            <div class="toc-card-years">📅 Years: 2017 Prelims, 2018 Prelims, 2019 Mains, 2019 Prelims, 2020 Mains, 2020 Prelims, 2021 Prelims, 2023 Prelims, 2024 Prelims, 2025 Prelims (23-Aug-2025), 2025 Prelims (24-Aug-2025), 2025 Prelims Shift 1, Prelims</div>
+            <div class="toc-card-footer">
+                <span>Jump to Section</span>
+                <span class="toc-arrow">→</span>
+            </div>
+        </a>
+        <a href="#section-ga" class="toc-section-card ga">
+            <div class="toc-card-header">
+                <span class="toc-card-icon">🏦</span>
+                <h3 class="toc-card-title">General / Banking Awareness</h3>
+            </div>
+            <div class="toc-card-count">1 Questions</div>
+            <div class="toc-card-years">📅 Years: 2021 Prelims</div>
+            <div class="toc-card-footer">
+                <span>Jump to Section</span>
+                <span class="toc-arrow">→</span>
+            </div>
+        </a>
+        <a href="#section-quant" class="toc-section-card quant">
+            <div class="toc-card-header">
+                <span class="toc-card-icon">📋</span>
+                <h3 class="toc-card-title">Miscellaneous</h3>
+            </div>
+            <div class="toc-card-count">1 Questions</div>
+            <div class="toc-card-years">📅 Years: 2019 Mains</div>
+            <div class="toc-card-footer">
+                <span>Jump to Section</span>
+                <span class="toc-arrow">→</span>
+            </div>
+        </a>
     </div>
 </div>
 
@@ -763,8 +1108,8 @@ h1, h2, h3, h4, h5, h6 {
 <div class="content-wrapper">
 
 
-<!-- Section Divider -->
-<div class="section-divider english">
+<!-- Section Divider with Scroll Anchor -->
+<div class="section-divider english" id="section-english">
     <div class="section-divider-icon">📝</div>
     <h2 class="section-divider-title">English Language</h2>
     <p class="section-divider-subtitle">IBPS PO Previous Year Questions</p>
@@ -32137,8 +32482,8 @@ Step 3: Option (a) fits both grammatically and contextually, completing the sent
 
 
 
-<!-- Section Divider -->
-<div class="section-divider reasoning">
+<!-- Section Divider with Scroll Anchor -->
+<div class="section-divider reasoning" id="section-reasoning">
     <div class="section-divider-icon">🧩</div>
     <h2 class="section-divider-title">Reasoning Ability</h2>
     <p class="section-divider-subtitle">IBPS PO Previous Year Questions</p>
@@ -58890,8 +59235,8 @@ Step 3: The only option that completely satisfies the logical constraints is (a)
 
 
 
-<!-- Section Divider -->
-<div class="section-divider quant">
+<!-- Section Divider with Scroll Anchor -->
+<div class="section-divider quant" id="section-quant">
     <div class="section-divider-icon">📐</div>
     <h2 class="section-divider-title">Quantitative Aptitude</h2>
     <p class="section-divider-subtitle">IBPS PO Previous Year Questions</p>
@@ -83493,8 +83838,8 @@ Step 4: The calculated result corresponds to option (c).</div>
 
 
 
-<!-- Section Divider -->
-<div class="section-divider ga">
+<!-- Section Divider with Scroll Anchor -->
+<div class="section-divider ga" id="section-ga">
     <div class="section-divider-icon">🏦</div>
     <h2 class="section-divider-title">General / Banking Awareness</h2>
     <p class="section-divider-subtitle">IBPS PO Previous Year Questions</p>
@@ -83582,8 +83927,8 @@ Step 2: Option (b) is the factual standard answer based on banking curriculum.</
 
 
 
-<!-- Section Divider -->
-<div class="section-divider quant">
+<!-- Section Divider with Scroll Anchor -->
+<div class="section-divider quant" id="section-quant">
     <div class="section-divider-icon">📋</div>
     <h2 class="section-divider-title">Miscellaneous</h2>
     <p class="section-divider-subtitle">IBPS PO Previous Year Questions</p>
@@ -83654,10 +83999,20 @@ Step 2: Option (a) is the factual standard answer based on banking curriculum.</
 
 
 <!-- ═══════════════════════════════════════
+     FLOATING QUICK-NAV BUTTONS
+     ═══════════════════════════════════════ -->
+<div class="floating-controls">
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fab-btn" title="Back to Top">
+        ▲
+    </button>
+</div>
+
+
+<!-- ═══════════════════════════════════════
      FOOTER
      ═══════════════════════════════════════ -->
 
-<div class="page-footer" style="position: relative; margin-top: 3rem; padding: 1rem 2rem;">
+<div class="page-footer" style="position: relative; margin-top: 3rem; padding: 2rem;">
     <span>IBPS PO Complete Archive</span>
     <span>Generated by IBPS Pipeline</span>
 </div>

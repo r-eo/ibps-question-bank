@@ -7,17 +7,67 @@
     <meta name="description" content="Comprehensive IBPS PO exam archive with {{ total_questions }} questions, solutions, and exam shortcuts.">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Inline overrides for standalone HTML rendering */
-        body { max-width: 900px; margin: 0 auto; }
-        .content-wrapper { padding: 0 1rem; }
-        
+        /* Full-screen fluid layout overrides */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .content-wrapper {
+            width: 100%;
+            max-width: 100%;
+            padding: 0 2rem;
+            box-sizing: border-box;
+        }
+        @media (max-width: 768px) {
+            .content-wrapper {
+                padding: 0 1rem;
+            }
+        }
         @media print {
             body { max-width: none; margin: 0; }
             .content-wrapper { padding: 0; }
+            .sticky-nav, .floating-controls { display: none !important; }
         }
     </style>
 </head>
-<body>
+<body id="top">
+
+<!-- ═══════════════════════════════════════
+     STICKY NAVIGATION BAR (Quick Scroll)
+     ═══════════════════════════════════════ -->
+<nav class="sticky-nav">
+    <div class="nav-brand">
+        <a href="#top" class="nav-brand-link">
+            <span class="nav-logo">📘</span>
+            <span class="nav-brand-text">IBPS PO Archive</span>
+        </a>
+    </div>
+    
+    <div class="nav-sections">
+        <a href="#toc" class="nav-pill toc-pill">
+            <span>📋</span>
+            <span>Table of Contents</span>
+        </a>
+        {% for section_info in sections_list %}
+        <a href="#section-{{ section_info.css_class }}" class="nav-pill {{ section_info.css_class }}">
+            <span>{{ section_info.icon }}</span>
+            <span class="nav-pill-title">{{ section_info.name }}</span>
+            <span class="nav-pill-badge">{{ section_info.count }}</span>
+        </a>
+        {% endfor %}
+    </div>
+    
+    <div class="nav-actions">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="nav-btn top-btn" title="Back to Top">⬆ Top</button>
+        <button onclick="window.print()" class="nav-btn print-btn" title="Save as PDF">🖨️ PDF</button>
+    </div>
+</nav>
+
 
 <!-- ═══════════════════════════════════════
      COVER PAGE
@@ -52,18 +102,30 @@
 
 
 <!-- ═══════════════════════════════════════
-     TABLE OF CONTENTS
+     TABLE OF CONTENTS (Clickable Cards)
      ═══════════════════════════════════════ -->
 
-<div class="toc-page">
-    <h2>📋 Table of Contents</h2>
+<div class="toc-page" id="toc">
+    <h2>📋 Table of Contents & Quick Jump</h2>
     
-    {% for section_info in sections_list %}
-    <div class="toc-section {{ section_info.css_class }}">
-        <div class="toc-section-title">{{ section_info.icon }} {{ section_info.name }}</div>
-        <div class="toc-section-count">{{ section_info.count }} questions{% if section_info.years %} · Years: {{ section_info.years }}{% endif %}</div>
+    <div class="toc-grid">
+        {% for section_info in sections_list %}
+        <a href="#section-{{ section_info.css_class }}" class="toc-section-card {{ section_info.css_class }}">
+            <div class="toc-card-header">
+                <span class="toc-card-icon">{{ section_info.icon }}</span>
+                <h3 class="toc-card-title">{{ section_info.name }}</h3>
+            </div>
+            <div class="toc-card-count">{{ section_info.count }} Questions</div>
+            {% if section_info.years %}
+            <div class="toc-card-years">📅 Years: {{ section_info.years }}</div>
+            {% endif %}
+            <div class="toc-card-footer">
+                <span>Jump to Section</span>
+                <span class="toc-arrow">→</span>
+            </div>
+        </a>
+        {% endfor %}
     </div>
-    {% endfor %}
 </div>
 
 
@@ -76,8 +138,8 @@
 {% for section_info in sections_list %}
 {% if section_info.questions %}
 
-<!-- Section Divider -->
-<div class="section-divider {{ section_info.css_class }}">
+<!-- Section Divider with Scroll Anchor -->
+<div class="section-divider {{ section_info.css_class }}" id="section-{{ section_info.css_class }}">
     <div class="section-divider-icon">{{ section_info.icon }}</div>
     <h2 class="section-divider-title">{{ section_info.name }}</h2>
     <p class="section-divider-subtitle">IBPS PO Previous Year Questions</p>
@@ -180,10 +242,20 @@
 
 
 <!-- ═══════════════════════════════════════
+     FLOATING QUICK-NAV BUTTONS
+     ═══════════════════════════════════════ -->
+<div class="floating-controls">
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fab-btn" title="Back to Top">
+        ▲
+    </button>
+</div>
+
+
+<!-- ═══════════════════════════════════════
      FOOTER
      ═══════════════════════════════════════ -->
 
-<div class="page-footer" style="position: relative; margin-top: 3rem; padding: 1rem 2rem;">
+<div class="page-footer" style="position: relative; margin-top: 3rem; padding: 2rem;">
     <span>IBPS PO Complete Archive</span>
     <span>Generated by IBPS Pipeline</span>
 </div>
