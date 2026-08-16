@@ -489,37 +489,45 @@ def parse_solutions_text(sol_text: str, q_offset: int = 0) -> dict[int, dict]:
 
 def parse_questions_text(text: str, spec: dict) -> list[RawQuestion]:
     """
-    Parse questions from question text for a specific paper specification.
+    Parse questions and complete passage/puzzle/table contexts from PDF text.
     """
     questions: list[RawQuestion] = []
     
     # ── Step 1: Extract direction/passage blocks ──
     dir_pattern = re.compile(
-        r"(?:^|\n)\s*(?:Directions?)\s*\(?\s*(?:Q\.?\s*)?(\d+)\s*[-–to]+\s*(?:Q\.?\s*)?(\d+)\s*\)?\s*[:\.]?\s*(.*?)(?=(?:\n\s*(?:Directions?\s*\(?\s*(?:Q\.?\s*)?\d+|Q\.?\s*\d+|\b\d+\.\s+[A-Za-z]))|$)",
-        re.DOTALL | re.IGNORECASE,
+        r"(?:^|\n)\s*Directions?\s*\(?\s*(?:Q\.?\s*)?(\d+)\s*[-–to]+\s*(?:Q\.?\s*)?(\d+)\s*\)?\s*[:\.]?\s*",
+        re.IGNORECASE,
     )
     
+    dir_matches = list(dir_pattern.finditer(text))
     direction_map: dict[int, str] = {}
-    for dm in dir_pattern.finditer(text):
-        try:
-            start_q = int(dm.group(1))
-            end_q = int(dm.group(2))
-            dir_text = dm.group(3).strip()
-            
-            # Clean direction text (remove first question if accidentally matched)
-            first_q_sub = re.search(r"(?:^|\n)\s*(?:Q\.?\s*\d+|\b\d+\.\s+[A-Za-z])", dir_text)
-            if first_q_sub:
-                dir_text = dir_text[:first_q_sub.start()].strip()
-            
-            dir_text = re.sub(r"\s+", " ", dir_text).strip()
-            
-            if dir_text and len(dir_text) > 10:
-                for q_num in range(start_q, end_q + 1):
-                    direction_map[q_num] = dir_text
-        except Exception:
-            pass
+    
+    for i, dm in enumerate(dir_matches):
+        start_q = int(dm.group(1))
+        end_q = int(dm.group(2))
+        
+        # Find where Q<start_q> starts
+        q_start_match = re.search(
+            rf"(?:^|\n)\s*(?:Q\.?\s*{start_q}\b|{start_q}\.\s(?=[A-Za-z\(\'\"]))",
+            text[dm.end():],
+        )
+        if q_start_match:
+            raw_dir = text[dm.end(): dm.end() + q_start_match.start()].strip()
+        elif i + 1 < len(dir_matches):
+            raw_dir = text[dm.end(): dir_matches[i + 1].start()].strip()
+        else:
+            raw_dir = text[dm.end(): dm.end() + 2500].strip()
+        
+        # Clean direction text
+        raw_dir = re.sub(r"\n{3,}", "\n\n", raw_dir)
+        raw_dir = raw_dir.strip()
+        
+        if raw_dir and len(raw_dir) > 5:
+            for q_num in range(start_q, end_q + 1):
+                direction_map[q_num] = raw_dir
     
     # ── Step 2: Find all question boundaries ──
+
     q_pattern = re.compile(
         r"(?:^|\n)\s*(?:Q\.?\s*(\d+)|(\d+)\s*[\.\)]\s(?=[A-Za-z\(\'\"]))",
         re.MULTILINE,
@@ -553,44 +561,58 @@ def parse_questions_text(text: str, spec: dict) -> list[RawQuestion]:
                 return s_name
         return Section.UNKNOWN
     
-    # Option pattern: (a) Text (b) Text ...
-    option_regex = re.compile(
-        r"(?:^|\s)\(?([a-eA-E])\)?\s*[\.:\)]\s*(.+?)(?=(?:\s*\(?[a-eA-E]\)?\s*[\.:\)]|$))",
-        re.DOTALL,
-    )
-    
     for i, (q_num, start_pos, header_end) in enumerate(q_matches):
         end_pos = q_matches[i + 1][1] if i + 1 < len(q_matches) else len(text)
         q_block = text[header_end:end_pos].strip()
         
-        # Split options vs question text
-        opt_matches = list(option_regex.finditer(q_block))
+        # Split options vs question text robustly
+        # 1. Look for lowercase option pattern: (a) ... (b) ... (c) ... (d) ... (e)
+        low_opt_pattern = re.compile(
+            r"(?:^|\n|\s)\(([a-e])\)\s*[:\.]?\s*(.+?)(?=(?:\n\s*\([a-e]\)|\s*\([a-e]\)|$))",
+            re.DOTALL,
+        )
+        all_low_matches = list(low_opt_pattern.finditer(q_block))
+        
+        # Filter out matches where value is just punctuation like '(a), (b), (c)' in instructions
+        valid_low_matches = []
+        for m in all_low_matches:
+            val_text = m.group(2).strip()
+            # If value is just commas/dots/semicolons (like (a), (b), (c) in text), skip it
+            if val_text and not re.match(r"^[,\.\:\;\s]+$", val_text):
+                valid_low_matches.append(m)
+
+        
         options: list[str] = []
         
-        if len(opt_matches) >= 3:
-            first_opt_start = opt_matches[0].start()
-            q_text = q_block[:first_opt_start].strip()
-            
-            for om in opt_matches:
-                opt_letter = om.group(1).lower()
-                opt_val = om.group(2).strip()
-                opt_val = re.sub(r"\s+", " ", opt_val)
-                options.append(f"({opt_letter}) {opt_val}")
+        if len(valid_low_matches) >= 3:
+            first_opt_pos = valid_low_matches[0].start()
+            q_text = q_block[:first_opt_pos].strip()
+            for m in valid_low_matches:
+                letter = m.group(1).lower()
+                val = re.sub(r"\s+", " ", m.group(2).strip())
+                val = re.sub(r"\s+\d+\s*$", "", val)
+                options.append(f"({letter}) {val}")
         else:
-            lines = q_block.split("\n")
-            q_lines = []
-            for line in lines:
-                line_str = line.strip()
-                m_opt = re.match(r"^\(?([a-eA-E])\)?[\.\:\)]\s*(.+)$", line_str)
-                if m_opt:
-                    options.append(f"({m_opt.group(1).lower()}) {m_opt.group(2).strip()}")
-                elif not options:
-                    q_lines.append(line_str)
-                else:
-                    options[-1] = f"{options[-1]} {line_str}"
-            q_text = " ".join(q_lines).strip()
+            # Fallback: Uppercase options (A)-(E) at the bottom
+            up_opt_pattern = re.compile(
+                r"(?:^|\n)\s*\(([A-E])\)\s*[:\.]?\s*(.+?)(?=(?:\n\s*\([A-E]\)|$))",
+                re.DOTALL,
+            )
+            up_matches = list(up_opt_pattern.finditer(q_block))
+            if len(up_matches) >= 3:
+                selected = up_matches[-5:] if len(up_matches) >= 5 else up_matches
+                first_opt_pos = selected[0].start()
+                q_text = q_block[:first_opt_pos].strip()
+                for m in selected:
+                    letter = m.group(1).lower()
+                    val = re.sub(r"\s+", " ", m.group(2).strip())
+                    val = re.sub(r"\s+\d+\s*$", "", val)
+                    options.append(f"({letter}) {val}")
+            else:
+                q_text = q_block
+
         
-        # Clean leading punctuation from question text
+        # Clean leading and trailing punctuation from question text
         q_text = re.sub(r"^[\.\:\)\-\s]+", "", q_text).strip()
         q_text = re.sub(r"\s+", " ", q_text).strip()
         
@@ -613,6 +635,7 @@ def parse_questions_text(text: str, spec: dict) -> list[RawQuestion]:
             options=options,
         )
         questions.append(raw_q)
+
     
     return questions
 
@@ -699,6 +722,7 @@ def run_extraction(
 
 
 if __name__ == "__main__":
-    input_dir = Path(".")
-    output_path = Path("intermediate/parsed_raw.json")
+    script_dir = Path(__file__).resolve().parent
+    input_dir = script_dir.parent  # root containing PDF files
+    output_path = script_dir / "intermediate" / "parsed_raw.json"
     run_extraction(input_dir, output_path)

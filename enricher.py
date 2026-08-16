@@ -216,6 +216,7 @@ def run_enrichment(
 
 
 if __name__ == "__main__":
-    parsed = Path("intermediate/parsed_raw.json")
-    enriched = Path("intermediate/enriched_questions.json")
+    script_dir = Path(__file__).resolve().parent
+    parsed = script_dir / "intermediate" / "parsed_raw.json"
+    enriched = script_dir / "intermediate" / "enriched_questions.json"
     run_enrichment(parsed, enriched)

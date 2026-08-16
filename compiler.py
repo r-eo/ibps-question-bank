@@ -268,7 +268,8 @@ def run_compilation(
 
 
 if __name__ == "__main__":
-    enriched = Path("intermediate/enriched_questions.json")
-    output = Path("output/IBPS_PO_Archive.html")
-    templates = Path("templates")
+    script_dir = Path(__file__).resolve().parent
+    enriched = script_dir / "intermediate" / "enriched_questions.json"
+    output = script_dir / "output" / "IBPS_PO_Archive.html"
+    templates = script_dir / "templates"
     run_compilation(enriched, output, templates, generate_pdf_too=True)
