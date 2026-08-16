@@ -1,662 +1,704 @@
 """
-extractor.py — Ingestion & PDF text extraction engine for IBPS PO papers.
+extractor.py — High-precision PDF text extraction & solution matching for IBPS PO papers.
 
-Handles:
-- PDF text extraction via pdfplumber
-- Question boundary detection with regex patterns
-- Section classification heuristics
-- Year/exam metadata extraction from filenames
-- Passage/caselet context grouping
-- Solution PDF parsing and matching
+Features:
+- Deterministic paper-level section mapping (no false keyword guessing)
+- Isolated per-paper question and solution extraction (no cross-contamination)
+- Support for inline solution splits and separate solution files
+- Full passage/direction extraction mapped to question ranges
+- Clean header/footer stripping and unicode normalization
+- Automatic Topic classification per question
 """
 
 from __future__ import annotations
 
+import fitz  # PyMuPDF
 import json
 import re
 import sys
 from pathlib import Path
 from typing import Optional
 
-# Ensure UTF-8 output on Windows
-if sys.platform == "win32":
+# Ensure clean UTF-8 console output on Windows
+if sys.stdout and hasattr(sys.stdout, "reconfigure"):
     try:
-        sys.stdout.reconfigure(encoding="utf-8")
-        sys.stderr.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
 
 from rich.console import Console
-from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TaskProgressColumn
 
 from schema import RawQuestion, Section
 
-console = Console(highlight=False)
+console = Console(no_color=False, highlight=False)
 
-# ──────────────────────────────────────────────────────────────────
-# Filename → metadata extraction
-# ──────────────────────────────────────────────────────────────────
+# Section definitions
+SECTION_ENGLISH = Section.ENGLISH_LANGUAGE
+SECTION_REASONING = Section.REASONING_ABILITY
+SECTION_QUANT = Section.QUANTITATIVE_APTITUDE
+SECTION_GA = Section.GENERAL_AWARENESS
 
-# Patterns to extract year from filenames
-YEAR_PATTERNS = [
-    r"(\d{4})",  # Any 4-digit number (first match = year)
+# Comprehensive Paper Registry
+PAPER_REGISTRY = [
+    # ── 2025 ──
+    {
+        "q_file": "IBPS-PO-Pre-2025-Memory-Based-Paper-Based-on-23rd-August-1st-Shift-1.pdf",
+        "sol_file": None,
+        "sol_page_start": 21,
+        "year": "2025 Prelims (23 Aug Shift 1)",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 35, SECTION_REASONING),
+            (36, 65, SECTION_ENGLISH),
+            (66, 100, SECTION_QUANT),
+        ],
+    },
+    {
+        "q_file": "IBPS-PO-Pre-2025-Memory-Based-Paper-23-Aug-2025-2nd-shift.pdf",
+        "sol_file": None,
+        "sol_page_start": 24,
+        "year": "2025 Prelims (23 Aug Shift 2)",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 35, SECTION_REASONING),
+            (36, 65, SECTION_ENGLISH),
+            (66, 100, SECTION_QUANT),
+        ],
+    },
+    {
+        "q_file": "IBPS-PO-Pre-2025-Memory-Based-Paper-24-Aug-2025-1st-shift.pdf",
+        "sol_file": None,
+        "sol_page_start": 11,
+        "year": "2025 Prelims (24 Aug Shift 1)",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 35, SECTION_REASONING),
+            (36, 65, SECTION_ENGLISH),
+            (66, 100, SECTION_QUANT),
+        ],
+    },
+    # ── 2024 ──
+    {
+        "q_file": "IBPS-PO-Prelims-Memory-Based-2024-1.pdf",
+        "sol_file": None,
+        "sol_page_start": 22,
+        "year": "2024 Prelims",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 35, SECTION_REASONING),
+            (36, 65, SECTION_ENGLISH),
+            (66, 100, SECTION_QUANT),
+        ],
+    },
+    # ── 2023 ──
+    {
+        "q_file": "IBPS-PO-Prelims-Previous-Year-Paper-2023.pdf",
+        "sol_file": None,
+        "sol_page_start": 15,
+        "year": "2023 Prelims",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 30, SECTION_ENGLISH),
+            (31, 65, SECTION_QUANT),
+            (66, 100, SECTION_REASONING),
+        ],
+    },
+    # ── 2021 ──
+    {
+        "q_file": "Formatted-IBPS-PO-Prelims-2021-Memory-Based-Paper-Based-on-4th-December-2021-1.pdf",
+        "sol_file": "Formatted-IBPS-PO-Prelims-2021-Memory-Based-Paper-Based-on-4th-December-2021-Solutions-1.pdf",
+        "sol_page_start": None,
+        "year": "2021 Prelims",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 30, SECTION_ENGLISH),
+            (31, 65, SECTION_QUANT),
+            (66, 100, SECTION_REASONING),
+        ],
+    },
+    # ── 2020 Prelims ──
+    {
+        "q_file": "IBPS-PO-Pre-2020-Memory-Based-Paper.pdf",
+        "sol_file": "Formatted_IBPS_PO_PRE_memory_based_Solution-1_2020.pdf",
+        "sol_page_start": 31,
+        "year": "2020 Prelims",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 30, SECTION_ENGLISH),
+            (31, 65, SECTION_QUANT),
+            (66, 100, SECTION_REASONING),
+        ],
+    },
+    # ── 2020 Mains ──
+    {
+        "q_file": "IBPS-PO-Mains-English-Language-2020-Memory-Based-Paper.pdf",
+        "sol_file": None,
+        "sol_page_start": 19,
+        "year": "2020 Mains",
+        "exam_type": "Mains",
+        "sections": [
+            (1, 35, SECTION_ENGLISH),
+        ],
+    },
+    {
+        "q_file": "IBPS-PO-Mains-Quantitative-Aptitude-2020-Memory-Based-Paper.pdf",
+        "sol_file": None,
+        "sol_page_start": 15,
+        "year": "2020 Mains",
+        "exam_type": "Mains",
+        "sections": [
+            (1, 35, SECTION_QUANT),
+        ],
+    },
+    {
+        "q_file": "IBPS-PO-Mains-Reasoning-2020-Memory-Based-Paper.pdf",
+        "sol_file": None,
+        "sol_page_start": 16,
+        "year": "2020 Mains",
+        "exam_type": "Mains",
+        "sections": [
+            (1, 45, SECTION_REASONING),
+        ],
+    },
+    # ── 2019 Prelims ──
+    {
+        "q_file": "IBPS-PO-Pre-2019-Memory-Based-Paper-Mock-01.pdf",
+        "sol_file": None,
+        "sol_page_start": 31,
+        "year": "2019 Prelims (Mock 01)",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 35, SECTION_REASONING),
+            (36, 70, SECTION_QUANT),
+            (71, 100, SECTION_ENGLISH),
+        ],
+    },
+    {
+        "q_file": "IBPS-PO-Pre-2019-Memory-Based-Paper-Mock-02.pdf",
+        "sol_file": None,
+        "sol_page_start": 29,
+        "year": "2019 Prelims (Mock 02)",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 35, SECTION_REASONING),
+            (36, 70, SECTION_QUANT),
+            (71, 100, SECTION_ENGLISH),
+        ],
+    },
+    {
+        "q_file": "IBPS-PO-Pre-2019-Memory-Based-Paper-Mock-03.pdf",
+        "sol_file": None,
+        "sol_page_start": 30,
+        "year": "2019 Prelims (Mock 03)",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 35, SECTION_REASONING),
+            (36, 70, SECTION_QUANT),
+            (71, 100, SECTION_ENGLISH),
+        ],
+    },
+    # ── 2019 Mains ──
+    {
+        "q_file": "ibps-po-mains-2019.pdf",
+        "sol_file": "ibps-po-mains-2019-solutions.pdf",
+        "sol_page_start": None,
+        "year": "2019 Mains",
+        "exam_type": "Mains",
+        "sections": [
+            (1, 45, SECTION_REASONING),
+            (46, 80, SECTION_QUANT),
+            (81, 115, SECTION_ENGLISH),
+        ],
+    },
+    # ── 2018 Prelims ──
+    {
+        "q_file": "IBPS-PO-Prelims-2018-Memory-Based-Paper.pdf",
+        "sol_file": None,
+        "sol_page_start": 28,
+        "year": "2018 Prelims",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 30, SECTION_ENGLISH),
+            (31, 65, SECTION_REASONING),
+            (66, 100, SECTION_QUANT),
+        ],
+    },
+    # ── 2017 Prelims ──
+    {
+        "q_file": "IBPS-PO-Pre-Memory-Based-2017-Mock-01.pdf",
+        "sol_file": None,
+        "sol_page_start": 31,
+        "year": "2017 Prelims (Mock 01)",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 35, SECTION_REASONING),
+            (36, 70, SECTION_QUANT),
+            (71, 100, SECTION_ENGLISH),
+        ],
+    },
+    # ── 2016 Prelims ──
+    {
+        "q_file": "IBPS-PO-Prelims-2016-English.pdf",
+        "sol_file": "IBPS-PO-2016-English-Answers-1.pdf",
+        "sol_page_start": None,
+        "sol_q_offset": 100,  # S101 -> Q1, S102 -> Q2, etc.
+        "year": "2016 Prelims",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 30, SECTION_ENGLISH),
+        ],
+    },
+    {
+        "q_file": "IBPS-PO-PRE-QUANTITATIVE-APPTITUDEMEMORY-BASED.pdf",
+        "sol_file": "SOLUTIONS-QUANT.pdf",
+        "sol_page_start": None,
+        "year": "2016 Prelims",
+        "exam_type": "Prelims",
+        "sections": [
+            (36, 70, SECTION_QUANT),
+        ],
+    },
+    {
+        "q_file": "Reasoning-ENGLISH-1.pdf",
+        "sol_file": "SOLUTIONS-REASONING.pdf",
+        "sol_page_start": None,
+        "year": "2016 Prelims",
+        "exam_type": "Prelims",
+        "sections": [
+            (1, 35, SECTION_REASONING),
+        ],
+    },
 ]
 
-# Patterns to identify exam type
-EXAM_TYPE_PATTERNS = [
-    (r"(?i)mains", "Mains"),
-    (r"(?i)prelims|pre\b", "Prelims"),
-]
 
-# Patterns to identify solution PDFs
-SOLUTION_INDICATORS = [
-    r"(?i)solution",
-    r"(?i)\bans\b",
-    r"(?i)answer",
-]
-
-SHIFT_PATTERNS = [
-    r"(?i)(?:shift|slot)\s*[-_]?\s*(\d+)",
-    r"(?i)(\d+)\s*(?:st|nd|rd|th)\s*shift",
-]
-
-DATE_PATTERNS = [
-    r"(\d{1,2})\s*(?:st|nd|rd|th)?\s*(?:of\s+)?(?:January|February|March|April|May|June|July|August|September|October|November|December)",
-    r"(\d{1,2})-(\w+)-(\d{4})",
-]
-
-
-def extract_file_metadata(filepath: Path) -> dict:
-    """Extract year, exam type, shift info from a PDF filename."""
-    name = filepath.stem  # filename without extension
-    
-    # Extract year
-    year = ""
-    year_matches = re.findall(r"(\d{4})", name)
-    for ym in year_matches:
-        y = int(ym)
-        if 2010 <= y <= 2030:
-            year = ym
-            break
-    
-    # Extract exam type
-    exam_type = "Prelims"  # default
-    for pattern, etype in EXAM_TYPE_PATTERNS:
-        if re.search(pattern, name):
-            exam_type = etype
-            break
-    
-    # Check if it's a solution file
-    is_solution = any(re.search(p, name) for p in SOLUTION_INDICATORS)
-    
-    # Extract shift info
-    shift = ""
-    for pattern in SHIFT_PATTERNS:
-        m = re.search(pattern, name)
-        if m:
-            shift = f"Shift {m.group(1)}"
-            break
-    
-    # Extract date info
-    date_info = ""
-    for pattern in DATE_PATTERNS:
-        m = re.search(pattern, name, re.IGNORECASE)
-        if m:
-            date_info = m.group(0)
-            break
-    
-    # Build year descriptor
-    year_desc = year
-    if exam_type:
-        year_desc = f"{year} {exam_type}"
-    if shift:
-        year_desc = f"{year_desc} {shift}"
-    if date_info:
-        year_desc = f"{year_desc} ({date_info})"
-    
-    # Detect section-specific files
-    section_specific = ""
-    if re.search(r"(?i)quant", name):
-        section_specific = "Quantitative Aptitude"
-    elif re.search(r"(?i)reason", name):
-        section_specific = "Reasoning Ability"
-    elif re.search(r"(?i)english", name):
-        section_specific = "English Language"
-    elif re.search(r"(?i)general|banking|aware", name):
-        section_specific = "General / Banking Awareness"
-    
-    return {
-        "year": year,
-        "year_desc": year_desc.strip(),
-        "exam_type": exam_type,
-        "is_solution": is_solution,
-        "shift": shift,
-        "date_info": date_info,
-        "section_specific": section_specific,
-        "filename": filepath.name,
-    }
-
-
-# ──────────────────────────────────────────────────────────────────
-# PDF text extraction
-# ──────────────────────────────────────────────────────────────────
-
-def extract_text_from_pdf(filepath: Path) -> str:
-    """Extract all text from a PDF using pdfplumber."""
-    import pdfplumber
-    
-    full_text = []
-    try:
-        with pdfplumber.open(str(filepath)) as pdf:
-            for page in pdf.pages:
-                text = page.extract_text()
-                if text:
-                    full_text.append(text)
-    except Exception as e:
-        console.print(f"[red]Error reading {filepath.name}: {e}[/red]")
+def clean_pdf_text(text: str) -> str:
+    """Normalize whitespace and fix unicode / encoding artifacts."""
+    if not text:
         return ""
     
-    return "\n\n".join(full_text)
-
-
-def normalize_text(text: str) -> str:
-    """Normalize common encoding artifacts and whitespace."""
-    # Fix common unicode issues
+    # Common header/footer noise patterns
+    noise_patterns = [
+        r"(?i)www\.bankersadda\.com\s*\|\s*www\.sscadda\.com\s*\|\s*www\.careerpower\.in\s*\|\s*www\.careeradda\.co\.in",
+        r"(?i)www\.bankersadda\.com\s*\|\s*www\.sscadda\.com\s*\|\s*store\.adda247\.com",
+        r"(?i)www\.bankersadda\.com\s*\|\s*sscadda\.com\s*\|\s*adda247\.com",
+        r"(?i)www\.careerpower\.in\s*\|\s*Adda247\s*App",
+        r"(?i)Adda247\s*\|\s*No\.\s*1\s*APP\s*for\s*Banking\s*&\s*SSC\s*Preparation",
+        r"(?i)Website:\s*bankersadda\.com\s*\|\s*sscadda\.com\s*\|\s*adda247\.com",
+        r"(?i)Email:\s*(?:blogger|contact)@adda247\.com",
+        r"(?i)Adda247\s*Publications\s*For\s*More\s*Study\s*Material\s*Visit:\s*adda247\.com",
+        r"(?i)^\s*Page\s+\d+\s*$",
+        r"(?i)^\s*\d+\s+Adda247.*$",
+        r"(?i)^\s*\d+\s+www\..*$",
+    ]
+    for np in noise_patterns:
+        text = re.sub(np, "", text, flags=re.MULTILINE)
+    
+    # Unicode replacements
     replacements = {
         "\u2019": "'", "\u2018": "'",
         "\u201c": '"', "\u201d": '"',
         "\u2013": "-", "\u2014": "-",
+        "\u2212": "-",
         "\u00a0": " ", "\u2022": "*",
         "\ufb01": "fi", "\ufb02": "fl",
         "\u2264": "<=", "\u2265": ">=",
         "\u00d7": "x", "\u00f7": "/",
         "\u221a": "sqrt",
+        "\ufffd": "'",  # common broken apostrophe replacement
     }
     for old, new in replacements.items():
         text = text.replace(old, new)
     
-    # Remove common PDF footer/header watermarks
-    watermark_patterns = [
-        r"\b\d+\s*www\.[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\s*\|\s*Adda247\s*App\b",
-        r"\bwww\.[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\s*\|\s*Adda247\s*App\b",
-        r"\b\d+\s*Adda247\s+Publications\s+For\s+More\s+Study\s+Material\s+Visit:\s*adda247\.com\b",
-        r"\bAdda247\s+Publications\s+For\s+More\s+Study\s+Material\s+Visit:\s*adda247\.com\b",
-        r"\bwww\.[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b",
-        r"\bAdda247\s*App\b",
-        r"\bBankersadda\b",
-        r"\bCareerpower\b",
-    ]
-    for p in watermark_patterns:
-        text = re.sub(p, "", text, flags=re.IGNORECASE)
-
-    # Collapse excessive whitespace but preserve paragraph breaks
+    # Normalize excessive spaces
     text = re.sub(r"[ \t]+", " ", text)
-    text = re.sub(r"\n{4,}", "\n\n\n", text)
-    
+    text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 
 
-def clean_watermarks(text: str) -> str:
-    """Strip website watermarks and page artifacts from text."""
-    watermark_patterns = [
-        r"\b\d+\s*www\.[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\s*\|\s*Adda247\s*App\b",
-        r"\bwww\.[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\s*\|\s*Adda247\s*App\b",
-        r"\b\d+\s*Adda247\s+Publications\s+For\s+More\s+Study\s+Material\s+Visit:\s*adda247\.com\b",
-        r"\bAdda247\s+Publications\s+For\s+More\s+Study\s+Material\s+Visit:\s*adda247\.com\b",
-        r"\bwww\.[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b",
-        r"\bAdda247\s*App\b",
-        r"\bBankersadda\b",
-        r"\bCareerpower\b",
-    ]
-    for p in watermark_patterns:
-        text = re.sub(p, "", text, flags=re.IGNORECASE)
-    return re.sub(r"\s+", " ", text).strip()
-
-
-# ──────────────────────────────────────────────────────────────────
-# Question parsing
-# ──────────────────────────────────────────────────────────────────
-
-# Regex for question start markers: Q1., Q.1, Q 1., Q.1), etc.
-QUESTION_START = re.compile(
-    r"(?:^|\n)\s*(?:Q\.?\s*(\d+)|(\d+)\s*[\.\)]\s)\.?\s*",
-    re.MULTILINE,
-)
-
-# Regex for option markers
-OPTION_PATTERN = re.compile(
-    r"^\s*\(?([a-eA-E])\)?\s*[\.:\s]\s*(.+?)$",
-    re.MULTILINE,
-)
-
-# Regex for direction/passage blocks
-DIRECTION_PATTERN = re.compile(
-    r"(?:^|\n)\s*(?:Directions?)\s*[\(:\s]*\s*(?:Q\.?\s*)?(\d+)\s*[-–to]+\s*(?:Q\.?\s*)?(\d+)\s*\)?\s*[:\.]?\s*(.*?)(?=(?:\n\s*(?:Q\.?\s*\d+|Directions?))|$)",
-    re.DOTALL | re.IGNORECASE,
-)
-
-# Regex for solution markers: S1. Ans.(a), Sol., Answer:, etc.
-SOLUTION_START = re.compile(
-    r"(?:^|\n)\s*(?:S(\d+)|Sol\s*(\d+)|Answer\s*(\d+))[\.\s]*(?:Ans\.?\s*\(?([a-eA-E])\)?)?",
-    re.MULTILINE | re.IGNORECASE,
-)
-
-SOLUTION_ANS_PATTERN = re.compile(
-    r"S(\d+)\.\s*Ans\.\s*\(?\s*([a-eA-E])\s*\)?",
-    re.IGNORECASE,
-)
-
-
-def parse_questions_from_text(text: str, metadata: dict) -> list[RawQuestion]:
-    """
-    Parse structured questions from extracted PDF text.
+def extract_pages_text(pdf_path: Path, start_page: int = 1, end_page: Optional[int] = None) -> str:
+    """Extract and clean text from a page range of a PDF."""
+    if not pdf_path.exists():
+        console.print(f"[red]File not found: {pdf_path}[/red]")
+        return ""
     
-    Strategy:
-    1. Find all direction/passage blocks and map them to question ranges
-    2. Split text at question boundaries (Q1., Q2., etc.)
-    3. For each question, extract question text and options
-    4. Attach passage context from direction blocks
+    doc = fitz.open(pdf_path)
+    end = end_page if end_page is not None else len(doc)
+    
+    extracted = []
+    for p_no in range(start_page - 1, min(end, len(doc))):
+        t = doc[p_no].get_text()
+        cleaned = clean_pdf_text(t)
+        if cleaned:
+            extracted.append(cleaned)
+    
+    return "\n\n".join(extracted)
+
+
+def classify_topic(section: str, q_text: str, dir_text: str, options: list[str]) -> str:
+    """Classify question topic accurately based on question text and direction context."""
+    combined = f"{dir_text} {q_text} {' '.join(options)}".lower()
+    
+    if section == "English Language":
+        if any(k in combined for k in ["read the following passage", "read the passage", "passage carefully", "according to the passage", "author", "synonym", "antonym", "inferred from the passage"]):
+            return "Reading Comprehension"
+        elif any(k in combined for k in ["cloze", "best fits in blank", "blank d", "blank (a)", "blank a", "denoted by a letter"]):
+            return "Cloze Test"
+        elif any(k in combined for k in ["error", "grammatically correct", "grammatically incorrect", "spot the error", "no error", "contains an error", "contextually and grammatically"]):
+            return "Error Spotting"
+        elif any(k in combined for k in ["rearrangement", "first sentence", "last sentence", "proper sequence", "parajumble", "coherent paragraph"]):
+            return "Para Jumbles"
+        elif any(k in combined for k in ["interchange", "word swap", "bold words", "words are highlighted", "rearranged to make"]):
+            return "Word Interchange"
+        elif any(k in combined for k in ["fill in the blank", "filler", "single blank", "double blank"]):
+            return "Fill in the Blanks"
+        elif any(k in combined for k in ["phrase replacement", "bold phrase", "no correction required", "improvement"]):
+            return "Phrase Replacement"
+        elif any(k in combined for k in ["idiom", "phrases", "idiomatic"]):
+            return "Idioms & Phrases"
+        elif any(k in combined for k in ["column 1", "column 2", "match the column"]):
+            return "Column Matching"
+        return "Grammar & Vocabulary"
+        
+    elif section == "Quantitative Aptitude":
+        if any(k in combined for k in ["table", "graph", "chart", "line graph", "bar graph", "pie chart", "data interpretation", "caselet", "given below shows", "data given"]):
+            return "Data Interpretation"
+        elif any(k in combined for k in ["wrong number", "missing number", "series", "number series", "what will come in the place of question mark (?) in the following number series", "what will come in place of (?)"]):
+            return "Number Series"
+        elif any(k in combined for k in ["x2", "y2", "x^2", "y^2", "quadratic", "two equations (i) and (ii)", "solve both equations", "establish relation"]):
+            return "Quadratic Equation"
+        elif any(k in combined for k in ["approximate value", "approximation", "simplification", "find the approximate", "value of (?) in following"]):
+            return "Simplification & Approximation"
+        elif any(k in combined for k in ["speed", "distance", "train", "boat", "stream", "km/hr"]):
+            return "Time, Speed & Distance"
+        elif any(k in combined for k in ["efficiency", "work", "pipe", "cistern", "tank", "days to complete"]):
+            return "Time & Work"
+        elif any(k in combined for k in ["interest", "simple interest", "compound interest", "p.a.", "sum of money"]):
+            return "Simple & Compound Interest"
+        elif any(k in combined for k in ["cost price", "selling price", "profit", "loss", "discount", "marked price", "markup"]):
+            return "Profit & Loss"
+        elif any(k in combined for k in ["ratio", "proportion", "divided between"]):
+            return "Ratio & Proportion"
+        elif any(k in combined for k in ["mixture", "alligation", "milk and water", "solution"]):
+            return "Mixture & Alligation"
+        elif any(k in combined for k in ["probability", "dice", "cards", "balls", "permutation", "combination"]):
+            return "Probability & P&C"
+        elif any(k in combined for k in ["cylinder", "cone", "sphere", "radius", "perimeter", "area", "volume", "rectangle"]):
+            return "Mensuration"
+        elif any(k in combined for k in ["age of", "years ago", "years hence", "average age", "average of"]):
+            return "Ages & Averages"
+        elif any(k in combined for k in ["invested", "partnership", "shares"]):
+            return "Partnership"
+        return "Arithmetic Word Problems"
+        
+    elif section == "Reasoning Ability":
+        if any(k in combined for k in ["circle", "circular table", "facing centre", "facing center", "facing outside", "square table", "facing north and south"]):
+            return "Circular / Square Seating"
+        elif any(k in combined for k in ["row", "parallel rows", "linear", "sitting in a line", "facing north", "facing south", "certain number of persons"]):
+            return "Linear Seating Arrangement"
+        elif any(k in combined for k in ["floor", "flat", "storey building", "box", "boxes", "shelves", "days of the week", "months", "departments", "designation", "general manager", "senior manager"]):
+            return "Puzzles (Floor / Box / Day)"
+        elif any(k in combined for k in ["syllogism", "only a few", "all gate are", "some ", "no ", "conclusion", "is a possibility"]):
+            return "Syllogism"
+        elif any(k in combined for k in ["statements:", "conclusions:", ">", "<", "<=", ">="]) and ("<" in combined or ">" in combined):
+            return "Inequality"
+        elif any(k in combined for k in ["code", "coded as", "code language", "symbol"]):
+            return "Coding-Decoding"
+        elif any(k in combined for k in ["father", "mother", "sister", "brother", "daughter", "son", "wife", "husband", "family members"]):
+            return "Blood Relations"
+        elif any(k in combined for k in ["direction", "distance", "walks", "turns right", "turns left", "north", "south", "east", "west", "meter towards"]):
+            return "Direction Sense"
+        elif any(k in combined for k in ["order", "ranking", "tallest", "heaviest", "shortest", "ranked", "from top", "from bottom"]):
+            return "Order & Ranking"
+        elif any(k in combined for k in ["pairs of letters", "alphabetical order", "meaningful word", "vowels", "consonants", "digits are rearranged"]):
+            return "Alphanumeric & Word Series"
+        elif any(k in combined for k in ["input", "step i", "step ii", "machine"]):
+            return "Input-Output"
+        return "Logical Reasoning"
+        
+    return "General Section"
+
+
+# ──────────────────────────────────────────────────────────────────
+# Solution Extraction Functions
+# ──────────────────────────────────────────────────────────────────
+
+def parse_solutions_text(sol_text: str, q_offset: int = 0) -> dict[int, dict]:
+    """
+    Parse solution text into a dictionary: q_num -> {correct_option, solution_text}.
+    """
+    solutions: dict[int, dict] = {}
+    
+    # Format 1: S(\d+)\.\s*(?:Ans\.?)?\s*\(?([a-eA-E])\)?
+    s_pattern = re.compile(
+        r"(?:^|\n)\s*S(\d+)\s*[\.:\s]\s*(?:Ans\.?\s*)?\(?\s*([a-eA-E])\s*\)?[\.;]?",
+        re.MULTILINE | re.IGNORECASE,
+    )
+    
+    matches = list(s_pattern.finditer(sol_text))
+    if matches:
+        for i, m in enumerate(matches):
+            raw_q_num = int(m.group(1))
+            q_num = raw_q_num - q_offset
+            answer = f"({m.group(2).lower()})"
+            
+            start_pos = m.end()
+            end_pos = matches[i + 1].start() if i + 1 < len(matches) else len(sol_text)
+            
+            exp_text = sol_text[start_pos:end_pos].strip()
+            exp_text = re.sub(r"^\s*Sol\.?\s*", "", exp_text, flags=re.IGNORECASE)
+            exp_text = re.sub(r"\s+", " ", exp_text).strip()
+            
+            solutions[q_num] = {
+                "correct_option": answer,
+                "solution_text": exp_text,
+            }
+        return solutions
+    
+    # Format 2: Numbered solutions e.g. "1. (d);", "2. (a);" or "36. (a);"
+    num_pattern = re.compile(
+        r"(?:^|\n)\s*(\d+)[\.\)]\s*\(?\s*([a-eA-E])\s*\)?[\.;]?",
+        re.MULTILINE,
+    )
+    matches = list(num_pattern.finditer(sol_text))
+    if matches:
+        for i, m in enumerate(matches):
+            raw_q_num = int(m.group(1))
+            q_num = raw_q_num - q_offset
+            answer = f"({m.group(2).lower()})"
+            
+            start_pos = m.end()
+            end_pos = matches[i + 1].start() if i + 1 < len(matches) else len(sol_text)
+            
+            exp_text = sol_text[start_pos:end_pos].strip()
+            exp_text = re.sub(r"^\s*Sol\.?\s*", "", exp_text, flags=re.IGNORECASE)
+            exp_text = re.sub(r"\s+", " ", exp_text).strip()
+            
+            solutions[q_num] = {
+                "correct_option": answer,
+                "solution_text": exp_text,
+            }
+        return solutions
+
+    return solutions
+
+
+# ──────────────────────────────────────────────────────────────────
+# Question Extraction Functions
+# ──────────────────────────────────────────────────────────────────
+
+def parse_questions_text(text: str, spec: dict) -> list[RawQuestion]:
+    """
+    Parse questions from question text for a specific paper specification.
     """
     questions: list[RawQuestion] = []
     
-    # ── Step 1: Find direction/passage blocks ──
-    direction_map: dict[int, str] = {}  # q_num → direction text
+    # ── Step 1: Extract direction/passage blocks ──
+    dir_pattern = re.compile(
+        r"(?:^|\n)\s*(?:Directions?)\s*\(?\s*(?:Q\.?\s*)?(\d+)\s*[-–to]+\s*(?:Q\.?\s*)?(\d+)\s*\)?\s*[:\.]?\s*(.*?)(?=(?:\n\s*(?:Directions?\s*\(?\s*(?:Q\.?\s*)?\d+|Q\.?\s*\d+|\b\d+\.\s+[A-Za-z]))|$)",
+        re.DOTALL | re.IGNORECASE,
+    )
     
-    for m in DIRECTION_PATTERN.finditer(text):
-        start_q = int(m.group(1))
-        end_q = int(m.group(2))
-        direction_text = m.group(3).strip() if m.group(3) else ""
-        
-        # Also capture text between the direction header and first question
-        # This is the actual passage/puzzle content
-        dir_end = m.end()
-        
-        for q_num in range(start_q, end_q + 1):
-            direction_map[q_num] = direction_text
+    direction_map: dict[int, str] = {}
+    for dm in dir_pattern.finditer(text):
+        try:
+            start_q = int(dm.group(1))
+            end_q = int(dm.group(2))
+            dir_text = dm.group(3).strip()
+            
+            # Clean direction text (remove first question if accidentally matched)
+            first_q_sub = re.search(r"(?:^|\n)\s*(?:Q\.?\s*\d+|\b\d+\.\s+[A-Za-z])", dir_text)
+            if first_q_sub:
+                dir_text = dir_text[:first_q_sub.start()].strip()
+            
+            dir_text = re.sub(r"\s+", " ", dir_text).strip()
+            
+            if dir_text and len(dir_text) > 10:
+                for q_num in range(start_q, end_q + 1):
+                    direction_map[q_num] = dir_text
+        except Exception:
+            pass
     
-    # ── Step 2: Find all question positions ──
-    q_positions: list[tuple[int, int, int]] = []  # (q_num, start_pos, end_pos)
+    # ── Step 2: Find all question boundaries ──
+    q_pattern = re.compile(
+        r"(?:^|\n)\s*(?:Q\.?\s*(\d+)|(\d+)\s*[\.\)]\s(?=[A-Za-z\(\'\"]))",
+        re.MULTILINE,
+    )
     
-    for m in QUESTION_START.finditer(text):
+    q_matches = []
+    for m in q_pattern.finditer(text):
         q_num_str = m.group(1) or m.group(2)
         if q_num_str:
             q_num = int(q_num_str)
-            q_positions.append((q_num, m.start(), m.end()))
+            if 1 <= q_num <= 200:
+                q_matches.append((q_num, m.start(), m.end()))
     
-    if not q_positions:
+    if not q_matches:
         return questions
     
-    # ── Step 3: Extract each question's text block ──
-    for i, (q_num, start, header_end) in enumerate(q_positions):
-        # End of this question = start of next question (or end of text)
-        if i + 1 < len(q_positions):
-            end = q_positions[i + 1][1]
+    # Filter duplicate consecutive q_nums
+    filtered_q_matches = []
+    for item in q_matches:
+        if not filtered_q_matches or item[0] != filtered_q_matches[-1][0]:
+            filtered_q_matches.append(item)
         else:
-            end = len(text)
+            filtered_q_matches[-1] = item
+    
+    q_matches = filtered_q_matches
+    
+    # Section lookup helper
+    def get_section_for_q(q_n: int) -> Section:
+        for s_start, s_end, s_name in spec.get("sections", []):
+            if s_start <= q_n <= s_end:
+                return s_name
+        return Section.UNKNOWN
+    
+    # Option pattern: (a) Text (b) Text ...
+    option_regex = re.compile(
+        r"(?:^|\s)\(?([a-eA-E])\)?\s*[\.:\)]\s*(.+?)(?=(?:\s*\(?[a-eA-E]\)?\s*[\.:\)]|$))",
+        re.DOTALL,
+    )
+    
+    for i, (q_num, start_pos, header_end) in enumerate(q_matches):
+        end_pos = q_matches[i + 1][1] if i + 1 < len(q_matches) else len(text)
+        q_block = text[header_end:end_pos].strip()
         
-        q_block = text[header_end:end].strip()
-        
-        # ── Step 4: Extract options from the question block ──
+        # Split options vs question text
+        opt_matches = list(option_regex.finditer(q_block))
         options: list[str] = []
-        option_matches = list(OPTION_PATTERN.finditer(q_block))
         
-        if option_matches:
-            # Question text is everything before the first option
-            q_text = q_block[:option_matches[0].start()].strip()
+        if len(opt_matches) >= 3:
+            first_opt_start = opt_matches[0].start()
+            q_text = q_block[:first_opt_start].strip()
             
-            for j, om in enumerate(option_matches):
-                opt_label = om.group(1).lower()
-                opt_text = om.group(2).strip()
-                
-                # If option text continues to next line (before next option)
-                if j + 1 < len(option_matches):
-                    between = q_block[om.end():option_matches[j + 1].start()].strip()
-                    if between and not re.match(r"^\s*\(?[a-eA-E]\)", between):
-                        opt_text = f"{opt_text} {between}"
-                
-                options.append(f"({opt_label}) {opt_text}")
+            for om in opt_matches:
+                opt_letter = om.group(1).lower()
+                opt_val = om.group(2).strip()
+                opt_val = re.sub(r"\s+", " ", opt_val)
+                options.append(f"({opt_letter}) {opt_val}")
         else:
-            q_text = q_block
+            lines = q_block.split("\n")
+            q_lines = []
+            for line in lines:
+                line_str = line.strip()
+                m_opt = re.match(r"^\(?([a-eA-E])\)?[\.\:\)]\s*(.+)$", line_str)
+                if m_opt:
+                    options.append(f"({m_opt.group(1).lower()}) {m_opt.group(2).strip()}")
+                elif not options:
+                    q_lines.append(line_str)
+                else:
+                    options[-1] = f"{options[-1]} {line_str}"
+            q_text = " ".join(q_lines).strip()
         
-        # Clean up question text
-        q_text = clean_watermarks(re.sub(r"\s+", " ", q_text).strip())
+        # Clean leading punctuation from question text
+        q_text = re.sub(r"^[\.\:\)\-\s]+", "", q_text).strip()
+        q_text = re.sub(r"\s+", " ", q_text).strip()
         
-        # Skip obviously invalid entries (too short, or just noise)
-        if len(q_text) < 5 and not options:
+        if len(q_text) < 3 and not options:
             continue
         
-        # ── Step 5: Determine section ──
-        section = _classify_section(q_num, q_text, options, metadata)
+        sec = get_section_for_q(q_num)
+        dir_text = direction_map.get(q_num, "")
+        topic = classify_topic(sec.value, q_text, dir_text, options)
         
-        # ── Step 6: Build the question object ──
         raw_q = RawQuestion(
-            source_file=metadata.get("filename", ""),
-            year=metadata.get("year_desc", metadata.get("year", "")),
-            exam_type=metadata.get("exam_type", ""),
+            source_file=spec.get("q_file", ""),
+            year=spec.get("year", ""),
+            exam_type=spec.get("exam_type", "Prelims"),
             question_number=q_num,
-            section=section,
-            direction_text=clean_watermarks(direction_map.get(q_num, "")),
+            section=sec,
+            topic=topic,
+            direction_text=dir_text,
             question_text=q_text,
-            options=[clean_watermarks(opt) for opt in options],
+            options=options,
         )
         questions.append(raw_q)
     
     return questions
 
 
-def _classify_section(q_num: int, q_text: str, options: list[str], metadata: dict) -> Section:
-    """
-    Classify a question into a section based on content heuristics.
-    """
-    # If the file is section-specific, use that
-    sec_specific = metadata.get("section_specific", "")
-    if sec_specific:
-        try:
-            return Section(sec_specific)
-        except ValueError:
-            pass
-    
-    text_lower = q_text.lower()
-    opts_text = " ".join(options).lower()
-    combined = f"{text_lower} {opts_text}"
-    
-    # English indicators
-    english_keywords = [
-        "passage", "comprehension", "grammar", "sentence", "paragraph",
-        "synonym", "antonym", "vocabulary", "cloze", "fill in the blank",
-        "error", "idiomatic", "rearrange", "bold", "highlighted",
-        "interchange", "phrase", "no error", "no improvement",
-    ]
-    if any(kw in combined for kw in english_keywords):
-        return Section.ENGLISH_LANGUAGE
-    
-    # Reasoning indicators
-    reasoning_keywords = [
-        "seating", "arrangement", "puzzle", "syllogism", "blood relation",
-        "direction", "coding", "decoding", "inequality", "input-output",
-        "alphanumeric", "order", "ranking", "sit", "left of", "right of",
-        "faces", "north", "south", "east", "west", "floor",
-        "venn diagram", "conclusion", "statement",
-        "meaningful word", "row", "circle",
-    ]
-    if any(kw in combined for kw in reasoning_keywords):
-        return Section.REASONING_ABILITY
-    
-    # Quantitative indicators
-    quant_keywords = [
-        "calculate", "ratio", "percentage", "profit", "loss", "interest",
-        "speed", "time", "distance", "average", "probability", "equation",
-        "quadratic", "series", "simplif", "approximate", "data interpretation",
-        "table", "chart", "graph", "total", "quantity", "x^2", "x =",
-        "number series", "find the value", "what is the sum",
-        "mixture", "alligation", "mensuration", "area", "volume",
-    ]
-    if any(kw in combined for kw in quant_keywords):
-        return Section.QUANTITATIVE_APTITUDE
-    
-    # General awareness indicators
-    ga_keywords = [
-        "bank", "rbi", "reserve bank", "gdp", "fiscal", "monetary",
-        "capital", "currency", "headquarters", "minister", "scheme",
-        "economy", "insurance", "sebi", "nabard",
-    ]
-    if any(kw in combined for kw in ga_keywords):
-        return Section.GENERAL_AWARENESS
-    
-    # Fallback: use question number ranges (typical for combined papers)
-    # English: Q1-30, Reasoning: Q31-65, Quant: Q66-100
-    if q_num <= 30:
-        return Section.ENGLISH_LANGUAGE
-    elif q_num <= 65:
-        return Section.REASONING_ABILITY
-    elif q_num <= 100:
-        return Section.QUANTITATIVE_APTITUDE
-    
-    return Section.UNKNOWN
-
-
 # ──────────────────────────────────────────────────────────────────
-# Solution extraction from solution PDFs
+# Paper Processing Pipeline
 # ──────────────────────────────────────────────────────────────────
 
-def parse_solutions_from_text(text: str) -> dict[int, dict]:
-    """
-    Parse solution text and return a map of question_number → {answer, solution_text}.
+def process_paper_spec(spec: dict, base_dir: Path) -> list[RawQuestion]:
+    """Process a single paper spec and return enriched RawQuestions with matching solutions."""
+    q_file = base_dir / spec["q_file"]
+    if not q_file.exists():
+        console.print(f"[yellow]⚠ Question file missing: {spec['q_file']}[/yellow]")
+        return []
     
-    Handles formats like:
-    - S1. Ans.(d) Sol. <explanation>
-    - S14. Ans.(d) <explanation>
-    """
-    solutions: dict[int, dict] = {}
+    # 1. Extract Question Text
+    if spec.get("sol_page_start"):
+        q_text = extract_pages_text(q_file, start_page=1, end_page=spec["sol_page_start"] - 1)
+        sol_text = extract_pages_text(q_file, start_page=spec["sol_page_start"], end_page=None)
+    else:
+        q_text = extract_pages_text(q_file, start_page=1, end_page=None)
+        sol_text = ""
     
-    # Find all solution markers
-    sol_positions = []
-    for m in re.finditer(r"S(\d+)\.\s*Ans\.\s*\(?\s*([a-eA-E])\s*\)?", text, re.IGNORECASE):
-        q_num = int(m.group(1))
-        answer = m.group(2).lower()
-        sol_positions.append((q_num, answer, m.start(), m.end()))
+    # 2. If separate solution file exists
+    if spec.get("sol_file"):
+        sol_file = base_dir / spec["sol_file"]
+        if sol_file.exists():
+            sol_text = extract_pages_text(sol_file, start_page=1, end_page=None)
     
-    # Extract solution text between markers
-    for i, (q_num, answer, start, header_end) in enumerate(sol_positions):
-        if i + 1 < len(sol_positions):
-            end = sol_positions[i + 1][2]
-        else:
-            end = len(text)
-        
-        sol_text = text[header_end:end].strip()
-        
-        # Clean up: remove "Sol." prefix if present
-        sol_text = re.sub(r"^\s*Sol\.\s*", "", sol_text)
-        sol_text = re.sub(r"\s+", " ", sol_text).strip()
-        
-        solutions[q_num] = {
-            "correct_option": f"({answer})",
-            "solution_text": sol_text,
-        }
+    # 3. Parse Questions
+    questions = parse_questions_text(q_text, spec)
     
-    return solutions
-
-
-# ──────────────────────────────────────────────────────────────────
-# Direction/passage extraction (enhanced)
-# ──────────────────────────────────────────────────────────────────
-
-def extract_direction_blocks(text: str) -> dict[tuple[int, int], str]:
-    """
-    Extract passage/direction blocks and map them to question number ranges.
+    # 4. Parse Solutions
+    q_offset = spec.get("sol_q_offset", 0)
+    solutions = parse_solutions_text(sol_text, q_offset=q_offset) if sol_text else {}
     
-    Returns: {(start_q, end_q): direction_text}
-    """
-    blocks: dict[tuple[int, int], str] = {}
+    # 5. Match Solutions to Questions for this paper
+    matched_count = 0
+    for q in questions:
+        if q.question_number in solutions:
+            sol = solutions[q.question_number]
+            q.correct_option = sol.get("correct_option", "")
+            q.solution_text = sol.get("solution_text", "")
+            matched_count += 1
     
-    # Pattern: "Directions (X-Y):" or "Directions (Q.X - Q.Y):"
-    dir_pattern = re.compile(
-        r"Directions?\s*\(?\s*(?:Q\.?\s*)?(\d+)\s*[-–to]+\s*(?:Q\.?\s*)?(\d+)\s*\)?\s*[:\.]?\s*",
-        re.IGNORECASE,
+    console.print(
+        f"  [green]✓ {spec['year']:<30}[/green] "
+        f"Qs: {len(questions):3d} | Sols matched: {matched_count:3d}/{len(questions):3d}"
     )
-    
-    matches = list(dir_pattern.finditer(text))
-    
-    for i, m in enumerate(matches):
-        start_q = int(m.group(1))
-        end_q = int(m.group(2))
-        
-        # Direction text goes from end of this match to either:
-        # - the next direction block, or
-        # - the first question in this range
-        dir_end = m.end()
-        
-        # Find where the first question in this range starts
-        first_q_pattern = re.compile(
-            rf"(?:^|\n)\s*Q\.?\s*{start_q}\b",
-            re.MULTILINE,
-        )
-        first_q_match = first_q_pattern.search(text, dir_end)
-        
-        if first_q_match:
-            direction_text = text[dir_end:first_q_match.start()].strip()
-        elif i + 1 < len(matches):
-            direction_text = text[dir_end:matches[i + 1].start()].strip()
-        else:
-            # Take up to 2000 chars or end of text
-            direction_text = text[dir_end:dir_end + 2000].strip()
-        
-        # Clean up
-        direction_text = re.sub(r"\s+", " ", direction_text).strip()
-        
-        if direction_text:
-            blocks[(start_q, end_q)] = direction_text
-    
-    return blocks
-
-
-# ──────────────────────────────────────────────────────────────────
-# Main extraction pipeline
-# ──────────────────────────────────────────────────────────────────
-
-def process_pdf(filepath: Path) -> tuple[list[RawQuestion], dict[int, dict]]:
-    """
-    Process a single PDF file and return (questions, solutions).
-    
-    Solution PDFs return empty questions but populated solutions.
-    Question PDFs return populated questions but may have empty solutions.
-    """
-    metadata = extract_file_metadata(filepath)
-    raw_text = extract_text_from_pdf(filepath)
-    
-    if not raw_text:
-        console.print(f"[yellow]  ⚠ No text extracted from {filepath.name}[/yellow]")
-        return [], {}
-    
-    text = normalize_text(raw_text)
-    
-    # Parse solutions if this is a solution file
-    solutions = {}
-    if metadata["is_solution"]:
-        solutions = parse_solutions_from_text(text)
-        console.print(f"  [cyan]📋 Extracted {len(solutions)} solutions[/cyan]")
-        return [], solutions
-    
-    # Parse questions
-    questions = parse_questions_from_text(text, metadata)
-    
-    # Also extract any inline solutions (some papers have Q+A together)
-    inline_solutions = parse_solutions_from_text(text)
-    if inline_solutions:
-        solutions.update(inline_solutions)
-    
-    # Try to extract enhanced direction blocks
-    direction_blocks = extract_direction_blocks(text)
-    for (start_q, end_q), dir_text in direction_blocks.items():
-        for q in questions:
-            if start_q <= q.question_number <= end_q and not q.direction_text:
-                q.direction_text = dir_text
-    
-    console.print(f"  [green]✓ Extracted {len(questions)} questions[/green]")
-    if inline_solutions:
-        console.print(f"  [cyan]📋 Found {len(inline_solutions)} inline solutions[/cyan]")
-    
-    return questions, solutions
+    return questions
 
 
 def run_extraction(
     input_dir: Path,
     output_path: Path,
     limit: int = 0,
-) -> tuple[list[RawQuestion], dict[str, dict[int, dict]]]:
+) -> tuple[list[RawQuestion], dict]:
     """
-    Run extraction across all PDFs in the input directory.
-    
-    Returns:
-        (all_questions, solutions_by_file)
+    Run extraction across all configured papers in PAPER_REGISTRY.
     """
-    pdf_files = sorted(input_dir.glob("*.pdf"))
-    
-    if not pdf_files:
-        console.print(f"[red]No PDF files found in {input_dir}[/red]")
-        return [], {}
-    
+    specs = PAPER_REGISTRY
     if limit > 0:
-        pdf_files = pdf_files[:limit]
+        specs = specs[:limit]
     
-    console.print(f"\n[bold]📂 Found {len(pdf_files)} PDF files to process[/bold]\n")
+    console.print(f"\n[bold]Processing {len(specs)} Exam Papers...[/bold]\n")
     
     all_questions: list[RawQuestion] = []
-    all_solutions: dict[str, dict[int, dict]] = {}  # filename → {q_num: solution}
     
-    with Progress(
-        SpinnerColumn(),
-        TextColumn("[progress.description]{task.description}"),
-        BarColumn(),
-        TaskProgressColumn(),
-        console=console,
-    ) as progress:
-        task = progress.add_task("Extracting...", total=len(pdf_files))
-        
-        for pdf_file in pdf_files:
-            progress.update(task, description=f"[cyan]{pdf_file.name}[/cyan]")
-            
-            questions, solutions = process_pdf(pdf_file)
-            
-            all_questions.extend(questions)
-            if solutions:
-                all_solutions[pdf_file.name] = solutions
-            
-            progress.advance(task)
+    for spec in specs:
+        qs = process_paper_spec(spec, input_dir)
+        all_questions.extend(qs)
     
-    # ── Match solutions to questions ──
-    matched_count = 0
-    for q in all_questions:
-        # Look for solutions in matching solution files
-        for sol_file, sol_map in all_solutions.items():
-            # Try to match by question number
-            if q.question_number in sol_map:
-                sol = sol_map[q.question_number]
-                if not q.correct_option:
-                    q.correct_option = sol.get("correct_option", "")
-                if not q.solution_text:
-                    q.solution_text = sol.get("solution_text", "")
-                matched_count += 1
-                break
+    console.print(f"\n[bold green]Extraction complete![/bold green]")
+    console.print(f"  Total questions extracted: {len(all_questions)}")
     
-    console.print(f"\n[bold green]✅ Extraction complete![/bold green]")
-    console.print(f"  Total questions: {len(all_questions)}")
-    console.print(f"  Solutions matched: {matched_count}")
-    
-    # ── Deduplicate ──
-    seen_hashes: set[str] = set()
-    unique_questions: list[RawQuestion] = []
-    dupes = 0
-    
-    for q in all_questions:
-        h = q.content_hash()
-        if h not in seen_hashes:
-            seen_hashes.add(h)
-            unique_questions.append(q)
-        else:
-            dupes += 1
-    
-    if dupes:
-        console.print(f"  [yellow]Removed {dupes} duplicate questions[/yellow]")
-    
-    # ── Save to intermediate JSON ──
+    # Save to intermediate JSON
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    data = [q.model_dump() for q in unique_questions]
-    
+    data = [q.model_dump() for q in all_questions]
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     
-    console.print(f"  [dim]Saved to {output_path}[/dim]")
-    
-    return unique_questions, all_solutions
+    console.print(f"  Saved raw questions to: {output_path}")
+    return all_questions, {}
 
 
 if __name__ == "__main__":
-    # Quick test
-    input_dir = Path("raw_inputs")
+    input_dir = Path(".")
     output_path = Path("intermediate/parsed_raw.json")
-    
-    if not input_dir.exists():
-        console.print("[red]raw_inputs/ directory not found. Place PDFs there first.[/red]")
-    else:
-        run_extraction(input_dir, output_path)
+    run_extraction(input_dir, output_path)

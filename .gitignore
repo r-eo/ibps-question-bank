@@ -10,6 +10,7 @@ __pycache__/
 # Raw heavy PDF inputs (kept local)
 raw_inputs/
 *.pdf
+!output/*.pdf
 
 # Environments
 .env

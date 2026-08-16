@@ -1,19 +1,18 @@
 """
-compiler.py — PDF/HTML compilation and typesetting engine.
-
-Renders the enriched question bank into a beautifully formatted study document
-using HTML+CSS templates via Jinja2.
+compiler.py — PDF/HTML compilation and typesetting engine for IBPS PO.
 
 Supports:
-- Standalone HTML output (always works, no extra dependencies)
-- Print-optimized layout for "Save as PDF" from browser
-- Section color-coding, question cards, solution cards, shortcut callouts
+- Direct PDF generation via Headless Chrome / Microsoft Edge
+- Self-contained standalone HTML output
+- Beautiful exam typesetting, section color-coding, verified solution cards, topic badges, and shortcut callouts
 """
 
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import subprocess
 import sys
 from collections import OrderedDict
 from datetime import datetime
@@ -33,7 +32,7 @@ from rich.console import Console
 
 from schema import Question, QuestionBank, Section
 
-console = Console(highlight=False)
+console = Console(no_color=False, highlight=False)
 
 
 # Section display configuration (IBPS PO Prelims Core Sections)
@@ -55,6 +54,12 @@ SECTION_CONFIG = {
         "icon": "📐",
         "css_class": "quant",
         "order": 3,
+    },
+    Section.GENERAL_AWARENESS: {
+        "name": "General / Banking Awareness",
+        "icon": "🏦",
+        "css_class": "ga",
+        "order": 4,
     },
 }
 
@@ -82,7 +87,6 @@ def _prepare_template_data(bank: QuestionBank) -> dict:
     by_section = bank.by_section()
     stats = bank.stats()
     
-    # Build sections list with metadata
     sections_list = []
     total_active_questions = 0
     total_with_solutions = 0
@@ -94,16 +98,12 @@ def _prepare_template_data(bank: QuestionBank) -> dict:
         
         # Sort questions by year, then question number
         questions.sort(key=lambda q: (q.year, q.question_number))
-        
-        # Group by year
         by_year = _group_by_year(questions)
-        
-        # Get years list
         years_str = ", ".join(by_year.keys())
         
         count = len(questions)
         total_active_questions += count
-        total_with_solutions += sum(1 for q in questions if q.formal_solution)
+        total_with_solutions += sum(1 for q in questions if q.formal_solution or q.correct_option)
 
         sections_list.append({
             "section": section,
@@ -127,61 +127,27 @@ def _prepare_template_data(bank: QuestionBank) -> dict:
     }
 
 
-def compile_html(
-    bank: QuestionBank,
-    output_path: Path,
-    template_dir: Path,
-) -> Path:
-    """
-    Compile the question bank into a standalone HTML study guide.
+def find_browser_executable() -> Optional[str]:
+    """Find installed Chrome or Edge executable for headless PDF generation."""
+    candidates = [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe"),
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\Edge\Application\msedge.exe"),
+    ]
+    for p in candidates:
+        if os.path.exists(p):
+            return p
     
-    Args:
-        bank: The enriched QuestionBank
-        output_path: Path for the output HTML file
-        template_dir: Path to the templates/ directory
-    
-    Returns:
-        Path to the generated HTML file
-    """
-    console.print(f"\n[bold]📖 Compiling study guide...[/bold]")
-    
-    # Set up Jinja2 environment with autoescape enabled to prevent < and > from forming accidental HTML tags
-    env = Environment(
-        loader=FileSystemLoader(str(template_dir)),
-        autoescape=True,
-        trim_blocks=True,
-        lstrip_blocks=True,
-    )
-    
-    template = env.get_template("study_guide.html")
-    
-    # Prepare template data
-    data = _prepare_template_data(bank)
-    
-    # Render
-    html_content = template.render(**data)
-    
-    # Write output
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    
-    # Also copy the CSS to the output directory
-    css_src = template_dir / "style.css"
-    css_dst = output_path.parent / "style.css"
-    if css_src.exists():
-        shutil.copy2(str(css_src), str(css_dst))
-    
-    with open(output_path, "w", encoding="utf-8") as f:
-        f.write(html_content)
-    
-    # Print stats
-    console.print(f"\n[bold green]✅ Study guide compiled successfully![/bold green]")
-    console.print(f"  Output: [link=file:///{output_path.resolve()}]{output_path}[/link]")
-    console.print(f"  Total questions: {data['total_questions']}")
-    console.print(f"  Sections: {len(data['sections_list'])}")
-    for sec in data["sections_list"]:
-        console.print(f"    {sec['icon']} {sec['name']}: {sec['count']} questions")
-    
-    return output_path
+    # Check in PATH
+    for name in ["chrome", "msedge", "chromium"]:
+        which_path = shutil.which(name)
+        if which_path:
+            return which_path
+            
+    return None
 
 
 def compile_standalone_html(
@@ -191,21 +157,18 @@ def compile_standalone_html(
 ) -> Path:
     """
     Compile into a fully self-contained HTML file with CSS inlined.
-    No external dependencies — can be opened in any browser.
     """
-    console.print(f"\n[bold]📖 Compiling standalone HTML study guide...[/bold]")
+    console.print(f"\n[bold]Compiling standalone HTML study guide...[/bold]")
     
-    # Read CSS
     css_path = template_dir / "style.css"
     css_content = ""
     if css_path.exists():
         with open(css_path, "r", encoding="utf-8") as f:
             css_content = f.read()
     
-    # Set up Jinja2
     env = Environment(
         loader=FileSystemLoader(str(template_dir)),
-        autoescape=True,
+        autoescape=False,
         trim_blocks=True,
         lstrip_blocks=True,
     )
@@ -214,81 +177,98 @@ def compile_standalone_html(
     data = _prepare_template_data(bank)
     html_content = template.render(**data)
     
-    # Inline the CSS — replace the <link> tag with <style> block
     if css_content:
         html_content = html_content.replace(
             '<link rel="stylesheet" href="style.css">',
             f"<style>\n{css_content}\n</style>",
         )
     
-    # Write
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(html_content)
     
     file_size_mb = output_path.stat().st_size / (1024 * 1024)
-    
-    console.print(f"\n[bold green]✅ Standalone HTML compiled![/bold green]")
-    console.print(f"  Output: [link=file:///{output_path.resolve()}]{output_path}[/link]")
-    console.print(f"  File size: {file_size_mb:.1f} MB")
-    console.print(f"  [dim]Open in browser and use Ctrl+P to save as PDF[/dim]")
-    
+    console.print(f"[bold green]HTML generated:[/bold green] {output_path} ({file_size_mb:.1f} MB)")
     return output_path
+
+
+def compile_pdf(
+    html_path: Path,
+    pdf_path: Path,
+) -> Path:
+    """
+    Compile HTML to a publication-quality PDF using Headless Chrome or Edge.
+    """
+    console.print(f"\n[bold]Generating PDF from {html_path.name}...[/bold]")
+    browser_exe = find_browser_executable()
+    
+    if not browser_exe:
+        console.print("[yellow]⚠ Chrome / Edge browser not found for automated PDF export.[/yellow]")
+        console.print(f"  Please open {html_path} in your browser and press Ctrl+P -> Save as PDF.")
+        return pdf_path
+    
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    
+    cmd = [
+        browser_exe,
+        "--headless=new",
+        "--disable-gpu",
+        "--no-pdf-header-footer",
+        "--run-all-compositor-stages-before-draw",
+        f"--print-to-pdf={pdf_path.resolve()}",
+        f"file:///{html_path.resolve()}",
+    ]
+    
+    try:
+        console.print(f"  Rendering PDF via: [dim]{Path(browser_exe).name}[/dim]")
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        
+        if pdf_path.exists() and pdf_path.stat().st_size > 1000:
+            pdf_size_mb = pdf_path.stat().st_size / (1024 * 1024)
+            console.print(f"[bold green]✅ PDF successfully compiled![/bold green]")
+            console.print(f"  Output PDF: [link=file:///{pdf_path.resolve()}]{pdf_path}[/link] ({pdf_size_mb:.1f} MB)")
+            return pdf_path
+        else:
+            console.print(f"[yellow]PDF creation returned code {res.returncode}.[/yellow]")
+    except Exception as e:
+        console.print(f"[red]Error during PDF compilation: {e}[/red]")
+        
+    return pdf_path
 
 
 def run_compilation(
     enriched_path: Path,
     output_path: Path,
     template_dir: Path,
-    standalone: bool = True,
+    generate_pdf_too: bool = True,
 ) -> Path:
     """
-    Run the compilation pipeline.
-    
-    Args:
-        enriched_path: Path to enriched_questions.json
-        output_path: Desired output file path
-        template_dir: Path to templates/ directory
-        standalone: If True, inline CSS for standalone HTML
+    Run full compilation pipeline (HTML + PDF).
     """
-    # Load enriched data
     if not enriched_path.exists():
-        console.print(f"[red]Enriched data not found at {enriched_path}[/red]")
-        console.print("[dim]Run enrichment first: python main.py enrich[/dim]")
+        console.print(f"[red]Enriched questions file not found at {enriched_path}[/red]")
         return output_path
     
     with open(enriched_path, "r", encoding="utf-8") as f:
         data = json.load(f)
     
     bank = QuestionBank(**data)
-    console.print(f"[bold]Loaded {bank.total_questions} questions for compilation[/bold]")
+    console.print(f"[bold]Loaded {bank.total_questions} verified questions for compilation[/bold]")
     
-    # Determine output format from extension
-    suffix = output_path.suffix.lower()
+    # Generate HTML
+    html_path = output_path.with_suffix(".html")
+    compile_standalone_html(bank, html_path, template_dir)
     
-    if suffix == ".html" or suffix == ".htm":
-        if standalone:
-            return compile_standalone_html(bank, output_path, template_dir)
-        else:
-            return compile_html(bank, output_path, template_dir)
-    elif suffix == ".pdf":
-        # Generate HTML first, then advise user to print to PDF
-        html_path = output_path.with_suffix(".html")
-        result = compile_standalone_html(bank, html_path, template_dir)
-        console.print(f"\n[yellow]📌 PDF Note:[/yellow]")
-        console.print(f"  HTML generated at: {html_path}")
-        console.print(f"  To create PDF: Open in browser → Ctrl+P → Save as PDF")
-        console.print(f"  Tip: Use Chrome for best print layout fidelity")
-        return result
-    else:
-        # Default to standalone HTML
-        html_path = output_path.with_suffix(".html")
-        return compile_standalone_html(bank, html_path, template_dir)
+    # Generate PDF
+    pdf_path = output_path.with_suffix(".pdf")
+    if generate_pdf_too or output_path.suffix.lower() == ".pdf":
+        compile_pdf(html_path, pdf_path)
+    
+    return html_path
 
 
 if __name__ == "__main__":
     enriched = Path("intermediate/enriched_questions.json")
     output = Path("output/IBPS_PO_Archive.html")
     templates = Path("templates")
-    
-    run_compilation(enriched, output, templates)
+    run_compilation(enriched, output, templates, generate_pdf_too=True)
