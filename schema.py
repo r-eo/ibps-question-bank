@@ -106,6 +106,9 @@ class Question(BaseModel):
     formal_solution: str = ""
     layman_explanation: str = ""
     exam_shortcut: str = ""
+    chart_image_path: str = ""
+    chart_image_b64: str = ""
+
 
     @model_validator(mode="after")
     def generate_id_if_needed(self) -> "Question":

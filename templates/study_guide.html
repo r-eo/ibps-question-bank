@@ -214,6 +214,15 @@
     
     <div class="caselet-passage">
         {{ item.direction_text }}
+        {% if item.chart_image_b64 %}
+        <div class="di-chart-container">
+            <img src="{{ item.chart_image_b64 }}" class="di-chart-img" alt="Data Interpretation Chart">
+        </div>
+        {% elif item.questions and item.questions[0].chart_image_b64 %}
+        <div class="di-chart-container">
+            <img src="{{ item.questions[0].chart_image_b64 }}" class="di-chart-img" alt="Data Interpretation Chart">
+        </div>
+        {% endif %}
     </div>
     
     <div class="caselet-questions">
@@ -304,8 +313,14 @@
         <div class="direction-context">
             <span class="direction-label">📖 Directions / Context</span>
             {{ q.direction_text }}
+            {% if q.chart_image_b64 %}
+            <div class="di-chart-container">
+                <img src="{{ q.chart_image_b64 }}" class="di-chart-img" alt="Data Interpretation Chart">
+            </div>
+            {% endif %}
         </div>
         {% endif %}
+
         
         <div class="question-text">{{ q.question_text | clean_prompt }}</div>
         

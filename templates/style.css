@@ -1196,4 +1196,30 @@ h1, h2, h3, h4, h5, h6 {
     color: #0f172a;
 }
 
+/* ══════════════════════════════════════════════
+   DATA INTERPRETATION CHARTS & GRAPH IMAGES
+   ══════════════════════════════════════════════ */
+
+.di-chart-container {
+    margin: 1.5rem 0;
+    text-align: center;
+    background: #ffffff;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow-sm);
+}
+
+.di-chart-img {
+    max-width: 100%;
+    max-height: 520px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+
 

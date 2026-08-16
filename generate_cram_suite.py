@@ -873,14 +873,21 @@ def render_question_card_html(q: dict, sec_class: str, idx: int = None) -> str:
     formal = clean_html_solution(q.get("formal_solution", ""))
     layman = clean_html_text(q.get("layman_explanation", ""))
     shortcut = clean_html_text(q.get("exam_shortcut", ""))
+    chart_img = q.get("chart_image_b64", "")
+
+    chart_html = f'<div class="di-chart-container"><img src="{chart_img}" class="di-chart-img" alt="Data Interpretation Chart"></div>' if chart_img else ''
     
     dir_block = ""
     if direction and len(direction) > 15:
         dir_block = f"""
         <div class="caselet-passage" style="margin-bottom: 1.25rem;">
             {direction}
+            {chart_html}
         </div>
         """
+    elif chart_html:
+        dir_block = chart_html
+
         
     opts_block = ""
     if options:
