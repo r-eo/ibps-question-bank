@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/output/index.html" },
+    { "source": "/archive", "destination": "/output/IBPS_PO_Archive.html" }
+  ]
+}

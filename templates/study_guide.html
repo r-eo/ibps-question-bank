@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} — IBPS PO Complete Study Archive</title>
+    <meta name="description" content="Comprehensive IBPS PO exam archive with {{ total_questions }} questions, solutions, and exam shortcuts.">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Inline overrides for standalone HTML rendering */
+        body { max-width: 900px; margin: 0 auto; }
+        .content-wrapper { padding: 0 1rem; }
+        
+        @media print {
+            body { max-width: none; margin: 0; }
+            .content-wrapper { padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     COVER PAGE
+     ═══════════════════════════════════════ -->
+
+<div class="cover-page">
+    <div class="cover-logo">📘</div>
+    <h1 class="cover-title">{{ title }}</h1>
+    <p class="cover-subtitle">Previous Year Papers — Complete Study Archive</p>
+    
+    <div class="cover-stats">
+        <div class="cover-stat">
+            <span class="cover-stat-number">{{ total_questions }}</span>
+            <span class="cover-stat-label">Questions</span>
+        </div>
+        <div class="cover-stat">
+            <span class="cover-stat-number">{{ years | length }}</span>
+            <span class="cover-stat-label">Exam Years</span>
+        </div>
+        <div class="cover-stat">
+            <span class="cover-stat-number">{{ with_solutions }}</span>
+            <span class="cover-stat-label">With Solutions</span>
+        </div>
+        <div class="cover-stat">
+            <span class="cover-stat-number">{{ sections | length }}</span>
+            <span class="cover-stat-label">Sections</span>
+        </div>
+    </div>
+    
+    <p class="cover-meta">Generated on {{ generated_at }}</p>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     TABLE OF CONTENTS
+     ═══════════════════════════════════════ -->
+
+<div class="toc-page">
+    <h2>📋 Table of Contents</h2>
+    
+    {% for section_info in sections_list %}
+    <div class="toc-section {{ section_info.css_class }}">
+        <div class="toc-section-title">{{ section_info.icon }} {{ section_info.name }}</div>
+        <div class="toc-section-count">{{ section_info.count }} questions{% if section_info.years %} · Years: {{ section_info.years }}{% endif %}</div>
+    </div>
+    {% endfor %}
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     QUESTION SECTIONS
+     ═══════════════════════════════════════ -->
+
+<div class="content-wrapper">
+
+{% for section_info in sections_list %}
+{% if section_info.questions %}
+
+<!-- Section Divider -->
+<div class="section-divider {{ section_info.css_class }}">
+    <div class="section-divider-icon">{{ section_info.icon }}</div>
+    <h2 class="section-divider-title">{{ section_info.name }}</h2>
+    <p class="section-divider-subtitle">IBPS PO Previous Year Questions</p>
+    <div class="section-divider-count">{{ section_info.count }} Questions</div>
+</div>
+
+<!-- Questions grouped by year -->
+{% for year, year_questions in section_info.by_year.items() %}
+
+<div class="year-header">
+    <h3>📅 {{ year }}</h3>
+</div>
+
+{% set ns = namespace(last_direction='') %}
+{% for q in year_questions %}
+
+<div class="question-card {{ section_info.css_class }}">
+    
+    <!-- Question Header -->
+    <div class="question-header">
+        <span class="question-number {{ section_info.css_class }}">Q{{ q.question_number }}</span>
+        <span class="question-year-badge">{{ q.year }}</span>
+        {% if q.topic %}
+        <span class="question-topic-badge">{{ q.topic }}</span>
+        {% endif %}
+    </div>
+    
+    <!-- Question Body -->
+    <div class="question-body">
+        
+        {% if q.direction_text and q.direction_text != ns.last_direction %}
+        <div class="direction-context">
+            <span class="direction-label">📖 Passage / Directions</span>
+            {{ q.direction_text }}
+        </div>
+        {% set ns.last_direction = q.direction_text %}
+        {% endif %}
+        
+        <div class="question-text">{{ q.question_text }}</div>
+        
+        {% if q.options %}
+        <ul class="options-list">
+            {% for opt in q.options %}
+            <li class="option-item{% if q.correct_option and (opt.lower().startswith(q.correct_option.lower()) or opt.lower().startswith('(' + q.correct_option.lower().strip('()') + ')')) %} correct{% endif %}">
+                {{ opt }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    
+    <!-- Solution Card -->
+    {% if q.formal_solution or q.correct_option %}
+    <div class="solution-card">
+        <div class="solution-header">
+            <span class="solution-icon">✅</span>
+            <span class="solution-label">Solution</span>
+            {% if q.correct_option %}
+            <span class="correct-answer">Answer: {{ q.correct_option }}</span>
+            {% endif %}
+        </div>
+        
+        {% if q.formal_solution %}
+        <div class="solution-text">{{ q.formal_solution }}</div>
+        {% endif %}
+    </div>
+    {% endif %}
+    
+    <!-- Layman Explanation -->
+    {% if q.layman_explanation %}
+    <div class="layman-callout">
+        <div class="layman-header">
+            <span class="shortcut-icon">🧠</span>
+            <span class="layman-label">Simple Explanation</span>
+        </div>
+        <div class="layman-text">{{ q.layman_explanation }}</div>
+    </div>
+    {% endif %}
+    
+    <!-- Shortcut Callout -->
+    {% if q.exam_shortcut %}
+    <div class="shortcut-callout">
+        <div class="shortcut-header">
+            <span class="shortcut-icon">💡</span>
+            <span class="shortcut-label">30-Second Exam Shortcut</span>
+        </div>
+        <div class="shortcut-text">{{ q.exam_shortcut }}</div>
+    </div>
+    {% endif %}
+    
+</div>
+
+{% endfor %}
+{% endfor %}
+
+{% endif %}
+{% endfor %}
+
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════ -->
+
+<div class="page-footer" style="position: relative; margin-top: 3rem; padding: 1rem 2rem;">
+    <span>IBPS PO Complete Archive</span>
+    <span>Generated by IBPS Pipeline</span>
+</div>
+
+</body>
+</html>
