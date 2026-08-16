@@ -7,15 +7,89 @@
     <meta name="description" content="Comprehensive IBPS PO exam archive with {{ total_questions }} verified questions, detailed step-by-step solutions, and exam shortcuts.">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Inline overrides for standalone HTML rendering */
-        body { max-width: 960px; margin: 0 auto; }
-        .content-wrapper { padding: 0 1.25rem; }
+        /* ── Fullscreen Expansive Responsive Layout ── */
+        html, body {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+        
+        .content-wrapper {
+            width: 100%;
+            max-width: 1540px;
+            margin: 0 auto;
+            padding: 2rem 3vw;
+        }
+        
+        .cover-page {
+            max-width: 1540px;
+            margin: 2rem auto;
+            border-radius: 16px;
+        }
+        
+        .toc-page {
+            max-width: 1540px;
+            margin: 2rem auto;
+            padding: 2.5rem 3vw;
+            border-radius: 16px;
+        }
+        
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .caselet-container {
+            width: 100%;
+            padding: 2rem 2.5rem;
+            margin-bottom: 2.5rem;
+            border-radius: 16px;
+        }
+        
+        .question-card {
+            width: 100%;
+            padding: 1.75rem 2rem;
+            border-radius: 14px;
+            margin-bottom: 2rem;
+        }
+        
+        .caselet-passage {
+            padding: 1.5rem 2rem;
+            font-size: 0.98rem;
+            line-height: 1.8;
+            border-radius: 12px;
+        }
+        
+        .question-text {
+            font-size: 1.05rem;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+        }
+        
+        .options-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .solution-card, .layman-callout, .shortcut-callout {
+            padding: 1.25rem 1.75rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
         
         @media print {
-            body { max-width: none; margin: 0; }
-            .content-wrapper { padding: 0; }
+            body { max-width: none; margin: 0; background: #ffffff; }
+            .content-wrapper { max-width: none; padding: 0; }
+            .cover-page, .toc-page { max-width: none; margin: 0; border-radius: 0; }
         }
     </style>
+
 </head>
 <body>
 
