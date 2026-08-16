@@ -807,8 +807,96 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ══════════════════════════════════════════════
+   GROUPED CASELET & PASSAGE CONTAINERS
+   ══════════════════════════════════════════════ */
+
+.caselet-container {
+    background: #ffffff;
+    border: 2px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-2xl);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    page-break-inside: auto;
+}
+
+.caselet-container.english { border-color: var(--color-english-border); }
+.caselet-container.quant { border-color: var(--color-quant-border); }
+.caselet-container.reasoning { border-color: var(--color-reasoning-border); }
+
+.caselet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-border);
+}
+
+.caselet-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-primary);
+}
+
+.caselet-icon {
+    font-size: 1.2rem;
+}
+
+.caselet-topic-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--color-bg-muted);
+    color: var(--color-text-secondary);
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+}
+
+.caselet-passage {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+    margin-bottom: var(--space-lg);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: #1e293b;
+    white-space: pre-wrap;
+    font-family: inherit;
+}
+
+.caselet-container.english .caselet-passage { border-left-color: var(--color-english); background: #fffdfa; }
+.caselet-container.quant .caselet-passage { border-left-color: var(--color-quant); background: #f8fbff; }
+.caselet-container.reasoning .caselet-passage { border-left-color: var(--color-reasoning); background: #faf8ff; }
+
+.caselet-questions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.question-card.nested {
+    margin-bottom: 0;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    background: #ffffff;
+}
+
+/* ══════════════════════════════════════════════
    FOOTER & PAGE NUMBERS
    ══════════════════════════════════════════════ */
+
 
 .page-footer {
     position: fixed;

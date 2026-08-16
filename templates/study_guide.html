@@ -4,70 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }} — IBPS PO Complete Study Archive</title>
-    <meta name="description" content="Comprehensive IBPS PO exam archive with {{ total_questions }} questions, solutions, and exam shortcuts.">
+    <meta name="description" content="Comprehensive IBPS PO exam archive with {{ total_questions }} verified questions, detailed step-by-step solutions, and exam shortcuts.">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Full-screen fluid layout overrides */
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            width: 100%;
-            max-width: 100%;
-            margin: 0;
-            padding: 0;
-        }
-        .content-wrapper {
-            width: 100%;
-            max-width: 100%;
-            padding: 0 2rem;
-            box-sizing: border-box;
-        }
-        @media (max-width: 768px) {
-            .content-wrapper {
-                padding: 0 1rem;
-            }
-        }
+        /* Inline overrides for standalone HTML rendering */
+        body { max-width: 960px; margin: 0 auto; }
+        .content-wrapper { padding: 0 1.25rem; }
+        
         @media print {
             body { max-width: none; margin: 0; }
             .content-wrapper { padding: 0; }
-            .sticky-nav, .floating-controls { display: none !important; }
         }
     </style>
 </head>
-<body id="top">
-
-<!-- ═══════════════════════════════════════
-     STICKY NAVIGATION BAR (Quick Scroll)
-     ═══════════════════════════════════════ -->
-<nav class="sticky-nav">
-    <div class="nav-brand">
-        <a href="#top" class="nav-brand-link">
-            <span class="nav-logo">📘</span>
-            <span class="nav-brand-text">IBPS PO Archive</span>
-        </a>
-    </div>
-    
-    <div class="nav-sections">
-        <a href="#toc" class="nav-pill toc-pill">
-            <span>📋</span>
-            <span>Table of Contents</span>
-        </a>
-        {% for section_info in sections_list %}
-        <a href="#section-{{ section_info.css_class }}" class="nav-pill {{ section_info.css_class }}">
-            <span>{{ section_info.icon }}</span>
-            <span class="nav-pill-title">{{ section_info.name }}</span>
-            <span class="nav-pill-badge">{{ section_info.count }}</span>
-        </a>
-        {% endfor %}
-    </div>
-    
-    <div class="nav-actions">
-        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="nav-btn top-btn" title="Back to Top">⬆ Top</button>
-        <button onclick="window.print()" class="nav-btn print-btn" title="Save as PDF">🖨️ PDF</button>
-    </div>
-</nav>
-
+<body>
 
 <!-- ═══════════════════════════════════════
      COVER PAGE
@@ -93,7 +43,7 @@
         </div>
         <div class="cover-stat">
             <span class="cover-stat-number">{{ sections | length }}</span>
-            <span class="cover-stat-label">Sections</span>
+            <span class="cover-stat-label">Core Sections</span>
         </div>
     </div>
     
@@ -147,17 +97,106 @@
 </div>
 
 <!-- Questions grouped by year -->
-{% for year, year_questions in section_info.by_year.items() %}
+{% for year, year_items in section_info.by_year_grouped.items() %}
 
 <div class="year-header">
     <h3>📅 {{ year }}</h3>
 </div>
 
-{% set ns = namespace(last_direction='') %}
-{% for q in year_questions %}
+{% for item in year_items %}
 
-<div class="question-card {{ section_info.css_class }}">
+{% if item.is_group %}
+<!-- ═══════════════════════════════════════
+     GROUPED PASSAGE / CASELET CONTAINER
+     ═══════════════════════════════════════ -->
+<div class="caselet-container {{ section_info.css_class }}">
+    <div class="caselet-header">
+        <div class="caselet-badge">
+            <span class="caselet-icon">📖</span>
+            <span class="caselet-range">Common Context · {{ item.range_label }}</span>
+        </div>
+        {% if item.topic %}
+        <span class="caselet-topic-pill">{{ item.topic }}</span>
+        {% endif %}
+    </div>
     
+    <div class="caselet-passage">
+        {{ item.direction_text }}
+    </div>
+    
+    <div class="caselet-questions">
+        {% for q in item.questions %}
+        <div class="question-card nested {{ section_info.css_class }}">
+            <!-- Question Header -->
+            <div class="question-header">
+                <span class="question-number {{ section_info.css_class }}">Q{{ q.question_number }}</span>
+                <span class="question-year-badge">{{ q.year }}</span>
+                {% if q.topic %}
+                <span class="question-topic-badge">{{ q.topic }}</span>
+                {% endif %}
+            </div>
+            
+            <!-- Question Body -->
+            <div class="question-body">
+                <div class="question-text">{{ q.question_text }}</div>
+                
+                {% if q.options %}
+                <ul class="options-list">
+                    {% for opt in q.options %}
+                    <li class="option-item{% if q.correct_option and opt.lower().startswith(q.correct_option.lower()) %} correct{% endif %}">
+                        {{ opt }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            
+            <!-- Solution Card -->
+            {% if q.formal_solution or q.correct_option %}
+            <div class="solution-card">
+                <div class="solution-header">
+                    <span class="solution-icon">✅</span>
+                    <span class="solution-label">Step-by-Step Solution</span>
+                    {% if q.correct_option %}
+                    <span class="correct-answer">Answer: {{ q.correct_option }}</span>
+                    {% endif %}
+                </div>
+                <div class="solution-text">{{ q.formal_solution }}</div>
+            </div>
+            {% endif %}
+            
+            <!-- Layman Explanation -->
+            {% if q.layman_explanation %}
+            <div class="layman-callout">
+                <div class="layman-header">
+                    <span class="shortcut-icon">🧠</span>
+                    <span class="layman-label">Simple Intuition / Layman Explanation</span>
+                </div>
+                <div class="layman-text">{{ q.layman_explanation }}</div>
+            </div>
+            {% endif %}
+            
+            <!-- Shortcut Callout -->
+            {% if q.exam_shortcut %}
+            <div class="shortcut-callout">
+                <div class="shortcut-header">
+                    <span class="shortcut-icon">💡</span>
+                    <span class="shortcut-label">30-Second Exam Shortcut</span>
+                </div>
+                <div class="shortcut-text">{{ q.exam_shortcut }}</div>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% else %}
+<!-- ═══════════════════════════════════════
+     STANDALONE QUESTION CARD
+     ═══════════════════════════════════════ -->
+{% set q = item.question %}
+<div class="question-card standalone {{ section_info.css_class }}">
     <!-- Question Header -->
     <div class="question-header">
         <span class="question-number {{ section_info.css_class }}">Q{{ q.question_number }}</span>
@@ -169,13 +208,11 @@
     
     <!-- Question Body -->
     <div class="question-body">
-        
-        {% if q.direction_text and q.direction_text != ns.last_direction %}
+        {% if q.direction_text %}
         <div class="direction-context">
-            <span class="direction-label">📖 Passage / Directions</span>
+            <span class="direction-label">📖 Directions / Context</span>
             {{ q.direction_text }}
         </div>
-        {% set ns.last_direction = q.direction_text %}
         {% endif %}
         
         <div class="question-text">{{ q.question_text }}</div>
@@ -183,7 +220,7 @@
         {% if q.options %}
         <ul class="options-list">
             {% for opt in q.options %}
-            <li class="option-item{% if q.correct_option and (opt.lower().startswith(q.correct_option.lower()) or opt.lower().startswith('(' + q.correct_option.lower().strip('()') + ')')) %} correct{% endif %}">
+            <li class="option-item{% if q.correct_option and opt.lower().startswith(q.correct_option.lower()) %} correct{% endif %}">
                 {{ opt }}
             </li>
             {% endfor %}
@@ -196,15 +233,12 @@
     <div class="solution-card">
         <div class="solution-header">
             <span class="solution-icon">✅</span>
-            <span class="solution-label">Solution</span>
+            <span class="solution-label">Step-by-Step Solution</span>
             {% if q.correct_option %}
             <span class="correct-answer">Answer: {{ q.correct_option }}</span>
             {% endif %}
         </div>
-        
-        {% if q.formal_solution %}
         <div class="solution-text">{{ q.formal_solution }}</div>
-        {% endif %}
     </div>
     {% endif %}
     
@@ -213,7 +247,7 @@
     <div class="layman-callout">
         <div class="layman-header">
             <span class="shortcut-icon">🧠</span>
-            <span class="layman-label">Simple Explanation</span>
+            <span class="layman-label">Simple Intuition / Layman Explanation</span>
         </div>
         <div class="layman-text">{{ q.layman_explanation }}</div>
     </div>
@@ -229,8 +263,8 @@
         <div class="shortcut-text">{{ q.exam_shortcut }}</div>
     </div>
     {% endif %}
-    
 </div>
+{% endif %}
 
 {% endfor %}
 {% endfor %}
@@ -242,22 +276,12 @@
 
 
 <!-- ═══════════════════════════════════════
-     FLOATING QUICK-NAV BUTTONS
-     ═══════════════════════════════════════ -->
-<div class="floating-controls">
-    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fab-btn" title="Back to Top">
-        ▲
-    </button>
-</div>
-
-
-<!-- ═══════════════════════════════════════
      FOOTER
      ═══════════════════════════════════════ -->
 
-<div class="page-footer" style="position: relative; margin-top: 3rem; padding: 2rem;">
+<div class="page-footer" style="position: relative; margin-top: 3rem; padding: 1.5rem 2rem;">
     <span>IBPS PO Complete Archive</span>
-    <span>Generated by IBPS Pipeline</span>
+    <span>Generated by IBPS Processing Pipeline</span>
 </div>
 
 </body>

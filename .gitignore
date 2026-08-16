@@ -7,10 +7,10 @@ __pycache__/
 *.db
 *.sqlite3
 
-# Raw heavy PDF inputs (kept local)
+# Raw heavy PDF inputs & outputs (kept local)
 raw_inputs/
 *.pdf
-!output/*.pdf
+output/*.pdf
 
 # Environments
 .env
