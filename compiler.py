@@ -36,7 +36,7 @@ from schema import Question, QuestionBank, Section
 console = Console(highlight=False)
 
 
-# Section display configuration
+# Section display configuration (IBPS PO Prelims Core Sections)
 SECTION_CONFIG = {
     Section.ENGLISH_LANGUAGE: {
         "name": "English Language",
@@ -55,18 +55,6 @@ SECTION_CONFIG = {
         "icon": "📐",
         "css_class": "quant",
         "order": 3,
-    },
-    Section.GENERAL_AWARENESS: {
-        "name": "General / Banking Awareness",
-        "icon": "🏦",
-        "css_class": "ga",
-        "order": 4,
-    },
-    Section.UNKNOWN: {
-        "name": "Miscellaneous",
-        "icon": "📋",
-        "css_class": "quant",
-        "order": 5,
     },
 }
 
@@ -96,6 +84,9 @@ def _prepare_template_data(bank: QuestionBank) -> dict:
     
     # Build sections list with metadata
     sections_list = []
+    total_active_questions = 0
+    total_with_solutions = 0
+
     for section, config in sorted(SECTION_CONFIG.items(), key=lambda x: x[1]["order"]):
         questions = by_section.get(section, [])
         if not questions:
@@ -110,12 +101,16 @@ def _prepare_template_data(bank: QuestionBank) -> dict:
         # Get years list
         years_str = ", ".join(by_year.keys())
         
+        count = len(questions)
+        total_active_questions += count
+        total_with_solutions += sum(1 for q in questions if q.formal_solution)
+
         sections_list.append({
             "section": section,
             "name": config["name"],
             "icon": config["icon"],
             "css_class": config["css_class"],
-            "count": len(questions),
+            "count": count,
             "questions": questions,
             "by_year": by_year,
             "years": years_str,
@@ -124,9 +119,9 @@ def _prepare_template_data(bank: QuestionBank) -> dict:
     return {
         "title": bank.title,
         "generated_at": datetime.now().strftime("%B %d, %Y at %I:%M %p"),
-        "total_questions": bank.total_questions,
-        "with_solutions": stats.get("with_solutions", 0),
-        "sections": stats.get("by_section", {}),
+        "total_questions": total_active_questions,
+        "with_solutions": total_with_solutions,
+        "sections": {s["name"]: s["count"] for s in sections_list},
         "years": list(stats.get("by_year", {}).keys()),
         "sections_list": sections_list,
     }
